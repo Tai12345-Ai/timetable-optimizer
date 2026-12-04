@@ -1,0 +1,19 @@
+{
+  "status": "PASSED",
+  "checked_at_utc": "2026-12-04T04:45:27.483059+00:00",
+  "checks": {
+    "course_pdfs": 8,
+    "sample_outputs": 1,
+    "synthetic_instances": 61,
+    "witnesses": 16,
+    "benchmark_outputs": 462
+  },
+  "experiment_groups": {
+    "main": 360,
+    "repeats": 72,
+    "cold_start": 24,
+    "stress": 6
+  },
+  "current_code_sha256": "05424da9fbb20c911d3d899fa58eba18f08a3a59902d65e258ec1d64464e0041",
+  "note": "Validated saved schedules and reconciled them with JSON/CSV. Native solver proofs were not replayed."
+}

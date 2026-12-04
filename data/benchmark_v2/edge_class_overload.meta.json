@@ -1,0 +1,47 @@
+{
+  "schema_version": 2,
+  "source": "synthetic_topic8_v2",
+  "family": "edge",
+  "name": "edge_class_overload",
+  "T": 3,
+  "N": 1,
+  "M": 12,
+  "L": 12,
+  "features": {
+    "class_load_mean": 1.2,
+    "class_load_max": 1.2,
+    "teacher_demand_ratio": 0.4,
+    "eligible_teachers_mean": 1.0,
+    "single_teacher_subjects": 12,
+    "duration_hist": {
+      "6": 12
+    }
+  },
+  "note": "one class wants 72 periods",
+  "file": "edge_class_overload.txt",
+  "sha256": "a4ef7767d6b4caa41834691338839edfee1ef4694d58b3d9dc6273b12c3a3274",
+  "reference": {
+    "session": {
+      "bound": 10,
+      "optimum": 10,
+      "status": "EXACT_FLOW",
+      "capacity_bound": 10,
+      "seconds": 0.0
+    },
+    "day": {
+      "bound": 10,
+      "optimum": null,
+      "status": "OPTIMAL",
+      "capacity_bound": 10,
+      "seconds": 0.013
+    },
+    "week": {
+      "bound": 10,
+      "optimum": null,
+      "status": "OPTIMAL",
+      "capacity_bound": 10,
+      "seconds": 0.016
+    }
+  },
+  "witness": "edge_class_overload.solution.txt"
+}

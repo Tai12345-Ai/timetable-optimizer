@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "source": "synthetic_topic8_v2",
+  "family": "fullblock",
+  "name": "fullblock_medium_r100_s0",
+  "T": 20,
+  "N": 30,
+  "M": 40,
+  "L": 298,
+  "features": {
+    "class_load_mean": 0.9933333333333334,
+    "class_load_max": 1.1,
+    "teacher_demand_ratio": 1.49,
+    "eligible_teachers_mean": 1.975,
+    "single_teacher_subjects": 12,
+    "duration_hist": {
+      "6": 40
+    }
+  },
+  "size": "medium",
+  "load": 1.0,
+  "seed": 0,
+  "optimum_proof": "max flow + Konig edge colouring (timetable.bounds.exact_uniform)",
+  "file": "fullblock_medium_r100_s0.txt",
+  "sha256": "1303db788c06f3a5dc59b4879cac42a4e2b7d98e171c243dbbe8a248ca13140e",
+  "reference": {
+    "session": {
+      "bound": 198,
+      "optimum": 198,
+      "status": "EXACT_FLOW",
+      "capacity_bound": 200,
+      "seconds": 0.002
+    },
+    "day": {
+      "bound": 198,
+      "optimum": null,
+      "status": "OPTIMAL",
+      "capacity_bound": 200,
+      "seconds": 0.283
+    },
+    "week": {
+      "bound": 198,
+      "optimum": null,
+      "status": "OPTIMAL",
+      "capacity_bound": 200,
+      "seconds": 0.253
+    }
+  },
+  "witness": "fullblock_medium_r100_s0.solution.txt"
+}

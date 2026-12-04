@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "source": "synthetic_topic8",
+  "family": "stress",
+  "size": "max",
+  "name": "max_size_sparse",
+  "seed": null,
+  "generator": "scripts/create_stress.py",
+  "policy": "session",
+  "valid_policies": [
+    "session",
+    "day",
+    "week"
+  ],
+  "T": 100,
+  "N": 100,
+  "M": 100,
+  "L": 10000,
+  "known_optimum": 6000,
+  "optimum_proof": "cyclic_feasible_witness_matching_global_class_capacity_100_times_60",
+  "proof_details": {
+    "upper_bound": 6000,
+    "upper_bound_reason": "Each of 100 classes can occupy at most 60 one-period lessons",
+    "lower_bound": 6000,
+    "witness_rule_zero_based": "For c=0..99 and p=0..59: subject=(c+p)%100, teacher=subject, start=p",
+    "no_duplicate_class_subject": "For each class, 60 successive residues modulo 100 are distinct",
+    "no_teacher_clash": "At each period, c -> (c+p)%100 is a permutation of all teachers"
+  },
+  "file": "max_size_sparse.txt",
+  "sha256": "741180149d51eef0ed516c8b604cab8b057c0b8f87167906d4194ce6bd25576a",
+  "witness": "max_size_sparse.solution.txt",
+  "witness_sha256": "52b138533bdb877b0528072e8c21ba41ad9ae8dc5b308759e8077d543b736e72",
+  "witness_objective": 6000,
+  "witness_validation_errors": [],
+  "external_benchmark": false
+}

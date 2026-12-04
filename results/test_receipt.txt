@@ -1,0 +1,15 @@
+............................ [ 23%]
+.................................................................. [ 78%]
+..........................                                               [100%]
+============================== warnings summary ===============================
+tests/test_exact.py::ExactSolverTests::test_both_solvers_match_independent_enumeration
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+tests/test_exact.py::ExactSolverTests::test_both_solvers_match_independent_enumeration
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+tests/test_exact.py::ExactSolverTests::test_both_solvers_match_independent_enumeration
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+120 passed, 3 warnings, 50 subtests passed in 41.73s

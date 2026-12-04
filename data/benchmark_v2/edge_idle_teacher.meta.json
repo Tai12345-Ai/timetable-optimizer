@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "source": "synthetic_topic8_v2",
+  "family": "edge",
+  "name": "edge_idle_teacher",
+  "T": 3,
+  "N": 1,
+  "M": 2,
+  "L": 2,
+  "features": {
+    "class_load_mean": 0.13333333333333333,
+    "class_load_max": 0.13333333333333333,
+    "teacher_demand_ratio": 0.04444444444444444,
+    "eligible_teachers_mean": 1.0,
+    "single_teacher_subjects": 2,
+    "duration_hist": {
+      "4": 2
+    }
+  },
+  "note": "teacher 1 teaches nothing",
+  "file": "edge_idle_teacher.txt",
+  "sha256": "dec84b2b077610aa9ee0f4837eb9273f363421f7992026763267c5679beb5183",
+  "reference": {
+    "session": {
+      "bound": 2,
+      "optimum": null,
+      "status": "OPTIMAL",
+      "capacity_bound": 2,
+      "seconds": 0.014
+    },
+    "day": {
+      "bound": 2,
+      "optimum": null,
+      "status": "OPTIMAL",
+      "capacity_bound": 2,
+      "seconds": 0.016
+    },
+    "week": {
+      "bound": 2,
+      "optimum": null,
+      "status": "OPTIMAL",
+      "capacity_bound": 2,
+      "seconds": 0.017
+    }
+  }
+}

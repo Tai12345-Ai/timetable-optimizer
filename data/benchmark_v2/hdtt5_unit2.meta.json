@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "source": "synthetic_topic8_v2",
+  "family": "hdtt_unit2",
+  "name": "hdtt5_unit2",
+  "T": 5,
+  "N": 5,
+  "M": 96,
+  "L": 300,
+  "features": {
+    "class_load_mean": 1.0,
+    "class_load_max": 1.0,
+    "teacher_demand_ratio": 1.0,
+    "eligible_teachers_mean": 1.0,
+    "single_teacher_subjects": 96,
+    "duration_hist": {
+      "1": 96
+    }
+  },
+  "xhstt_id": "Artificialhdtt5_XHSTT2014A",
+  "derived_from_XHSTT_not_official": true,
+  "changes": [
+    "rooms dropped",
+    "30-period horizon mapped to Topic 8 60-period week",
+    "every event duplicated to fill 60 periods",
+    "unit2: events split into unit lectures"
+  ],
+  "known_optimum": 300,
+  "optimum_proof": "unit durations, all loads exactly 60: Konig",
+  "file": "hdtt5_unit2.txt",
+  "sha256": "33aebe4d4ae296011b17f1222a69b71f3bf2eb146198af9f70bd54ba5005e9d2",
+  "reference": {
+    "session": {
+      "bound": 300,
+      "optimum": 300,
+      "status": "EXACT_FLOW",
+      "capacity_bound": 300,
+      "seconds": 0.002
+    },
+    "day": {
+      "bound": 300,
+      "optimum": 300,
+      "status": "EXACT_FLOW",
+      "capacity_bound": 300,
+      "seconds": 0.002
+    },
+    "week": {
+      "bound": 300,
+      "optimum": 300,
+      "status": "EXACT_FLOW",
+      "capacity_bound": 300,
+      "seconds": 0.002
+    }
+  },
+  "witness": "hdtt5_unit2.solution.txt"
+}

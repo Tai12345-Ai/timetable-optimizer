@@ -1,0 +1,14 @@
+method,status,count
+cp_sat,FEASIBLE,43
+cp_sat,OPTIMAL,16
+cp_sat,UNKNOWN,1
+greedy,FEASIBLE,48
+greedy,OPTIMAL,12
+ils,FEASIBLE,44
+ils,OPTIMAL,16
+lns,FEASIBLE,44
+lns,OPTIMAL,16
+mip,FEASIBLE,45
+mip,OPTIMAL,15
+sa,FEASIBLE,44
+sa,OPTIMAL,16

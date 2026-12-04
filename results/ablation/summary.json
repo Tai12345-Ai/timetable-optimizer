@@ -1,0 +1,57 @@
+{
+  "budget": 5.0,
+  "seeds": 4,
+  "instances": [
+    "sweep_mixed_large_r100_s0",
+    "sweep_short_large_r100_s0",
+    "sweep_long_large_r120_s0",
+    "sweep_teacherbound_large_r120_s0",
+    "tight_n30_g5_x0_s0",
+    "tight_n50_g10_x0_s0"
+  ],
+  "runs": 192,
+  "invalid": 0,
+  "code_sha256": "bc99e66ffd78a21d97ee61ef3738ae59ced09ad737f10612ba4c2aa32fd3f709",
+  "variants": {
+    "ILS": {
+      "total_mean_K": 6139.0,
+      "instances_above_default": 0,
+      "instances_below_default": 4
+    },
+    "HYB mặc định (chấp nhận kiểu SA)": {
+      "total_mean_K": 6146.0,
+      "instances_above_default": 0,
+      "instances_below_default": 0
+    },
+    "HYB, chấp nhận kiểu ILS": {
+      "total_mean_K": 6140.5,
+      "instances_above_default": 3,
+      "instances_below_default": 3
+    },
+    "HYB + Kempe chain": {
+      "total_mean_K": 6124.5,
+      "instances_above_default": 0,
+      "instances_below_default": 6
+    },
+    "HYB + mirror": {
+      "total_mean_K": 6126.5,
+      "instances_above_default": 0,
+      "instances_below_default": 6
+    },
+    "HYB + sửa cửa sổ CP-SAT": {
+      "total_mean_K": 6104.0,
+      "instances_above_default": 0,
+      "instances_below_default": 6
+    },
+    "HYB + breakout": {
+      "total_mean_K": 6147.25,
+      "instances_above_default": 3,
+      "instances_below_default": 1
+    },
+    "HYB + 20% thời gian tính cận": {
+      "total_mean_K": 6114.25,
+      "instances_above_default": 0,
+      "instances_below_default": 6
+    }
+  }
+}

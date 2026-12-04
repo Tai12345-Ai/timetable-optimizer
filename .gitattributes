@@ -1,0 +1,3 @@
+# Instance files and solver code are identified by SHA-256 of their bytes:
+# never let git rewrite line endings.
+* -text

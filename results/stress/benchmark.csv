@@ -1,0 +1,7 @@
+instance,family,size,instance_seed,method,solver_seed,policy,T,N,M,L,objective,scheduled_pct,status,valid,time_budget,wall_time,measured_wall_time,model_build_time,bound,capacity_upper_bound,known_optimum,gap_to_bound_pct,relative_to_known_optimum_pct,workers,result_json
+max_size_sparse,stress,max,,greedy,0,session,100,100,100,10000,5412,54.12,FEASIBLE,True,2.0,0.5757445999997799,0.5784360999996352,,6000.0,6000,6000,9.8,90.2,1,runs/max_size_sparse__greedy__s0.json
+max_size_sparse,stress,max,,cp_sat,0,session,100,100,100,10000,5412,54.12,UNKNOWN,True,2.0,2.046462500000416,2.0643248999995194,1.7073325000001205,6000,6000,6000,9.8,90.2,1,runs/max_size_sparse__cp_sat__s0.json
+max_size_sparse,stress,max,,ils,0,session,100,100,100,10000,5839,58.39,FEASIBLE,True,2.0,2.0024333999999726,2.003626599999734,,6000.0,6000,6000,2.683333333333333,97.31666666666666,1,runs/max_size_sparse__ils__s0.json
+max_size_sparse,stress,max,,sa,0,session,100,100,100,10000,5769,57.69,FEASIBLE,True,2.0,2.0013084999991406,2.002817900000082,,6000.0,6000,6000,3.85,96.15,1,runs/max_size_sparse__sa__s0.json
+max_size_sparse,stress,max,,lns,0,session,100,100,100,10000,5412,54.12,FEASIBLE,True,2.0,2.0210950999999113,2.024063500000011,,6000,6000,6000,9.8,90.2,1,runs/max_size_sparse__lns__s0.json
+max_size_sparse,stress,max,,mip,0,session,100,100,100,10000,5412,54.12,SKIPPED_MODEL_LIMIT,True,2.0,0.42044480000004114,0.4220992999998998,,6000,6000,6000,9.8,90.2,1,runs/max_size_sparse__mip__s0.json

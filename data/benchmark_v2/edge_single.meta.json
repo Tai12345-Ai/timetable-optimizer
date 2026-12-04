@@ -1,0 +1,47 @@
+{
+  "schema_version": 2,
+  "source": "synthetic_topic8_v2",
+  "family": "edge",
+  "name": "edge_single",
+  "T": 1,
+  "N": 1,
+  "M": 1,
+  "L": 1,
+  "features": {
+    "class_load_mean": 0.016666666666666666,
+    "class_load_max": 0.016666666666666666,
+    "teacher_demand_ratio": 0.016666666666666666,
+    "eligible_teachers_mean": 1.0,
+    "single_teacher_subjects": 1,
+    "duration_hist": {
+      "1": 1
+    }
+  },
+  "note": "one request",
+  "file": "edge_single.txt",
+  "sha256": "73730058a5ba8d4d5af3092aaa98ae4b72f9df6f60b2729aefb4268d8d6de3ee",
+  "reference": {
+    "session": {
+      "bound": 1,
+      "optimum": 1,
+      "status": "EXACT_FLOW",
+      "capacity_bound": 1,
+      "seconds": 0.03
+    },
+    "day": {
+      "bound": 1,
+      "optimum": 1,
+      "status": "EXACT_FLOW",
+      "capacity_bound": 1,
+      "seconds": 0.0
+    },
+    "week": {
+      "bound": 1,
+      "optimum": 1,
+      "status": "EXACT_FLOW",
+      "capacity_bound": 1,
+      "seconds": 0.0
+    }
+  },
+  "witness": "edge_single.solution.txt"
+}

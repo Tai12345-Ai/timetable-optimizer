@@ -1,0 +1,47 @@
+{
+  "schema_version": 2,
+  "source": "synthetic_topic8_v2",
+  "family": "edge",
+  "name": "edge_too_long",
+  "T": 1,
+  "N": 1,
+  "M": 1,
+  "L": 1,
+  "features": {
+    "class_load_mean": 1.0166666666666666,
+    "class_load_max": 1.0166666666666666,
+    "teacher_demand_ratio": 1.0166666666666666,
+    "eligible_teachers_mean": 1.0,
+    "single_teacher_subjects": 1,
+    "duration_hist": {
+      "61": 1
+    }
+  },
+  "note": "d=61 never schedulable",
+  "file": "edge_too_long.txt",
+  "sha256": "5cfc40ce941b93942685531a300406f5184b3feee25d2f5b5b717a3475889cfb",
+  "reference": {
+    "session": {
+      "bound": 0,
+      "optimum": 0,
+      "status": "EXACT_FLOW",
+      "capacity_bound": 0,
+      "seconds": 0.0
+    },
+    "day": {
+      "bound": 0,
+      "optimum": 0,
+      "status": "EXACT_FLOW",
+      "capacity_bound": 0,
+      "seconds": 0.0
+    },
+    "week": {
+      "bound": 0,
+      "optimum": 0,
+      "status": "EXACT_FLOW",
+      "capacity_bound": 0,
+      "seconds": 0.0
+    }
+  },
+  "witness": "edge_too_long.solution.txt"
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "source": "synthetic_topic8",
+  "family": "planted",
+  "size": "medium",
+  "seed": 2,
+  "policy": "session",
+  "known_optimum": 149,
+  "optimum_proof": "full_feasible_witness",
+  "T": 9,
+  "N": 22,
+  "M": 30,
+  "L": 149,
+  "sha256": "007b9d08bffb4adbc54024fe3344b90c94779b702a396cf16234d6283586ab46",
+  "file": "planted_medium_s002.txt",
+  "witness": "planted_medium_s002.solution.txt"
+}

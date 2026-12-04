@@ -1,0 +1,47 @@
+{
+  "schema_version": 2,
+  "source": "synthetic_topic8_v2",
+  "family": "edge",
+  "name": "edge_teacher_bottleneck",
+  "T": 1,
+  "N": 12,
+  "M": 1,
+  "L": 12,
+  "features": {
+    "class_load_mean": 0.1,
+    "class_load_max": 0.1,
+    "teacher_demand_ratio": 1.2,
+    "eligible_teachers_mean": 1.0,
+    "single_teacher_subjects": 1,
+    "duration_hist": {
+      "6": 1
+    }
+  },
+  "note": "12 classes share one teacher: at most 10 blocks of 6",
+  "file": "edge_teacher_bottleneck.txt",
+  "sha256": "9994aa12eecca15e284e6b7e12625e417b8c6f6e25da585457d2e3daeb4bfcb0",
+  "reference": {
+    "session": {
+      "bound": 10,
+      "optimum": 10,
+      "status": "EXACT_FLOW",
+      "capacity_bound": 10,
+      "seconds": 0.0
+    },
+    "day": {
+      "bound": 10,
+      "optimum": null,
+      "status": "OPTIMAL",
+      "capacity_bound": 10,
+      "seconds": 0.011
+    },
+    "week": {
+      "bound": 10,
+      "optimum": null,
+      "status": "OPTIMAL",
+      "capacity_bound": 10,
+      "seconds": 0.016
+    }
+  },
+  "witness": "edge_teacher_bottleneck.solution.txt"
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "source": "synthetic_topic8_v2",
+  "family": "unit",
+  "name": "unit_medium_r100_s0",
+  "T": 20,
+  "N": 30,
+  "M": 40,
+  "L": 1200,
+  "features": {
+    "class_load_mean": 0.6666666666666666,
+    "class_load_max": 0.6666666666666666,
+    "teacher_demand_ratio": 1.0,
+    "eligible_teachers_mean": 2.025,
+    "single_teacher_subjects": 14,
+    "duration_hist": {
+      "1": 40
+    }
+  },
+  "size": "medium",
+  "load": 1.0,
+  "seed": 0,
+  "optimum_proof": "max flow + Konig edge colouring (timetable.bounds.exact_uniform)",
+  "file": "unit_medium_r100_s0.txt",
+  "sha256": "401e9f2e5e659d812418f5285d8842806b19e1ec7993f789c0a6d1905431a0b5",
+  "reference": {
+    "session": {
+      "bound": 1080,
+      "optimum": 1080,
+      "status": "EXACT_FLOW",
+      "capacity_bound": 1200,
+      "seconds": 0.009
+    },
+    "day": {
+      "bound": 1080,
+      "optimum": 1080,
+      "status": "EXACT_FLOW",
+      "capacity_bound": 1200,
+      "seconds": 0.011
+    },
+    "week": {
+      "bound": 1080,
+      "optimum": 1080,
+      "status": "EXACT_FLOW",
+      "capacity_bound": 1200,
+      "seconds": 0.01
+    }
+  },
+  "witness": "unit_medium_r100_s0.solution.txt"
+}

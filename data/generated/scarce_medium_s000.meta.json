@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "source": "synthetic_topic8",
+  "family": "scarce",
+  "size": "medium",
+  "seed": 0,
+  "policy": "session",
+  "known_optimum": null,
+  "optimum_proof": null,
+  "T": 9,
+  "N": 22,
+  "M": 30,
+  "L": 273,
+  "sha256": "dba2a23bc72ce44933d23794ac32952d71eff9f6dad082a46558a9520a5610da",
+  "file": "scarce_medium_s000.txt"
+}

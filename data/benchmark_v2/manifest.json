@@ -1,0 +1,3415 @@
+[
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "edge",
+    "name": "edge_single",
+    "T": 1,
+    "N": 1,
+    "M": 1,
+    "L": 1,
+    "features": {
+      "class_load_mean": 0.016666666666666666,
+      "class_load_max": 0.016666666666666666,
+      "teacher_demand_ratio": 0.016666666666666666,
+      "eligible_teachers_mean": 1.0,
+      "single_teacher_subjects": 1,
+      "duration_hist": {
+        "1": 1
+      }
+    },
+    "note": "one request",
+    "file": "edge_single.txt",
+    "sha256": "73730058a5ba8d4d5af3092aaa98ae4b72f9df6f60b2729aefb4268d8d6de3ee",
+    "reference": {
+      "session": {
+        "bound": 1,
+        "optimum": 1,
+        "status": "EXACT_FLOW",
+        "capacity_bound": 1,
+        "seconds": 0.03
+      },
+      "day": {
+        "bound": 1,
+        "optimum": 1,
+        "status": "EXACT_FLOW",
+        "capacity_bound": 1,
+        "seconds": 0.0
+      },
+      "week": {
+        "bound": 1,
+        "optimum": 1,
+        "status": "EXACT_FLOW",
+        "capacity_bound": 1,
+        "seconds": 0.0
+      }
+    },
+    "witness": "edge_single.solution.txt"
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "edge",
+    "name": "edge_long_block",
+    "T": 1,
+    "N": 1,
+    "M": 2,
+    "L": 2,
+    "features": {
+      "class_load_mean": 0.18333333333333332,
+      "class_load_max": 0.18333333333333332,
+      "teacher_demand_ratio": 0.18333333333333332,
+      "eligible_teachers_mean": 1.0,
+      "single_teacher_subjects": 2,
+      "duration_hist": {
+        "3": 1,
+        "8": 1
+      }
+    },
+    "note": "d=8 impossible under session, ok under day",
+    "file": "edge_long_block.txt",
+    "sha256": "8128d4097b9d42b8dccc2ab4076fd3c957f219720fa286db9aac4f648c4fedbd",
+    "reference": {
+      "session": {
+        "bound": 1,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 1,
+        "seconds": 0.894
+      },
+      "day": {
+        "bound": 2,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 2,
+        "seconds": 0.018
+      },
+      "week": {
+        "bound": 2,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 2,
+        "seconds": 0.015
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "edge",
+    "name": "edge_full_week",
+    "T": 1,
+    "N": 1,
+    "M": 1,
+    "L": 1,
+    "features": {
+      "class_load_mean": 1.0,
+      "class_load_max": 1.0,
+      "teacher_demand_ratio": 1.0,
+      "eligible_teachers_mean": 1.0,
+      "single_teacher_subjects": 1,
+      "duration_hist": {
+        "60": 1
+      }
+    },
+    "note": "d=60 only under week",
+    "file": "edge_full_week.txt",
+    "sha256": "2819a9db7065684c19359f14ae820a4c23f346b27c1abb909cc8dfafaee024fd",
+    "reference": {
+      "session": {
+        "bound": 0,
+        "optimum": 0,
+        "status": "EXACT_FLOW",
+        "capacity_bound": 0,
+        "seconds": 0.0
+      },
+      "day": {
+        "bound": 0,
+        "optimum": 0,
+        "status": "EXACT_FLOW",
+        "capacity_bound": 0,
+        "seconds": 0.0
+      },
+      "week": {
+        "bound": 1,
+        "optimum": 1,
+        "status": "EXACT_FLOW",
+        "capacity_bound": 1,
+        "seconds": 0.0
+      }
+    },
+    "witness": "edge_full_week.solution.txt"
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "edge",
+    "name": "edge_too_long",
+    "T": 1,
+    "N": 1,
+    "M": 1,
+    "L": 1,
+    "features": {
+      "class_load_mean": 1.0166666666666666,
+      "class_load_max": 1.0166666666666666,
+      "teacher_demand_ratio": 1.0166666666666666,
+      "eligible_teachers_mean": 1.0,
+      "single_teacher_subjects": 1,
+      "duration_hist": {
+        "61": 1
+      }
+    },
+    "note": "d=61 never schedulable",
+    "file": "edge_too_long.txt",
+    "sha256": "5cfc40ce941b93942685531a300406f5184b3feee25d2f5b5b717a3475889cfb",
+    "reference": {
+      "session": {
+        "bound": 0,
+        "optimum": 0,
+        "status": "EXACT_FLOW",
+        "capacity_bound": 0,
+        "seconds": 0.0
+      },
+      "day": {
+        "bound": 0,
+        "optimum": 0,
+        "status": "EXACT_FLOW",
+        "capacity_bound": 0,
+        "seconds": 0.0
+      },
+      "week": {
+        "bound": 0,
+        "optimum": 0,
+        "status": "EXACT_FLOW",
+        "capacity_bound": 0,
+        "seconds": 0.0
+      }
+    },
+    "witness": "edge_too_long.solution.txt"
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "edge",
+    "name": "edge_unqualified",
+    "T": 2,
+    "N": 2,
+    "M": 3,
+    "L": 4,
+    "features": {
+      "class_load_mean": 0.06666666666666667,
+      "class_load_max": 0.06666666666666667,
+      "teacher_demand_ratio": 0.06666666666666667,
+      "eligible_teachers_mean": 1.0,
+      "single_teacher_subjects": 1,
+      "duration_hist": {
+        "2": 3
+      }
+    },
+    "note": "subject 3 has no teacher",
+    "file": "edge_unqualified.txt",
+    "sha256": "98b4f5a048dd14c198203b32a9c8dda003ecdeb18b8377cf53bd36f44591939b",
+    "reference": {
+      "session": {
+        "bound": 3,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 3,
+        "seconds": 0.007
+      },
+      "day": {
+        "bound": 3,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 3,
+        "seconds": 0.018
+      },
+      "week": {
+        "bound": 3,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 3,
+        "seconds": 0.017
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "edge",
+    "name": "edge_idle_teacher",
+    "T": 3,
+    "N": 1,
+    "M": 2,
+    "L": 2,
+    "features": {
+      "class_load_mean": 0.13333333333333333,
+      "class_load_max": 0.13333333333333333,
+      "teacher_demand_ratio": 0.04444444444444444,
+      "eligible_teachers_mean": 1.0,
+      "single_teacher_subjects": 2,
+      "duration_hist": {
+        "4": 2
+      }
+    },
+    "note": "teacher 1 teaches nothing",
+    "file": "edge_idle_teacher.txt",
+    "sha256": "dec84b2b077610aa9ee0f4837eb9273f363421f7992026763267c5679beb5183",
+    "reference": {
+      "session": {
+        "bound": 2,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 2,
+        "seconds": 0.014
+      },
+      "day": {
+        "bound": 2,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 2,
+        "seconds": 0.016
+      },
+      "week": {
+        "bound": 2,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 2,
+        "seconds": 0.017
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "edge",
+    "name": "edge_empty_class",
+    "T": 1,
+    "N": 3,
+    "M": 1,
+    "L": 1,
+    "features": {
+      "class_load_mean": 0.02777777777777778,
+      "class_load_max": 0.08333333333333333,
+      "teacher_demand_ratio": 0.08333333333333333,
+      "eligible_teachers_mean": 1.0,
+      "single_teacher_subjects": 1,
+      "duration_hist": {
+        "5": 1
+      }
+    },
+    "note": "classes 1 and 3 study nothing",
+    "file": "edge_empty_class.txt",
+    "sha256": "c0c1da0c8e77894afff85bd597a5cdf1b41de2fdeb6c78cf3793fc39848ee679",
+    "reference": {
+      "session": {
+        "bound": 1,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 1,
+        "seconds": 0.013
+      },
+      "day": {
+        "bound": 1,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 1,
+        "seconds": 0.017
+      },
+      "week": {
+        "bound": 1,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 1,
+        "seconds": 0.017
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "edge",
+    "name": "edge_teacher_bottleneck",
+    "T": 1,
+    "N": 12,
+    "M": 1,
+    "L": 12,
+    "features": {
+      "class_load_mean": 0.1,
+      "class_load_max": 0.1,
+      "teacher_demand_ratio": 1.2,
+      "eligible_teachers_mean": 1.0,
+      "single_teacher_subjects": 1,
+      "duration_hist": {
+        "6": 1
+      }
+    },
+    "note": "12 classes share one teacher: at most 10 blocks of 6",
+    "file": "edge_teacher_bottleneck.txt",
+    "sha256": "9994aa12eecca15e284e6b7e12625e417b8c6f6e25da585457d2e3daeb4bfcb0",
+    "reference": {
+      "session": {
+        "bound": 10,
+        "optimum": 10,
+        "status": "EXACT_FLOW",
+        "capacity_bound": 10,
+        "seconds": 0.0
+      },
+      "day": {
+        "bound": 10,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 10,
+        "seconds": 0.011
+      },
+      "week": {
+        "bound": 10,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 10,
+        "seconds": 0.016
+      }
+    },
+    "witness": "edge_teacher_bottleneck.solution.txt"
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "edge",
+    "name": "edge_class_overload",
+    "T": 3,
+    "N": 1,
+    "M": 12,
+    "L": 12,
+    "features": {
+      "class_load_mean": 1.2,
+      "class_load_max": 1.2,
+      "teacher_demand_ratio": 0.4,
+      "eligible_teachers_mean": 1.0,
+      "single_teacher_subjects": 12,
+      "duration_hist": {
+        "6": 12
+      }
+    },
+    "note": "one class wants 72 periods",
+    "file": "edge_class_overload.txt",
+    "sha256": "a4ef7767d6b4caa41834691338839edfee1ef4694d58b3d9dc6273b12c3a3274",
+    "reference": {
+      "session": {
+        "bound": 10,
+        "optimum": 10,
+        "status": "EXACT_FLOW",
+        "capacity_bound": 10,
+        "seconds": 0.0
+      },
+      "day": {
+        "bound": 10,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 10,
+        "seconds": 0.013
+      },
+      "week": {
+        "bound": 10,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 10,
+        "seconds": 0.016
+      }
+    },
+    "witness": "edge_class_overload.solution.txt"
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "unit",
+    "name": "unit_medium_r100_s0",
+    "T": 20,
+    "N": 30,
+    "M": 40,
+    "L": 1200,
+    "features": {
+      "class_load_mean": 0.6666666666666666,
+      "class_load_max": 0.6666666666666666,
+      "teacher_demand_ratio": 1.0,
+      "eligible_teachers_mean": 2.025,
+      "single_teacher_subjects": 14,
+      "duration_hist": {
+        "1": 40
+      }
+    },
+    "size": "medium",
+    "load": 1.0,
+    "seed": 0,
+    "optimum_proof": "max flow + Konig edge colouring (timetable.bounds.exact_uniform)",
+    "file": "unit_medium_r100_s0.txt",
+    "sha256": "401e9f2e5e659d812418f5285d8842806b19e1ec7993f789c0a6d1905431a0b5",
+    "reference": {
+      "session": {
+        "bound": 1080,
+        "optimum": 1080,
+        "status": "EXACT_FLOW",
+        "capacity_bound": 1200,
+        "seconds": 0.009
+      },
+      "day": {
+        "bound": 1080,
+        "optimum": 1080,
+        "status": "EXACT_FLOW",
+        "capacity_bound": 1200,
+        "seconds": 0.011
+      },
+      "week": {
+        "bound": 1080,
+        "optimum": 1080,
+        "status": "EXACT_FLOW",
+        "capacity_bound": 1200,
+        "seconds": 0.01
+      }
+    },
+    "witness": "unit_medium_r100_s0.solution.txt"
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "unit",
+    "name": "unit_large_r120_s0",
+    "T": 50,
+    "N": 60,
+    "M": 80,
+    "L": 4294,
+    "features": {
+      "class_load_mean": 1.1927777777777777,
+      "class_load_max": 1.3333333333333333,
+      "teacher_demand_ratio": 1.4313333333333333,
+      "eligible_teachers_mean": 1.975,
+      "single_teacher_subjects": 26,
+      "duration_hist": {
+        "1": 80
+      }
+    },
+    "size": "large",
+    "load": 1.2,
+    "seed": 0,
+    "optimum_proof": "max flow + Konig edge colouring (timetable.bounds.exact_uniform)",
+    "file": "unit_large_r120_s0.txt",
+    "sha256": "f00c0429524ae84040f5233375cebbee675b05f926319eeef4ed72834ef58229",
+    "reference": {
+      "session": {
+        "bound": 2938,
+        "optimum": 2938,
+        "status": "EXACT_FLOW",
+        "capacity_bound": 3000,
+        "seconds": 0.031
+      },
+      "day": {
+        "bound": 2938,
+        "optimum": 2938,
+        "status": "EXACT_FLOW",
+        "capacity_bound": 3000,
+        "seconds": 0.032
+      },
+      "week": {
+        "bound": 2938,
+        "optimum": 2938,
+        "status": "EXACT_FLOW",
+        "capacity_bound": 3000,
+        "seconds": 0.032
+      }
+    },
+    "witness": "unit_large_r120_s0.solution.txt"
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "unit",
+    "name": "unit_xl_r100_s0",
+    "T": 100,
+    "N": 100,
+    "M": 100,
+    "L": 6096,
+    "features": {
+      "class_load_mean": 1.016,
+      "class_load_max": 1.15,
+      "teacher_demand_ratio": 1.016,
+      "eligible_teachers_mean": 2.15,
+      "single_teacher_subjects": 24,
+      "duration_hist": {
+        "1": 100
+      }
+    },
+    "size": "xl",
+    "load": 1.0,
+    "seed": 0,
+    "optimum_proof": "max flow + Konig edge colouring (timetable.bounds.exact_uniform)",
+    "file": "unit_xl_r100_s0.txt",
+    "sha256": "9b96abb8aedec7bf7cd889273c602fcdfa084db354b3eae10213b7730e800ce3",
+    "reference": {
+      "session": {
+        "bound": 5448,
+        "optimum": 5448,
+        "status": "EXACT_FLOW",
+        "capacity_bound": 5828,
+        "seconds": 0.054
+      },
+      "day": {
+        "bound": 5448,
+        "optimum": 5448,
+        "status": "EXACT_FLOW",
+        "capacity_bound": 5828,
+        "seconds": 0.051
+      },
+      "week": {
+        "bound": 5448,
+        "optimum": 5448,
+        "status": "EXACT_FLOW",
+        "capacity_bound": 5828,
+        "seconds": 0.056
+      }
+    },
+    "witness": "unit_xl_r100_s0.solution.txt"
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "unit",
+    "name": "unit_xl_r130_s0",
+    "T": 100,
+    "N": 100,
+    "M": 100,
+    "L": 7944,
+    "features": {
+      "class_load_mean": 1.324,
+      "class_load_max": 1.5,
+      "teacher_demand_ratio": 1.324,
+      "eligible_teachers_mean": 2.18,
+      "single_teacher_subjects": 24,
+      "duration_hist": {
+        "1": 100
+      }
+    },
+    "size": "xl",
+    "load": 1.3,
+    "seed": 0,
+    "optimum_proof": "max flow + Konig edge colouring (timetable.bounds.exact_uniform)",
+    "file": "unit_xl_r130_s0.txt",
+    "sha256": "b39549f1ab7f36a24349f0876097c5988bda7dbcb065b7958711db5ce1fd24aa",
+    "reference": {
+      "session": {
+        "bound": 5662,
+        "optimum": 5662,
+        "status": "EXACT_FLOW",
+        "capacity_bound": 6000,
+        "seconds": 0.065
+      },
+      "day": {
+        "bound": 5662,
+        "optimum": 5662,
+        "status": "EXACT_FLOW",
+        "capacity_bound": 6000,
+        "seconds": 0.064
+      },
+      "week": {
+        "bound": 5662,
+        "optimum": 5662,
+        "status": "EXACT_FLOW",
+        "capacity_bound": 6000,
+        "seconds": 0.066
+      }
+    },
+    "witness": "unit_xl_r130_s0.solution.txt"
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "fullblock",
+    "name": "fullblock_medium_r100_s0",
+    "T": 20,
+    "N": 30,
+    "M": 40,
+    "L": 298,
+    "features": {
+      "class_load_mean": 0.9933333333333334,
+      "class_load_max": 1.1,
+      "teacher_demand_ratio": 1.49,
+      "eligible_teachers_mean": 1.975,
+      "single_teacher_subjects": 12,
+      "duration_hist": {
+        "6": 40
+      }
+    },
+    "size": "medium",
+    "load": 1.0,
+    "seed": 0,
+    "optimum_proof": "max flow + Konig edge colouring (timetable.bounds.exact_uniform)",
+    "file": "fullblock_medium_r100_s0.txt",
+    "sha256": "1303db788c06f3a5dc59b4879cac42a4e2b7d98e171c243dbbe8a248ca13140e",
+    "reference": {
+      "session": {
+        "bound": 198,
+        "optimum": 198,
+        "status": "EXACT_FLOW",
+        "capacity_bound": 200,
+        "seconds": 0.002
+      },
+      "day": {
+        "bound": 198,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 200,
+        "seconds": 0.283
+      },
+      "week": {
+        "bound": 198,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 200,
+        "seconds": 0.253
+      }
+    },
+    "witness": "fullblock_medium_r100_s0.solution.txt"
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "fullblock",
+    "name": "fullblock_large_r120_s0",
+    "T": 50,
+    "N": 60,
+    "M": 80,
+    "L": 715,
+    "features": {
+      "class_load_mean": 1.1916666666666667,
+      "class_load_max": 1.4,
+      "teacher_demand_ratio": 1.43,
+      "eligible_teachers_mean": 2.2,
+      "single_teacher_subjects": 17,
+      "duration_hist": {
+        "6": 80
+      }
+    },
+    "size": "large",
+    "load": 1.2,
+    "seed": 0,
+    "optimum_proof": "max flow + Konig edge colouring (timetable.bounds.exact_uniform)",
+    "file": "fullblock_large_r120_s0.txt",
+    "sha256": "c35f293a88afbf6acb527332cab62bc45001167515e36f74712ee2e32bf180a2",
+    "reference": {
+      "session": {
+        "bound": 493,
+        "optimum": 493,
+        "status": "EXACT_FLOW",
+        "capacity_bound": 500,
+        "seconds": 0.005
+      },
+      "day": {
+        "bound": 500,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 500,
+        "seconds": 0.0
+      },
+      "week": {
+        "bound": 500,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 500,
+        "seconds": 0.0
+      }
+    },
+    "witness": "fullblock_large_r120_s0.solution.txt"
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "fullblock",
+    "name": "fullblock_xl_r110_s0",
+    "T": 100,
+    "N": 100,
+    "M": 100,
+    "L": 1118,
+    "features": {
+      "class_load_mean": 1.1179999999999999,
+      "class_load_max": 1.3,
+      "teacher_demand_ratio": 1.1179999999999999,
+      "eligible_teachers_mean": 2.16,
+      "single_teacher_subjects": 31,
+      "duration_hist": {
+        "6": 100
+      }
+    },
+    "size": "xl",
+    "load": 1.1,
+    "seed": 0,
+    "optimum_proof": "max flow + Konig edge colouring (timetable.bounds.exact_uniform)",
+    "file": "fullblock_xl_r110_s0.txt",
+    "sha256": "28c346f86d174c4279aa3ae61a8d337a373eb0dcdb49b1290959ff7a4160fb98",
+    "reference": {
+      "session": {
+        "bound": 905,
+        "optimum": 905,
+        "status": "EXACT_FLOW",
+        "capacity_bound": 998,
+        "seconds": 0.009
+      },
+      "day": {
+        "bound": 998,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 998,
+        "seconds": 0.001
+      },
+      "week": {
+        "bound": 998,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 998,
+        "seconds": 0.001
+      }
+    },
+    "witness": "fullblock_xl_r110_s0.solution.txt"
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "tight",
+    "name": "tight_n10_g2_x0_s0",
+    "T": 10,
+    "N": 10,
+    "M": 61,
+    "L": 290,
+    "features": {
+      "class_load_mean": 1.0,
+      "class_load_max": 1.0,
+      "teacher_demand_ratio": 1.0,
+      "eligible_teachers_mean": 2.0,
+      "single_teacher_subjects": 0,
+      "duration_hist": {
+        "1": 22,
+        "2": 15,
+        "3": 13,
+        "4": 6,
+        "5": 5
+      }
+    },
+    "n": 10,
+    "group": 2,
+    "seed": 0,
+    "extra_teachers": 0,
+    "known_optimum": 290,
+    "optimum_proof": "planted witness schedules every request",
+    "file": "tight_n10_g2_x0_s0.txt",
+    "sha256": "64d90eae96fc5c6b8458d915aee07a56907f06f5de1a01de890222b26187ecde",
+    "reference": {
+      "session": {
+        "bound": 290,
+        "optimum": 290,
+        "status": "PLANTED_WITNESS",
+        "capacity_bound": 290,
+        "seconds": 0.0
+      },
+      "day": {
+        "bound": 290,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 290,
+        "seconds": 0.74
+      },
+      "week": {
+        "bound": 290,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 290,
+        "seconds": 0.077
+      }
+    },
+    "witness": "tight_n10_g2_x0_s0.solution.txt"
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "tight",
+    "name": "tight_n20_g4_x0_s0",
+    "T": 20,
+    "N": 20,
+    "M": 68,
+    "L": 540,
+    "features": {
+      "class_load_mean": 1.0,
+      "class_load_max": 1.0,
+      "teacher_demand_ratio": 1.0,
+      "eligible_teachers_mean": 4.0,
+      "single_teacher_subjects": 0,
+      "duration_hist": {
+        "1": 22,
+        "2": 16,
+        "3": 10,
+        "4": 7,
+        "5": 8,
+        "6": 5
+      }
+    },
+    "n": 20,
+    "group": 4,
+    "seed": 0,
+    "extra_teachers": 0,
+    "known_optimum": 540,
+    "optimum_proof": "planted witness schedules every request",
+    "file": "tight_n20_g4_x0_s0.txt",
+    "sha256": "16ec429a5b6d09b7bf1ed4149c7fb93cadaab116627957ce37bb942578df5505",
+    "reference": {
+      "session": {
+        "bound": 540,
+        "optimum": 540,
+        "status": "PLANTED_WITNESS",
+        "capacity_bound": 540,
+        "seconds": 0.0
+      },
+      "day": {
+        "bound": 540,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 540,
+        "seconds": 0.0
+      },
+      "week": {
+        "bound": 540,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 540,
+        "seconds": 0.0
+      }
+    },
+    "witness": "tight_n20_g4_x0_s0.solution.txt"
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "tight",
+    "name": "tight_n20_g4_x5_s0",
+    "T": 25,
+    "N": 20,
+    "M": 70,
+    "L": 640,
+    "features": {
+      "class_load_mean": 1.0,
+      "class_load_max": 1.0,
+      "teacher_demand_ratio": 0.8,
+      "eligible_teachers_mean": 4.428571428571429,
+      "single_teacher_subjects": 0,
+      "duration_hist": {
+        "1": 30,
+        "2": 17,
+        "3": 7,
+        "4": 11,
+        "5": 5
+      }
+    },
+    "n": 20,
+    "group": 4,
+    "seed": 0,
+    "extra_teachers": 5,
+    "known_optimum": 640,
+    "optimum_proof": "planted witness schedules every request",
+    "file": "tight_n20_g4_x5_s0.txt",
+    "sha256": "8583c2796d05980494cd3af6b5f553f40c7742f92956decc7e51480241a93243",
+    "reference": {
+      "session": {
+        "bound": 640,
+        "optimum": 640,
+        "status": "PLANTED_WITNESS",
+        "capacity_bound": 640,
+        "seconds": 0.0
+      },
+      "day": {
+        "bound": 640,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 640,
+        "seconds": 0.001
+      },
+      "week": {
+        "bound": 640,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 640,
+        "seconds": 0.001
+      }
+    },
+    "witness": "tight_n20_g4_x5_s0.solution.txt"
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "tight",
+    "name": "tight_n30_g5_x0_s0",
+    "T": 30,
+    "N": 30,
+    "M": 86,
+    "L": 870,
+    "features": {
+      "class_load_mean": 1.0,
+      "class_load_max": 1.0,
+      "teacher_demand_ratio": 1.0,
+      "eligible_teachers_mean": 5.0,
+      "single_teacher_subjects": 0,
+      "duration_hist": {
+        "1": 34,
+        "2": 22,
+        "3": 13,
+        "4": 6,
+        "5": 11
+      }
+    },
+    "n": 30,
+    "group": 5,
+    "seed": 0,
+    "extra_teachers": 0,
+    "known_optimum": 870,
+    "optimum_proof": "planted witness schedules every request",
+    "file": "tight_n30_g5_x0_s0.txt",
+    "sha256": "1ad9aa0ab45dab1268ec8768d0769dd0b6b91639a91849b42564eca4fb4c78c2",
+    "reference": {
+      "session": {
+        "bound": 870,
+        "optimum": 870,
+        "status": "PLANTED_WITNESS",
+        "capacity_bound": 870,
+        "seconds": 0.001
+      },
+      "day": {
+        "bound": 870,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 870,
+        "seconds": 0.002
+      },
+      "week": {
+        "bound": 870,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 870,
+        "seconds": 0.001
+      }
+    },
+    "witness": "tight_n30_g5_x0_s0.solution.txt"
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "tight",
+    "name": "tight_n50_g10_x0_s0",
+    "T": 50,
+    "N": 50,
+    "M": 86,
+    "L": 1600,
+    "features": {
+      "class_load_mean": 1.0,
+      "class_load_max": 1.0,
+      "teacher_demand_ratio": 1.0,
+      "eligible_teachers_mean": 10.0,
+      "single_teacher_subjects": 0,
+      "duration_hist": {
+        "1": 36,
+        "2": 21,
+        "3": 19,
+        "4": 5,
+        "6": 5
+      }
+    },
+    "n": 50,
+    "group": 10,
+    "seed": 0,
+    "extra_teachers": 0,
+    "known_optimum": 1600,
+    "optimum_proof": "planted witness schedules every request",
+    "file": "tight_n50_g10_x0_s0.txt",
+    "sha256": "17c481fedf4cedb906e6b50b5cd59518621ba7dbf4cb3c52116cac97bb477706",
+    "reference": {
+      "session": {
+        "bound": 1600,
+        "optimum": 1600,
+        "status": "PLANTED_WITNESS",
+        "capacity_bound": 1600,
+        "seconds": 0.0
+      },
+      "day": {
+        "bound": 1600,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 1600,
+        "seconds": 0.001
+      },
+      "week": {
+        "bound": 1600,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 1600,
+        "seconds": 0.001
+      }
+    },
+    "witness": "tight_n50_g10_x0_s0.solution.txt"
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "tight",
+    "name": "tight_n100_g20_x0_s0",
+    "T": 100,
+    "N": 100,
+    "M": 80,
+    "L": 3500,
+    "features": {
+      "class_load_mean": 1.0,
+      "class_load_max": 1.0,
+      "teacher_demand_ratio": 1.0,
+      "eligible_teachers_mean": 20.0,
+      "single_teacher_subjects": 0,
+      "duration_hist": {
+        "1": 34,
+        "2": 26,
+        "3": 10,
+        "4": 5,
+        "6": 5
+      }
+    },
+    "n": 100,
+    "group": 20,
+    "seed": 0,
+    "extra_teachers": 0,
+    "known_optimum": 3500,
+    "optimum_proof": "planted witness schedules every request",
+    "file": "tight_n100_g20_x0_s0.txt",
+    "sha256": "ac21974f7fe029e6444a16ed8ee9648c564a645dbcde9d105f781551dfd886b7",
+    "reference": {
+      "session": {
+        "bound": 3500,
+        "optimum": 3500,
+        "status": "PLANTED_WITNESS",
+        "capacity_bound": 3500,
+        "seconds": 0.001
+      },
+      "day": {
+        "bound": 3500,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 3500,
+        "seconds": 0.002
+      },
+      "week": {
+        "bound": 3500,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 3500,
+        "seconds": 0.002
+      }
+    },
+    "witness": "tight_n100_g20_x0_s0.solution.txt"
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "hdtt_unit2",
+    "name": "hdtt4_unit2",
+    "T": 4,
+    "N": 4,
+    "M": 80,
+    "L": 240,
+    "features": {
+      "class_load_mean": 1.0,
+      "class_load_max": 1.0,
+      "teacher_demand_ratio": 1.0,
+      "eligible_teachers_mean": 1.0,
+      "single_teacher_subjects": 80,
+      "duration_hist": {
+        "1": 80
+      }
+    },
+    "xhstt_id": "Artificialhdtt4_XHSTT2014A",
+    "derived_from_XHSTT_not_official": true,
+    "changes": [
+      "rooms dropped",
+      "30-period horizon mapped to Topic 8 60-period week",
+      "every event duplicated to fill 60 periods",
+      "unit2: events split into unit lectures"
+    ],
+    "known_optimum": 240,
+    "optimum_proof": "unit durations, all loads exactly 60: Konig",
+    "file": "hdtt4_unit2.txt",
+    "sha256": "a95ce0ad0d9f15fca18e22075e6813b1973a9d4de1640f17386b5d38d8fcae6b",
+    "reference": {
+      "session": {
+        "bound": 240,
+        "optimum": 240,
+        "status": "EXACT_FLOW",
+        "capacity_bound": 240,
+        "seconds": 0.002
+      },
+      "day": {
+        "bound": 240,
+        "optimum": 240,
+        "status": "EXACT_FLOW",
+        "capacity_bound": 240,
+        "seconds": 0.003
+      },
+      "week": {
+        "bound": 240,
+        "optimum": 240,
+        "status": "EXACT_FLOW",
+        "capacity_bound": 240,
+        "seconds": 0.002
+      }
+    },
+    "witness": "hdtt4_unit2.solution.txt"
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "hdtt_block2",
+    "name": "hdtt4_block2",
+    "T": 4,
+    "N": 4,
+    "M": 58,
+    "L": 118,
+    "features": {
+      "class_load_mean": 1.0,
+      "class_load_max": 1.0,
+      "teacher_demand_ratio": 1.0,
+      "eligible_teachers_mean": 1.0,
+      "single_teacher_subjects": 58,
+      "duration_hist": {
+        "1": 18,
+        "2": 18,
+        "3": 6,
+        "4": 8,
+        "5": 4,
+        "6": 4
+      }
+    },
+    "xhstt_id": "Artificialhdtt4_XHSTT2014A",
+    "derived_from_XHSTT_not_official": true,
+    "changes": [
+      "rooms dropped",
+      "30-period horizon mapped to Topic 8 60-period week",
+      "every event duplicated to fill 60 periods",
+      "block2: event duration kept as one contiguous block"
+    ],
+    "known_optimum": null,
+    "optimum_proof": null,
+    "file": "hdtt4_block2.txt",
+    "sha256": "c3af8d7ffe147aabd761b264162fde992060b6a5d19bf4f1e825692210071c19",
+    "reference": {
+      "session": {
+        "bound": 118,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 118,
+        "seconds": 0.025
+      },
+      "day": {
+        "bound": 118,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 118,
+        "seconds": 0.052
+      },
+      "week": {
+        "bound": 118,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 118,
+        "seconds": 0.014
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "hdtt_unit2",
+    "name": "hdtt5_unit2",
+    "T": 5,
+    "N": 5,
+    "M": 96,
+    "L": 300,
+    "features": {
+      "class_load_mean": 1.0,
+      "class_load_max": 1.0,
+      "teacher_demand_ratio": 1.0,
+      "eligible_teachers_mean": 1.0,
+      "single_teacher_subjects": 96,
+      "duration_hist": {
+        "1": 96
+      }
+    },
+    "xhstt_id": "Artificialhdtt5_XHSTT2014A",
+    "derived_from_XHSTT_not_official": true,
+    "changes": [
+      "rooms dropped",
+      "30-period horizon mapped to Topic 8 60-period week",
+      "every event duplicated to fill 60 periods",
+      "unit2: events split into unit lectures"
+    ],
+    "known_optimum": 300,
+    "optimum_proof": "unit durations, all loads exactly 60: Konig",
+    "file": "hdtt5_unit2.txt",
+    "sha256": "33aebe4d4ae296011b17f1222a69b71f3bf2eb146198af9f70bd54ba5005e9d2",
+    "reference": {
+      "session": {
+        "bound": 300,
+        "optimum": 300,
+        "status": "EXACT_FLOW",
+        "capacity_bound": 300,
+        "seconds": 0.002
+      },
+      "day": {
+        "bound": 300,
+        "optimum": 300,
+        "status": "EXACT_FLOW",
+        "capacity_bound": 300,
+        "seconds": 0.002
+      },
+      "week": {
+        "bound": 300,
+        "optimum": 300,
+        "status": "EXACT_FLOW",
+        "capacity_bound": 300,
+        "seconds": 0.002
+      }
+    },
+    "witness": "hdtt5_unit2.solution.txt"
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "hdtt_block2",
+    "name": "hdtt5_block2",
+    "T": 5,
+    "N": 5,
+    "M": 68,
+    "L": 176,
+    "features": {
+      "class_load_mean": 1.0,
+      "class_load_max": 1.0,
+      "teacher_demand_ratio": 1.0,
+      "eligible_teachers_mean": 1.0,
+      "single_teacher_subjects": 68,
+      "duration_hist": {
+        "1": 30,
+        "2": 20,
+        "3": 12,
+        "4": 6
+      }
+    },
+    "xhstt_id": "Artificialhdtt5_XHSTT2014A",
+    "derived_from_XHSTT_not_official": true,
+    "changes": [
+      "rooms dropped",
+      "30-period horizon mapped to Topic 8 60-period week",
+      "every event duplicated to fill 60 periods",
+      "block2: event duration kept as one contiguous block"
+    ],
+    "known_optimum": null,
+    "optimum_proof": null,
+    "file": "hdtt5_block2.txt",
+    "sha256": "23e5cb17ab76f210e20ce1df98e7e72413b86db9877fc5b3fe3ae19665b4af10",
+    "reference": {
+      "session": {
+        "bound": 176,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 176,
+        "seconds": 0.027
+      },
+      "day": {
+        "bound": 176,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 176,
+        "seconds": 0.085
+      },
+      "week": {
+        "bound": 176,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 176,
+        "seconds": 0.017
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "hdtt_unit2",
+    "name": "hdtt6_unit2",
+    "T": 6,
+    "N": 6,
+    "M": 90,
+    "L": 360,
+    "features": {
+      "class_load_mean": 1.0,
+      "class_load_max": 1.0,
+      "teacher_demand_ratio": 1.0,
+      "eligible_teachers_mean": 1.0,
+      "single_teacher_subjects": 90,
+      "duration_hist": {
+        "1": 90
+      }
+    },
+    "xhstt_id": "Artificialhdtt6_XHSTT2014A",
+    "derived_from_XHSTT_not_official": true,
+    "changes": [
+      "rooms dropped",
+      "30-period horizon mapped to Topic 8 60-period week",
+      "every event duplicated to fill 60 periods",
+      "unit2: events split into unit lectures"
+    ],
+    "known_optimum": 360,
+    "optimum_proof": "unit durations, all loads exactly 60: Konig",
+    "file": "hdtt6_unit2.txt",
+    "sha256": "f4f07746afc9663f3f5e2f1274516279484a0411d1791f77a8c713634f2e594a",
+    "reference": {
+      "session": {
+        "bound": 360,
+        "optimum": 360,
+        "status": "EXACT_FLOW",
+        "capacity_bound": 360,
+        "seconds": 0.002
+      },
+      "day": {
+        "bound": 360,
+        "optimum": 360,
+        "status": "EXACT_FLOW",
+        "capacity_bound": 360,
+        "seconds": 0.002
+      },
+      "week": {
+        "bound": 360,
+        "optimum": 360,
+        "status": "EXACT_FLOW",
+        "capacity_bound": 360,
+        "seconds": 0.003
+      }
+    },
+    "witness": "hdtt6_unit2.solution.txt"
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "hdtt_block2",
+    "name": "hdtt6_block2",
+    "T": 6,
+    "N": 6,
+    "M": 90,
+    "L": 250,
+    "features": {
+      "class_load_mean": 1.0,
+      "class_load_max": 1.0,
+      "teacher_demand_ratio": 1.0,
+      "eligible_teachers_mean": 1.0,
+      "single_teacher_subjects": 90,
+      "duration_hist": {
+        "1": 50,
+        "2": 24,
+        "3": 14,
+        "4": 2
+      }
+    },
+    "xhstt_id": "Artificialhdtt6_XHSTT2014A",
+    "derived_from_XHSTT_not_official": true,
+    "changes": [
+      "rooms dropped",
+      "30-period horizon mapped to Topic 8 60-period week",
+      "every event duplicated to fill 60 periods",
+      "block2: event duration kept as one contiguous block"
+    ],
+    "known_optimum": null,
+    "optimum_proof": null,
+    "file": "hdtt6_block2.txt",
+    "sha256": "253ec9b2cf17637b293cff6824aba316261eec5dc36e136015cd788c7e65f575",
+    "reference": {
+      "session": {
+        "bound": 250,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 250,
+        "seconds": 0.04
+      },
+      "day": {
+        "bound": 250,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 250,
+        "seconds": 0.051
+      },
+      "week": {
+        "bound": 250,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 250,
+        "seconds": 0.014
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "hdtt_block2",
+    "name": "hdtt7_block2",
+    "T": 7,
+    "N": 7,
+    "M": 98,
+    "L": 308,
+    "features": {
+      "class_load_mean": 1.0,
+      "class_load_max": 1.0,
+      "teacher_demand_ratio": 1.0,
+      "eligible_teachers_mean": 1.0,
+      "single_teacher_subjects": 98,
+      "duration_hist": {
+        "1": 56,
+        "2": 26,
+        "3": 8,
+        "4": 8
+      }
+    },
+    "xhstt_id": "Artificialhdtt7_XHSTT2014A",
+    "derived_from_XHSTT_not_official": true,
+    "changes": [
+      "rooms dropped",
+      "30-period horizon mapped to Topic 8 60-period week",
+      "every event duplicated to fill 60 periods",
+      "block2: event duration kept as one contiguous block"
+    ],
+    "known_optimum": null,
+    "optimum_proof": null,
+    "file": "hdtt7_block2.txt",
+    "sha256": "0abe644faa41abc3b2a1150e454f0e8ea016ab4ee4b8e666e738ef3a2d1a2e12",
+    "reference": {
+      "session": {
+        "bound": 308,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 308,
+        "seconds": 0.041
+      },
+      "day": {
+        "bound": 308,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 308,
+        "seconds": 0.066
+      },
+      "week": {
+        "bound": 308,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 308,
+        "seconds": 0.015
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "sweep",
+    "name": "sweep_mixed_medium_r080_s0",
+    "T": 20,
+    "N": 30,
+    "M": 40,
+    "L": 439,
+    "features": {
+      "class_load_mean": 0.8466666666666666,
+      "class_load_max": 0.9666666666666667,
+      "teacher_demand_ratio": 1.27,
+      "eligible_teachers_mean": 2.0,
+      "single_teacher_subjects": 12,
+      "duration_hist": {
+        "1": 3,
+        "2": 5,
+        "3": 10,
+        "4": 16,
+        "5": 5,
+        "6": 1
+      }
+    },
+    "structure": "mixed",
+    "size": "medium",
+    "load": 0.8,
+    "seed": 0,
+    "known_optimum": null,
+    "file": "sweep_mixed_medium_r080_s0.txt",
+    "sha256": "c3c91d78917775c487f37c25adc5d1028f2132aec5af41da7be8062dd00a7ea1",
+    "reference": {
+      "session": {
+        "bound": 319,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 374,
+        "seconds": 0.723
+      },
+      "day": {
+        "bound": 374,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 374,
+        "seconds": 0.0
+      },
+      "week": {
+        "bound": 374,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 374,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "sweep",
+    "name": "sweep_mixed_medium_r100_s0",
+    "T": 20,
+    "N": 30,
+    "M": 40,
+    "L": 502,
+    "features": {
+      "class_load_mean": 1.0522222222222222,
+      "class_load_max": 1.2166666666666666,
+      "teacher_demand_ratio": 1.5783333333333334,
+      "eligible_teachers_mean": 1.775,
+      "single_teacher_subjects": 18,
+      "duration_hist": {
+        "1": 4,
+        "2": 4,
+        "3": 9,
+        "4": 6,
+        "5": 12,
+        "6": 5
+      }
+    },
+    "structure": "mixed",
+    "size": "medium",
+    "load": 1.0,
+    "seed": 0,
+    "known_optimum": null,
+    "file": "sweep_mixed_medium_r100_s0.txt",
+    "sha256": "b46b2f8495d0c7f519f56321a5e5ade680523e8a1987f1ce05dcb57bc4789554",
+    "reference": {
+      "session": {
+        "bound": 323,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 375,
+        "seconds": 0.427
+      },
+      "day": {
+        "bound": 375,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 375,
+        "seconds": 0.0
+      },
+      "week": {
+        "bound": 375,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 375,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "sweep",
+    "name": "sweep_mixed_medium_r120_s0",
+    "T": 20,
+    "N": 30,
+    "M": 40,
+    "L": 606,
+    "features": {
+      "class_load_mean": 1.2244444444444444,
+      "class_load_max": 1.4333333333333333,
+      "teacher_demand_ratio": 1.8366666666666667,
+      "eligible_teachers_mean": 1.9,
+      "single_teacher_subjects": 15,
+      "duration_hist": {
+        "1": 4,
+        "2": 3,
+        "3": 13,
+        "4": 8,
+        "5": 9,
+        "6": 3
+      }
+    },
+    "structure": "mixed",
+    "size": "medium",
+    "load": 1.2,
+    "seed": 0,
+    "known_optimum": null,
+    "file": "sweep_mixed_medium_r120_s0.txt",
+    "sha256": "2991929d70c5b9bae856cee4216bf4324f9551dfd3ea92ac3c7f4fbcbd91bf9c",
+    "reference": {
+      "session": {
+        "bound": 375,
+        "optimum": null,
+        "status": "FEASIBLE",
+        "capacity_bound": 414,
+        "seconds": 10.099
+      },
+      "day": {
+        "bound": 414,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 414,
+        "seconds": 0.001
+      },
+      "week": {
+        "bound": 414,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 414,
+        "seconds": 0.001
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "sweep",
+    "name": "sweep_short_medium_r080_s0",
+    "T": 20,
+    "N": 30,
+    "M": 40,
+    "L": 913,
+    "features": {
+      "class_load_mean": 0.7983333333333333,
+      "class_load_max": 0.95,
+      "teacher_demand_ratio": 1.1975,
+      "eligible_teachers_mean": 1.9,
+      "single_teacher_subjects": 13,
+      "duration_hist": {
+        "1": 22,
+        "2": 13,
+        "3": 5
+      }
+    },
+    "structure": "short",
+    "size": "medium",
+    "load": 0.8,
+    "seed": 0,
+    "known_optimum": null,
+    "file": "sweep_short_medium_r080_s0.txt",
+    "sha256": "745475761f50e42ff04e568e122c47d92537e2d6b0857d487192cb5131354c53",
+    "reference": {
+      "session": {
+        "bound": 775,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 834,
+        "seconds": 0.805
+      },
+      "day": {
+        "bound": 834,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 834,
+        "seconds": 0.001
+      },
+      "week": {
+        "bound": 834,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 834,
+        "seconds": 0.001
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "sweep",
+    "name": "sweep_short_medium_r100_s0",
+    "T": 20,
+    "N": 30,
+    "M": 40,
+    "L": 1118,
+    "features": {
+      "class_load_mean": 0.9805555555555556,
+      "class_load_max": 1.05,
+      "teacher_demand_ratio": 1.4708333333333334,
+      "eligible_teachers_mean": 2.0,
+      "single_teacher_subjects": 16,
+      "duration_hist": {
+        "1": 21,
+        "2": 15,
+        "3": 4
+      }
+    },
+    "structure": "short",
+    "size": "medium",
+    "load": 1.0,
+    "seed": 0,
+    "known_optimum": null,
+    "file": "sweep_short_medium_r100_s0.txt",
+    "sha256": "4ccadde9b5a5b1c3f58e315295af939d71a184e3bf4cbdee02347cd2222ba7b1",
+    "reference": {
+      "session": {
+        "bound": 884,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 892,
+        "seconds": 4.337
+      },
+      "day": {
+        "bound": 892,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 892,
+        "seconds": 0.002
+      },
+      "week": {
+        "bound": 892,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 892,
+        "seconds": 0.001
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "sweep",
+    "name": "sweep_short_medium_r120_s0",
+    "T": 20,
+    "N": 30,
+    "M": 40,
+    "L": 1200,
+    "features": {
+      "class_load_mean": 1.0333333333333334,
+      "class_load_max": 1.0333333333333334,
+      "teacher_demand_ratio": 1.55,
+      "eligible_teachers_mean": 1.875,
+      "single_teacher_subjects": 17,
+      "duration_hist": {
+        "1": 22,
+        "2": 14,
+        "3": 4
+      }
+    },
+    "structure": "short",
+    "size": "medium",
+    "load": 1.2,
+    "seed": 0,
+    "known_optimum": null,
+    "file": "sweep_short_medium_r120_s0.txt",
+    "sha256": "13a65782af0cc905d3b9038f13fca9667c30e546c395923c6819c3b97994829b",
+    "reference": {
+      "session": {
+        "bound": 870,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 930,
+        "seconds": 0.922
+      },
+      "day": {
+        "bound": 930,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 930,
+        "seconds": 0.001
+      },
+      "week": {
+        "bound": 930,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 930,
+        "seconds": 0.001
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "sweep",
+    "name": "sweep_long_medium_r080_s0",
+    "T": 20,
+    "N": 30,
+    "M": 40,
+    "L": 350,
+    "features": {
+      "class_load_mean": 0.8288888888888889,
+      "class_load_max": 0.9666666666666667,
+      "teacher_demand_ratio": 1.2433333333333332,
+      "eligible_teachers_mean": 2.025,
+      "single_teacher_subjects": 15,
+      "duration_hist": {
+        "1": 6,
+        "2": 5,
+        "3": 2,
+        "4": 7,
+        "5": 7,
+        "6": 13
+      }
+    },
+    "structure": "long",
+    "size": "medium",
+    "load": 0.8,
+    "seed": 0,
+    "known_optimum": null,
+    "file": "sweep_long_medium_r080_s0.txt",
+    "sha256": "29af166faae7d913fb46c78ae1904bbe07c0494bb04058f8bcd63a145c9a7930",
+    "reference": {
+      "session": {
+        "bound": 264,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 301,
+        "seconds": 0.307
+      },
+      "day": {
+        "bound": 276,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 301,
+        "seconds": 2.084
+      },
+      "week": {
+        "bound": 282,
+        "optimum": null,
+        "status": "FEASIBLE",
+        "capacity_bound": 301,
+        "seconds": 10.239
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "sweep",
+    "name": "sweep_long_medium_r100_s0",
+    "T": 20,
+    "N": 30,
+    "M": 40,
+    "L": 496,
+    "features": {
+      "class_load_mean": 1.0522222222222222,
+      "class_load_max": 1.1833333333333333,
+      "teacher_demand_ratio": 1.5783333333333334,
+      "eligible_teachers_mean": 2.025,
+      "single_teacher_subjects": 13,
+      "duration_hist": {
+        "1": 5,
+        "2": 6,
+        "3": 3,
+        "4": 10,
+        "5": 8,
+        "6": 8
+      }
+    },
+    "structure": "long",
+    "size": "medium",
+    "load": 1.0,
+    "seed": 0,
+    "known_optimum": null,
+    "file": "sweep_long_medium_r100_s0.txt",
+    "sha256": "e73e42032b074e162cf3386e33fec2b6d9ed648ce509bea417fadd4a812c6bba",
+    "reference": {
+      "session": {
+        "bound": 332,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 376,
+        "seconds": 0.968
+      },
+      "day": {
+        "bound": 376,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 376,
+        "seconds": 0.001
+      },
+      "week": {
+        "bound": 376,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 376,
+        "seconds": 0.001
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "sweep",
+    "name": "sweep_long_medium_r120_s0",
+    "T": 20,
+    "N": 30,
+    "M": 40,
+    "L": 503,
+    "features": {
+      "class_load_mean": 1.24,
+      "class_load_max": 1.45,
+      "teacher_demand_ratio": 1.8599999999999999,
+      "eligible_teachers_mean": 2.2,
+      "single_teacher_subjects": 6,
+      "duration_hist": {
+        "1": 2,
+        "2": 3,
+        "3": 4,
+        "4": 8,
+        "5": 11,
+        "6": 12
+      }
+    },
+    "structure": "long",
+    "size": "medium",
+    "load": 1.2,
+    "seed": 0,
+    "known_optimum": null,
+    "file": "sweep_long_medium_r120_s0.txt",
+    "sha256": "1e0d2858e47ff78f92ba9f36a16b80d322815e45059c8e90484ee17c1a052e08",
+    "reference": {
+      "session": {
+        "bound": 287,
+        "optimum": null,
+        "status": "FEASIBLE",
+        "capacity_bound": 325,
+        "seconds": 10.197
+      },
+      "day": {
+        "bound": 325,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 325,
+        "seconds": 0.001
+      },
+      "week": {
+        "bound": 325,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 325,
+        "seconds": 0.001
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "sweep",
+    "name": "sweep_scarce_medium_r080_s0",
+    "T": 20,
+    "N": 30,
+    "M": 40,
+    "L": 409,
+    "features": {
+      "class_load_mean": 0.8555555555555556,
+      "class_load_max": 1.0,
+      "teacher_demand_ratio": 1.2833333333333334,
+      "eligible_teachers_mean": 1.675,
+      "single_teacher_subjects": 20,
+      "duration_hist": {
+        "1": 3,
+        "2": 5,
+        "3": 12,
+        "4": 7,
+        "5": 7,
+        "6": 6
+      }
+    },
+    "structure": "scarce",
+    "size": "medium",
+    "load": 0.8,
+    "seed": 0,
+    "known_optimum": null,
+    "file": "sweep_scarce_medium_r080_s0.txt",
+    "sha256": "c4e837104432f6583bcbad657ae431abbd35c63eaeb6d3f3e631ffe093c45520",
+    "reference": {
+      "session": {
+        "bound": 260,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 352,
+        "seconds": 0.769
+      },
+      "day": {
+        "bound": 352,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 352,
+        "seconds": 0.001
+      },
+      "week": {
+        "bound": 352,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 352,
+        "seconds": 0.001
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "sweep",
+    "name": "sweep_scarce_medium_r100_s0",
+    "T": 20,
+    "N": 30,
+    "M": 40,
+    "L": 578,
+    "features": {
+      "class_load_mean": 1.0633333333333332,
+      "class_load_max": 1.2166666666666666,
+      "teacher_demand_ratio": 1.595,
+      "eligible_teachers_mean": 1.8,
+      "single_teacher_subjects": 19,
+      "duration_hist": {
+        "1": 3,
+        "2": 10,
+        "3": 10,
+        "4": 9,
+        "5": 5,
+        "6": 3
+      }
+    },
+    "structure": "scarce",
+    "size": "medium",
+    "load": 1.0,
+    "seed": 0,
+    "known_optimum": null,
+    "file": "sweep_scarce_medium_r100_s0.txt",
+    "sha256": "9414f2cd0171388b9488c4785935484250d3b499cbea6afb68da34632de24a0d",
+    "reference": {
+      "session": {
+        "bound": 338,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 438,
+        "seconds": 1.102
+      },
+      "day": {
+        "bound": 438,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 438,
+        "seconds": 0.001
+      },
+      "week": {
+        "bound": 438,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 438,
+        "seconds": 0.001
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "sweep",
+    "name": "sweep_scarce_medium_r120_s0",
+    "T": 20,
+    "N": 30,
+    "M": 40,
+    "L": 631,
+    "features": {
+      "class_load_mean": 1.2494444444444446,
+      "class_load_max": 1.4333333333333333,
+      "teacher_demand_ratio": 1.8741666666666668,
+      "eligible_teachers_mean": 1.85,
+      "single_teacher_subjects": 19,
+      "duration_hist": {
+        "1": 4,
+        "2": 4,
+        "3": 9,
+        "4": 14,
+        "5": 6,
+        "6": 3
+      }
+    },
+    "structure": "scarce",
+    "size": "medium",
+    "load": 1.2,
+    "seed": 0,
+    "known_optimum": null,
+    "file": "sweep_scarce_medium_r120_s0.txt",
+    "sha256": "dac0ba9e960f695ace87048d24cc05460d7d9942b46369567327be34b0f49b53",
+    "reference": {
+      "session": {
+        "bound": 354,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 415,
+        "seconds": 1.166
+      },
+      "day": {
+        "bound": 415,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 415,
+        "seconds": 0.002
+      },
+      "week": {
+        "bound": 415,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 415,
+        "seconds": 0.001
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "sweep",
+    "name": "sweep_teacherbound_medium_r080_s0",
+    "T": 6,
+    "N": 30,
+    "M": 40,
+    "L": 403,
+    "features": {
+      "class_load_mean": 0.8411111111111111,
+      "class_load_max": 0.9666666666666667,
+      "teacher_demand_ratio": 4.205555555555556,
+      "eligible_teachers_mean": 2.1,
+      "single_teacher_subjects": 10,
+      "duration_hist": {
+        "1": 2,
+        "2": 3,
+        "3": 13,
+        "4": 8,
+        "5": 13,
+        "6": 1
+      }
+    },
+    "structure": "teacherbound",
+    "size": "medium",
+    "load": 0.8,
+    "seed": 0,
+    "known_optimum": null,
+    "file": "sweep_teacherbound_medium_r080_s0.txt",
+    "sha256": "640e0a5e714a5345d2155fd096f0e45e2a640f99f562993eecf62e568c732ac2",
+    "reference": {
+      "session": {
+        "bound": 142,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 142,
+        "seconds": 0.826
+      },
+      "day": {
+        "bound": 142,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 142,
+        "seconds": 0.002
+      },
+      "week": {
+        "bound": 142,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 142,
+        "seconds": 0.001
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "sweep",
+    "name": "sweep_teacherbound_medium_r100_s0",
+    "T": 6,
+    "N": 30,
+    "M": 40,
+    "L": 514,
+    "features": {
+      "class_load_mean": 1.0183333333333333,
+      "class_load_max": 1.15,
+      "teacher_demand_ratio": 5.091666666666667,
+      "eligible_teachers_mean": 2.25,
+      "single_teacher_subjects": 6,
+      "duration_hist": {
+        "1": 3,
+        "2": 4,
+        "3": 13,
+        "4": 12,
+        "5": 5,
+        "6": 3
+      }
+    },
+    "structure": "teacherbound",
+    "size": "medium",
+    "load": 1.0,
+    "seed": 0,
+    "known_optimum": null,
+    "file": "sweep_teacherbound_medium_r100_s0.txt",
+    "sha256": "ee24a55a4d066e0452ed12b1eefd80d6a0d0fee35519b6559d97e85893f877ac",
+    "reference": {
+      "session": {
+        "bound": 161,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 161,
+        "seconds": 1.867
+      },
+      "day": {
+        "bound": 161,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 161,
+        "seconds": 0.001
+      },
+      "week": {
+        "bound": 161,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 161,
+        "seconds": 0.001
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "sweep",
+    "name": "sweep_teacherbound_medium_r120_s0",
+    "T": 6,
+    "N": 30,
+    "M": 40,
+    "L": 583,
+    "features": {
+      "class_load_mean": 1.1927777777777777,
+      "class_load_max": 1.3666666666666667,
+      "teacher_demand_ratio": 5.963888888888889,
+      "eligible_teachers_mean": 2.025,
+      "single_teacher_subjects": 14,
+      "duration_hist": {
+        "1": 3,
+        "2": 4,
+        "3": 9,
+        "4": 13,
+        "5": 9,
+        "6": 2
+      }
+    },
+    "structure": "teacherbound",
+    "size": "medium",
+    "load": 1.2,
+    "seed": 0,
+    "known_optimum": null,
+    "file": "sweep_teacherbound_medium_r120_s0.txt",
+    "sha256": "13c95dac4104c095b3b50d2b430dc08228f296c6968e48958eefce169c414dd4",
+    "reference": {
+      "session": {
+        "bound": 170,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 170,
+        "seconds": 1.267
+      },
+      "day": {
+        "bound": 170,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 170,
+        "seconds": 0.002
+      },
+      "week": {
+        "bound": 170,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 170,
+        "seconds": 0.002
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "sweep",
+    "name": "sweep_mixed_large_r080_s0",
+    "T": 50,
+    "N": 60,
+    "M": 80,
+    "L": 867,
+    "features": {
+      "class_load_mean": 0.8397222222222223,
+      "class_load_max": 0.9666666666666667,
+      "teacher_demand_ratio": 1.0076666666666667,
+      "eligible_teachers_mean": 2.0,
+      "single_teacher_subjects": 25,
+      "duration_hist": {
+        "1": 8,
+        "2": 14,
+        "3": 16,
+        "4": 21,
+        "5": 13,
+        "6": 8
+      }
+    },
+    "structure": "mixed",
+    "size": "large",
+    "load": 0.8,
+    "seed": 0,
+    "known_optimum": null,
+    "file": "sweep_mixed_large_r080_s0.txt",
+    "sha256": "feef03dc7db2e90e132dfc1431b34bf3b377a13693dfc044267336170012d114",
+    "reference": {
+      "session": {
+        "bound": 729,
+        "optimum": null,
+        "status": "FEASIBLE",
+        "capacity_bound": 863,
+        "seconds": 10.463
+      },
+      "day": {
+        "bound": 863,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 863,
+        "seconds": 0.001
+      },
+      "week": {
+        "bound": 863,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 863,
+        "seconds": 0.001
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "sweep",
+    "name": "sweep_mixed_large_r100_s0",
+    "T": 50,
+    "N": 60,
+    "M": 80,
+    "L": 936,
+    "features": {
+      "class_load_mean": 1.0377777777777777,
+      "class_load_max": 1.1833333333333333,
+      "teacher_demand_ratio": 1.2453333333333334,
+      "eligible_teachers_mean": 1.9125,
+      "single_teacher_subjects": 32,
+      "duration_hist": {
+        "1": 4,
+        "2": 11,
+        "3": 14,
+        "4": 22,
+        "5": 16,
+        "6": 13
+      }
+    },
+    "structure": "mixed",
+    "size": "large",
+    "load": 1.0,
+    "seed": 0,
+    "known_optimum": null,
+    "file": "sweep_mixed_large_r100_s0.txt",
+    "sha256": "1138e4086f4cae49fca081ca60e685be4159952d8dbf7e1037570bc3dc1d5fef",
+    "reference": {
+      "session": {
+        "bound": 685,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 813,
+        "seconds": 4.842
+      },
+      "day": {
+        "bound": 813,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 813,
+        "seconds": 0.002
+      },
+      "week": {
+        "bound": 813,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 813,
+        "seconds": 0.004
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "sweep",
+    "name": "sweep_mixed_large_r120_s0",
+    "T": 50,
+    "N": 60,
+    "M": 80,
+    "L": 1207,
+    "features": {
+      "class_load_mean": 1.2375,
+      "class_load_max": 1.45,
+      "teacher_demand_ratio": 1.4849999999999999,
+      "eligible_teachers_mean": 2.075,
+      "single_teacher_subjects": 22,
+      "duration_hist": {
+        "1": 5,
+        "2": 13,
+        "3": 25,
+        "4": 14,
+        "5": 12,
+        "6": 11
+      }
+    },
+    "structure": "mixed",
+    "size": "large",
+    "load": 1.2,
+    "seed": 0,
+    "known_optimum": null,
+    "file": "sweep_mixed_large_r120_s0.txt",
+    "sha256": "c6d7466ef6ac8a899fc60debf13dd04ce4adb1f720c1f2ae926fc96fe5b94c38",
+    "reference": {
+      "session": {
+        "bound": 855,
+        "optimum": null,
+        "status": "FEASIBLE",
+        "capacity_bound": 956,
+        "seconds": 10.516
+      },
+      "day": {
+        "bound": 956,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 956,
+        "seconds": 0.004
+      },
+      "week": {
+        "bound": 956,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 956,
+        "seconds": 0.005
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "sweep",
+    "name": "sweep_short_large_r080_s0",
+    "T": 50,
+    "N": 60,
+    "M": 80,
+    "L": 1849,
+    "features": {
+      "class_load_mean": 0.8058333333333334,
+      "class_load_max": 0.9333333333333333,
+      "teacher_demand_ratio": 0.9670000000000001,
+      "eligible_teachers_mean": 2.125,
+      "single_teacher_subjects": 24,
+      "duration_hist": {
+        "1": 42,
+        "2": 31,
+        "3": 7
+      }
+    },
+    "structure": "short",
+    "size": "large",
+    "load": 0.8,
+    "seed": 0,
+    "known_optimum": null,
+    "file": "sweep_short_large_r080_s0.txt",
+    "sha256": "27c7d93e4bff199ced30c46ab78204fec03a600c32514655d1ac889b56db896d",
+    "reference": {
+      "session": {
+        "bound": 1695,
+        "optimum": null,
+        "status": "FEASIBLE",
+        "capacity_bound": 1849,
+        "seconds": 10.646
+      },
+      "day": {
+        "bound": 1849,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 1849,
+        "seconds": 0.006
+      },
+      "week": {
+        "bound": 1849,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 1849,
+        "seconds": 0.006
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "sweep",
+    "name": "sweep_short_large_r100_s0",
+    "T": 50,
+    "N": 60,
+    "M": 80,
+    "L": 2358,
+    "features": {
+      "class_load_mean": 1.028888888888889,
+      "class_load_max": 1.1666666666666667,
+      "teacher_demand_ratio": 1.2346666666666666,
+      "eligible_teachers_mean": 2.2,
+      "single_teacher_subjects": 21,
+      "duration_hist": {
+        "1": 43,
+        "2": 28,
+        "3": 9
+      }
+    },
+    "structure": "short",
+    "size": "large",
+    "load": 1.0,
+    "seed": 0,
+    "known_optimum": null,
+    "file": "sweep_short_large_r100_s0.txt",
+    "sha256": "84268b01df1c3bbcd806c07b8e9f8b8fd36c922de10c8e4880cb67244e0d9ee7",
+    "reference": {
+      "session": {
+        "bound": 2070,
+        "optimum": null,
+        "status": "FEASIBLE",
+        "capacity_bound": 2123,
+        "seconds": 10.824
+      },
+      "day": {
+        "bound": 2123,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 2123,
+        "seconds": 0.004
+      },
+      "week": {
+        "bound": 2123,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 2123,
+        "seconds": 0.006
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "sweep",
+    "name": "sweep_short_large_r120_s0",
+    "T": 50,
+    "N": 60,
+    "M": 80,
+    "L": 2872,
+    "features": {
+      "class_load_mean": 1.2358333333333333,
+      "class_load_max": 1.4,
+      "teacher_demand_ratio": 1.483,
+      "eligible_teachers_mean": 2.0625,
+      "single_teacher_subjects": 23,
+      "duration_hist": {
+        "1": 42,
+        "2": 33,
+        "3": 5
+      }
+    },
+    "structure": "short",
+    "size": "large",
+    "load": 1.2,
+    "seed": 0,
+    "known_optimum": null,
+    "file": "sweep_short_large_r120_s0.txt",
+    "sha256": "a4b8351d3b2249ceac1a2d803bf75dce0a46a922cd03b5bbf0172b687665e813",
+    "reference": {
+      "session": {
+        "bound": 2238,
+        "optimum": null,
+        "status": "FEASIBLE",
+        "capacity_bound": 2238,
+        "seconds": 11.238
+      },
+      "day": {
+        "bound": 2238,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 2238,
+        "seconds": 0.011
+      },
+      "week": {
+        "bound": 2238,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 2238,
+        "seconds": 0.007
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "sweep",
+    "name": "sweep_long_large_r080_s0",
+    "T": 50,
+    "N": 60,
+    "M": 80,
+    "L": 688,
+    "features": {
+      "class_load_mean": 0.8422222222222222,
+      "class_load_max": 0.9666666666666667,
+      "teacher_demand_ratio": 1.0106666666666666,
+      "eligible_teachers_mean": 2.125,
+      "single_teacher_subjects": 23,
+      "duration_hist": {
+        "1": 1,
+        "2": 7,
+        "3": 13,
+        "4": 20,
+        "5": 18,
+        "6": 21
+      }
+    },
+    "structure": "long",
+    "size": "large",
+    "load": 0.8,
+    "seed": 0,
+    "known_optimum": null,
+    "file": "sweep_long_large_r080_s0.txt",
+    "sha256": "ce8f57994466799124488ec75d97b9a0ce69754d63dcdfefffd67572b913aff1",
+    "reference": {
+      "session": {
+        "bound": 577,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 682,
+        "seconds": 1.71
+      },
+      "day": {
+        "bound": 682,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 682,
+        "seconds": 0.002
+      },
+      "week": {
+        "bound": 682,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 682,
+        "seconds": 0.002
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "sweep",
+    "name": "sweep_long_large_r100_s0",
+    "T": 50,
+    "N": 60,
+    "M": 80,
+    "L": 860,
+    "features": {
+      "class_load_mean": 1.0386111111111112,
+      "class_load_max": 1.1833333333333333,
+      "teacher_demand_ratio": 1.2463333333333333,
+      "eligible_teachers_mean": 2.025,
+      "single_teacher_subjects": 26,
+      "duration_hist": {
+        "1": 1,
+        "2": 9,
+        "3": 10,
+        "4": 20,
+        "5": 20,
+        "6": 20
+      }
+    },
+    "structure": "long",
+    "size": "large",
+    "load": 1.0,
+    "seed": 0,
+    "known_optimum": null,
+    "file": "sweep_long_large_r100_s0.txt",
+    "sha256": "94b8fbf85a1085d48841f423cbce67cb2492224b35e510f6bf42f3d82c9210b8",
+    "reference": {
+      "session": {
+        "bound": 606,
+        "optimum": null,
+        "status": "FEASIBLE",
+        "capacity_bound": 736,
+        "seconds": 10.523
+      },
+      "day": {
+        "bound": 736,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 736,
+        "seconds": 0.004
+      },
+      "week": {
+        "bound": 736,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 736,
+        "seconds": 0.003
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "sweep",
+    "name": "sweep_long_large_r120_s0",
+    "T": 50,
+    "N": 60,
+    "M": 80,
+    "L": 1031,
+    "features": {
+      "class_load_mean": 1.2458333333333333,
+      "class_load_max": 1.4166666666666667,
+      "teacher_demand_ratio": 1.495,
+      "eligible_teachers_mean": 2.0375,
+      "single_teacher_subjects": 25,
+      "duration_hist": {
+        "1": 7,
+        "2": 8,
+        "3": 8,
+        "4": 12,
+        "5": 25,
+        "6": 20
+      }
+    },
+    "structure": "long",
+    "size": "large",
+    "load": 1.2,
+    "seed": 0,
+    "known_optimum": null,
+    "file": "sweep_long_large_r120_s0.txt",
+    "sha256": "84b69becc55b67b0550ecffe6a1379ed78dc55e41c749abd51d9932df4009a8f",
+    "reference": {
+      "session": {
+        "bound": 655,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 783,
+        "seconds": 4.516
+      },
+      "day": {
+        "bound": 783,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 783,
+        "seconds": 0.005
+      },
+      "week": {
+        "bound": 783,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 783,
+        "seconds": 0.002
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "sweep",
+    "name": "sweep_scarce_large_r080_s0",
+    "T": 50,
+    "N": 60,
+    "M": 80,
+    "L": 881,
+    "features": {
+      "class_load_mean": 0.8366666666666667,
+      "class_load_max": 0.9666666666666667,
+      "teacher_demand_ratio": 1.004,
+      "eligible_teachers_mean": 1.7625,
+      "single_teacher_subjects": 40,
+      "duration_hist": {
+        "1": 7,
+        "2": 12,
+        "3": 27,
+        "4": 18,
+        "5": 7,
+        "6": 9
+      }
+    },
+    "structure": "scarce",
+    "size": "large",
+    "load": 0.8,
+    "seed": 0,
+    "known_optimum": null,
+    "file": "sweep_scarce_large_r080_s0.txt",
+    "sha256": "4761560334886f95468fa21a6caa1357a77da6d09149f020a619bb30dabd48b2",
+    "reference": {
+      "session": {
+        "bound": 612,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 879,
+        "seconds": 1.076
+      },
+      "day": {
+        "bound": 879,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 879,
+        "seconds": 0.002
+      },
+      "week": {
+        "bound": 879,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 879,
+        "seconds": 0.002
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "sweep",
+    "name": "sweep_scarce_large_r100_s0",
+    "T": 50,
+    "N": 60,
+    "M": 80,
+    "L": 1000,
+    "features": {
+      "class_load_mean": 1.0183333333333333,
+      "class_load_max": 1.2,
+      "teacher_demand_ratio": 1.222,
+      "eligible_teachers_mean": 1.7125,
+      "single_teacher_subjects": 42,
+      "duration_hist": {
+        "1": 7,
+        "2": 13,
+        "3": 16,
+        "4": 20,
+        "5": 17,
+        "6": 7
+      }
+    },
+    "structure": "scarce",
+    "size": "large",
+    "load": 1.0,
+    "seed": 0,
+    "known_optimum": null,
+    "file": "sweep_scarce_large_r100_s0.txt",
+    "sha256": "4743e0e70ab6d5ee82aacfc8fcfdaa01e779c29df0942a20024ddf8b93101969",
+    "reference": {
+      "session": {
+        "bound": 641,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 885,
+        "seconds": 1.066
+      },
+      "day": {
+        "bound": 885,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 885,
+        "seconds": 0.002
+      },
+      "week": {
+        "bound": 885,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 885,
+        "seconds": 0.002
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "sweep",
+    "name": "sweep_scarce_large_r120_s0",
+    "T": 50,
+    "N": 60,
+    "M": 80,
+    "L": 1261,
+    "features": {
+      "class_load_mean": 1.2227777777777777,
+      "class_load_max": 1.4166666666666667,
+      "teacher_demand_ratio": 1.4673333333333334,
+      "eligible_teachers_mean": 1.6625,
+      "single_teacher_subjects": 45,
+      "duration_hist": {
+        "1": 6,
+        "2": 18,
+        "3": 12,
+        "4": 18,
+        "5": 22,
+        "6": 4
+      }
+    },
+    "structure": "scarce",
+    "size": "large",
+    "load": 1.2,
+    "seed": 0,
+    "known_optimum": null,
+    "file": "sweep_scarce_large_r120_s0.txt",
+    "sha256": "4a86531d4fc6d70e5ba741c6ba00e7b46f7f6570a875e60b463df8914eacf94b",
+    "reference": {
+      "session": {
+        "bound": 754,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 990,
+        "seconds": 1.716
+      },
+      "day": {
+        "bound": 990,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 990,
+        "seconds": 0.003
+      },
+      "week": {
+        "bound": 990,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 990,
+        "seconds": 0.005
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "sweep",
+    "name": "sweep_teacherbound_large_r080_s0",
+    "T": 16,
+    "N": 60,
+    "M": 80,
+    "L": 841,
+    "features": {
+      "class_load_mean": 0.8319444444444444,
+      "class_load_max": 0.9666666666666667,
+      "teacher_demand_ratio": 3.1197916666666665,
+      "eligible_teachers_mean": 1.85,
+      "single_teacher_subjects": 39,
+      "duration_hist": {
+        "1": 9,
+        "2": 6,
+        "3": 25,
+        "4": 18,
+        "5": 15,
+        "6": 7
+      }
+    },
+    "structure": "teacherbound",
+    "size": "large",
+    "load": 0.8,
+    "seed": 0,
+    "known_optimum": null,
+    "file": "sweep_teacherbound_large_r080_s0.txt",
+    "sha256": "bf3f30dcb14c52426b7e9f0d111a42ff3829bb7dfae268289a7e655c60c7d7f3",
+    "reference": {
+      "session": {
+        "bound": 397,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 411,
+        "seconds": 4.488
+      },
+      "day": {
+        "bound": 411,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 411,
+        "seconds": 0.002
+      },
+      "week": {
+        "bound": 411,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 411,
+        "seconds": 0.003
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "sweep",
+    "name": "sweep_teacherbound_large_r100_s0",
+    "T": 16,
+    "N": 60,
+    "M": 80,
+    "L": 1083,
+    "features": {
+      "class_load_mean": 1.0444444444444445,
+      "class_load_max": 1.2,
+      "teacher_demand_ratio": 3.9166666666666665,
+      "eligible_teachers_mean": 1.9,
+      "single_teacher_subjects": 35,
+      "duration_hist": {
+        "1": 8,
+        "2": 11,
+        "3": 23,
+        "4": 22,
+        "5": 13,
+        "6": 3
+      }
+    },
+    "structure": "teacherbound",
+    "size": "large",
+    "load": 1.0,
+    "seed": 0,
+    "known_optimum": null,
+    "file": "sweep_teacherbound_large_r100_s0.txt",
+    "sha256": "a43360d0f8470425b237345387e6128d1bb59a03f97791ea2882e4c7f5574b6b",
+    "reference": {
+      "session": {
+        "bound": 431,
+        "optimum": null,
+        "status": "FEASIBLE",
+        "capacity_bound": 431,
+        "seconds": 10.453
+      },
+      "day": {
+        "bound": 431,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 431,
+        "seconds": 0.003
+      },
+      "week": {
+        "bound": 431,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 431,
+        "seconds": 0.004
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "sweep",
+    "name": "sweep_teacherbound_large_r120_s0",
+    "T": 16,
+    "N": 60,
+    "M": 80,
+    "L": 1193,
+    "features": {
+      "class_load_mean": 1.2530555555555556,
+      "class_load_max": 1.45,
+      "teacher_demand_ratio": 4.698958333333334,
+      "eligible_teachers_mean": 1.9,
+      "single_teacher_subjects": 29,
+      "duration_hist": {
+        "1": 5,
+        "2": 7,
+        "3": 21,
+        "4": 25,
+        "5": 16,
+        "6": 6
+      }
+    },
+    "structure": "teacherbound",
+    "size": "large",
+    "load": 1.2,
+    "seed": 0,
+    "known_optimum": null,
+    "file": "sweep_teacherbound_large_r120_s0.txt",
+    "sha256": "e528e40a58682dd49ffce484b71bb2e4140dc813b7238bfaaa54b1b8ecbccda7",
+    "reference": {
+      "session": {
+        "bound": 384,
+        "optimum": null,
+        "status": "FEASIBLE",
+        "capacity_bound": 392,
+        "seconds": 10.46
+      },
+      "day": {
+        "bound": 392,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 392,
+        "seconds": 0.002
+      },
+      "week": {
+        "bound": 392,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 392,
+        "seconds": 0.001
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "sweep",
+    "name": "sweep_mixed_xl_r100_s0",
+    "T": 100,
+    "N": 100,
+    "M": 100,
+    "L": 1790,
+    "features": {
+      "class_load_mean": 1.0321666666666667,
+      "class_load_max": 1.1666666666666667,
+      "teacher_demand_ratio": 1.0321666666666667,
+      "eligible_teachers_mean": 2.08,
+      "single_teacher_subjects": 31,
+      "duration_hist": {
+        "1": 10,
+        "2": 21,
+        "3": 18,
+        "4": 26,
+        "5": 18,
+        "6": 7
+      }
+    },
+    "structure": "mixed",
+    "size": "xl",
+    "load": 1.0,
+    "seed": 0,
+    "known_optimum": null,
+    "file": "sweep_mixed_xl_r100_s0.txt",
+    "sha256": "c402020ab121c80f5b696bb39fe1698d6a874f4c8329672277abeaec974ab00c",
+    "reference": {
+      "session": {
+        "bound": 1426,
+        "optimum": null,
+        "status": "FEASIBLE",
+        "capacity_bound": 1706,
+        "seconds": 10.682
+      },
+      "day": {
+        "bound": 1706,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 1706,
+        "seconds": 0.006
+      },
+      "week": {
+        "bound": 1706,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 1706,
+        "seconds": 0.005
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "sweep",
+    "name": "sweep_short_xl_r100_s0",
+    "T": 100,
+    "N": 100,
+    "M": 100,
+    "L": 3787,
+    "features": {
+      "class_load_mean": 1.0223333333333333,
+      "class_load_max": 1.1666666666666667,
+      "teacher_demand_ratio": 1.0223333333333333,
+      "eligible_teachers_mean": 2.11,
+      "single_teacher_subjects": 35,
+      "duration_hist": {
+        "1": 50,
+        "2": 37,
+        "3": 13
+      }
+    },
+    "structure": "short",
+    "size": "xl",
+    "load": 1.0,
+    "seed": 0,
+    "known_optimum": null,
+    "file": "sweep_short_xl_r100_s0.txt",
+    "sha256": "7ac1516606ed8a2a45481f88ed7241a997c1a7636cf2920fe425b3f35897b932",
+    "reference": {
+      "session": {
+        "bound": 3323,
+        "optimum": null,
+        "status": "FEASIBLE",
+        "capacity_bound": 3662,
+        "seconds": 11.521
+      },
+      "day": {
+        "bound": 3662,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 3662,
+        "seconds": 0.005
+      },
+      "week": {
+        "bound": 3662,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 3662,
+        "seconds": 0.006
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "sweep",
+    "name": "sweep_long_xl_r100_s0",
+    "T": 100,
+    "N": 100,
+    "M": 100,
+    "L": 1498,
+    "features": {
+      "class_load_mean": 1.05,
+      "class_load_max": 1.2166666666666666,
+      "teacher_demand_ratio": 1.05,
+      "eligible_teachers_mean": 2.2,
+      "single_teacher_subjects": 26,
+      "duration_hist": {
+        "1": 7,
+        "2": 7,
+        "3": 12,
+        "4": 29,
+        "5": 21,
+        "6": 24
+      }
+    },
+    "structure": "long",
+    "size": "xl",
+    "load": 1.0,
+    "seed": 0,
+    "known_optimum": null,
+    "file": "sweep_long_xl_r100_s0.txt",
+    "sha256": "d6b94db3fe1c4422ad04e92aab942d28bba4907dbe93ae8258bf0f0e6f261e11",
+    "reference": {
+      "session": {
+        "bound": 1141,
+        "optimum": null,
+        "status": "FEASIBLE",
+        "capacity_bound": 1399,
+        "seconds": 10.31
+      },
+      "day": {
+        "bound": 1399,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 1399,
+        "seconds": 0.002
+      },
+      "week": {
+        "bound": 1399,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 1399,
+        "seconds": 0.002
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "sweep",
+    "name": "sweep_scarce_xl_r100_s0",
+    "T": 100,
+    "N": 100,
+    "M": 100,
+    "L": 1775,
+    "features": {
+      "class_load_mean": 1.0268333333333333,
+      "class_load_max": 1.2,
+      "teacher_demand_ratio": 1.0268333333333333,
+      "eligible_teachers_mean": 1.92,
+      "single_teacher_subjects": 42,
+      "duration_hist": {
+        "1": 6,
+        "2": 21,
+        "3": 28,
+        "4": 22,
+        "5": 17,
+        "6": 6
+      }
+    },
+    "structure": "scarce",
+    "size": "xl",
+    "load": 1.0,
+    "seed": 0,
+    "known_optimum": null,
+    "file": "sweep_scarce_xl_r100_s0.txt",
+    "sha256": "5b8a629f748a053ccc7477756263665b59accc7eba455bb18ceea6c4c21b19cf",
+    "reference": {
+      "session": {
+        "bound": 1229,
+        "optimum": null,
+        "status": "OPTIMAL",
+        "capacity_bound": 1695,
+        "seconds": 4.538
+      },
+      "day": {
+        "bound": 1695,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 1695,
+        "seconds": 0.002
+      },
+      "week": {
+        "bound": 1695,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 1695,
+        "seconds": 0.002
+      }
+    }
+  },
+  {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "sweep",
+    "name": "sweep_teacherbound_xl_r100_s0",
+    "T": 33,
+    "N": 100,
+    "M": 100,
+    "L": 1783,
+    "features": {
+      "class_load_mean": 1.027,
+      "class_load_max": 1.2,
+      "teacher_demand_ratio": 3.112121212121212,
+      "eligible_teachers_mean": 2.07,
+      "single_teacher_subjects": 32,
+      "duration_hist": {
+        "1": 7,
+        "2": 19,
+        "3": 31,
+        "4": 23,
+        "5": 10,
+        "6": 10
+      }
+    },
+    "structure": "teacherbound",
+    "size": "xl",
+    "load": 1.0,
+    "seed": 0,
+    "known_optimum": null,
+    "file": "sweep_teacherbound_xl_r100_s0.txt",
+    "sha256": "03dadc7021d276659a3892b878bc843018ce994d5053d55af60a950c50b6912b",
+    "reference": {
+      "session": {
+        "bound": 829,
+        "optimum": null,
+        "status": "FEASIBLE",
+        "capacity_bound": 846,
+        "seconds": 10.403
+      },
+      "day": {
+        "bound": 846,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 846,
+        "seconds": 0.002
+      },
+      "week": {
+        "bound": 846,
+        "optimum": null,
+        "status": "CAPACITY_ONLY",
+        "capacity_bound": 846,
+        "seconds": 0.002
+      }
+    }
+  }
+]

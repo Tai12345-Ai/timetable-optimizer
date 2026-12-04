@@ -1,0 +1,58 @@
+{
+  "schema_version": 2,
+  "source": "synthetic_topic8_v2",
+  "family": "hdtt_block2",
+  "name": "hdtt7_block2",
+  "T": 7,
+  "N": 7,
+  "M": 98,
+  "L": 308,
+  "features": {
+    "class_load_mean": 1.0,
+    "class_load_max": 1.0,
+    "teacher_demand_ratio": 1.0,
+    "eligible_teachers_mean": 1.0,
+    "single_teacher_subjects": 98,
+    "duration_hist": {
+      "1": 56,
+      "2": 26,
+      "3": 8,
+      "4": 8
+    }
+  },
+  "xhstt_id": "Artificialhdtt7_XHSTT2014A",
+  "derived_from_XHSTT_not_official": true,
+  "changes": [
+    "rooms dropped",
+    "30-period horizon mapped to Topic 8 60-period week",
+    "every event duplicated to fill 60 periods",
+    "block2: event duration kept as one contiguous block"
+  ],
+  "known_optimum": null,
+  "optimum_proof": null,
+  "file": "hdtt7_block2.txt",
+  "sha256": "0abe644faa41abc3b2a1150e454f0e8ea016ab4ee4b8e666e738ef3a2d1a2e12",
+  "reference": {
+    "session": {
+      "bound": 308,
+      "optimum": null,
+      "status": "OPTIMAL",
+      "capacity_bound": 308,
+      "seconds": 0.041
+    },
+    "day": {
+      "bound": 308,
+      "optimum": null,
+      "status": "OPTIMAL",
+      "capacity_bound": 308,
+      "seconds": 0.066
+    },
+    "week": {
+      "bound": 308,
+      "optimum": null,
+      "status": "OPTIMAL",
+      "capacity_bound": 308,
+      "seconds": 0.015
+    }
+  }
+}

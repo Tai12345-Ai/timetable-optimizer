@@ -1,0 +1,15 @@
+{
+  "source_csv": "results\\main\\benchmark.csv",
+  "policy": "session",
+  "nominal_budget_seconds": 2.0,
+  "anytime_instance": "overload_large_s001",
+  "anytime_solver_seed": 0,
+  "selection_rule": "Largest best-observed objective improvement over Greedy; this is an illustrative selected case, not an average.",
+  "quality_aggregation": "Equal weight for each instance (one recorded solver seed per method in the main experiment).",
+  "runtime_plot": "Measured end-to-end wall time on a logarithmic scale; boxplot hides outlier markers only.",
+  "charts": [
+    "quality_by_family.png",
+    "runtime.png",
+    "anytime.png"
+  ]
+}

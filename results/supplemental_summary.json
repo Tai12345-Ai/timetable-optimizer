@@ -1,0 +1,2041 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-12-04T04:45:25.648602+00:00",
+  "environment": {
+    "code_sha256": "05424da9fbb20c911d3d899fa58eba18f08a3a59902d65e258ec1d64464e0041",
+    "policy": "session",
+    "python": "3.13.1",
+    "ortools": "9.15.6755",
+    "cpu_model": "unknown",
+    "time_limit": 2.0,
+    "workers": 1,
+    "parallel_runs": 1,
+    "gpu_used": false
+  },
+  "inputs": {
+    "main": {
+      "directory": "D:\\BTL\\BTL-TULKH\\results\\main",
+      "runs": 360,
+      "finished_utc": "2026-12-04T03:58:01.044430+00:00",
+      "csv_sha256": "2e8a135d807728c4bd115a1d38fb40d593388bd71c06a321974a36b58e023291",
+      "environment_sha256": "c36687e535a85b28db9dda48f286e0addcebcc0d715424983435c3d4f72f8554"
+    },
+    "repeats": {
+      "directory": "D:\\BTL\\BTL-TULKH\\results\\repeats",
+      "runs": 72,
+      "finished_utc": "2026-12-04T04:00:26.530860+00:00",
+      "csv_sha256": "d09da7029abded1f5e71339324238be8d59b031406232b8c51204fbba2b324c9",
+      "environment_sha256": "6f2c40c057869c641a7c9debd17fd6a39e0752d53f55d6d99045be9445cc624f"
+    },
+    "cold_start": {
+      "directory": "D:\\BTL\\BTL-TULKH\\results\\cold_start",
+      "runs": 24,
+      "finished_utc": "2026-12-04T04:01:08.639076+00:00",
+      "csv_sha256": "216ca1cd255cabe1158d76f6df38f4f7b8e68bbb09da28ead1852c662215abf9",
+      "environment_sha256": "cde17977a25fa0573214c4a73c8e7076654f4eaa789f5d6653c9974ce1c0723c"
+    },
+    "stress": {
+      "directory": "D:\\BTL\\BTL-TULKH\\results\\stress",
+      "runs": 6,
+      "finished_utc": "2026-12-04T04:01:18.477311+00:00",
+      "csv_sha256": "037a440842cd86a073dedc2e7f4aaf107c1aac30d97f97009a9b818517c6a143",
+      "environment_sha256": "b87e3f1e475ec30a2d458070b12ab246b424d6d89a44e35935eda843a950cfc4"
+    }
+  },
+  "repeats": [
+    {
+      "instance": "mixed_large_s000",
+      "family": "mixed",
+      "size": "large",
+      "instance_seed": 0,
+      "method": "ils",
+      "L": 795,
+      "solver_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective": {
+        "n": 5,
+        "mean": 355.2,
+        "sample_std": 0.4472135954999579,
+        "min": 355,
+        "max": 356
+      },
+      "measured_wall_seconds": {
+        "n": 5,
+        "mean": 2.0010821199997735,
+        "sample_std": 0.0012952647845008098,
+        "min": 2.000160699999469,
+        "max": 2.0030221999995774
+      },
+      "status_counts": {
+        "FEASIBLE": 5
+      },
+      "seed_results": [
+        {
+          "seed": 0,
+          "objective": 355,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.001823300000069,
+          "source_group": "main",
+          "result_json": "runs/mixed_large_s000__ils__s0.json"
+        },
+        {
+          "seed": 1,
+          "objective": 355,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0030221999995774,
+          "source_group": "repeats",
+          "result_json": "runs/mixed_large_s000__ils__s1.json"
+        },
+        {
+          "seed": 2,
+          "objective": 355,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0001971000001504,
+          "source_group": "repeats",
+          "result_json": "runs/mixed_large_s000__ils__s2.json"
+        },
+        {
+          "seed": 3,
+          "objective": 356,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0002072999996017,
+          "source_group": "repeats",
+          "result_json": "runs/mixed_large_s000__ils__s3.json"
+        },
+        {
+          "seed": 4,
+          "objective": 355,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.000160699999469,
+          "source_group": "repeats",
+          "result_json": "runs/mixed_large_s000__ils__s4.json"
+        }
+      ]
+    },
+    {
+      "instance": "mixed_large_s000",
+      "family": "mixed",
+      "size": "large",
+      "instance_seed": 0,
+      "method": "lns",
+      "L": 795,
+      "solver_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective": {
+        "n": 5,
+        "mean": 344.8,
+        "sample_std": 1.9235384061671346,
+        "min": 342,
+        "max": 347
+      },
+      "measured_wall_seconds": {
+        "n": 5,
+        "mean": 2.0043577399999775,
+        "sample_std": 0.0008146469070071679,
+        "min": 2.0031302999996115,
+        "max": 2.0053602999996656
+      },
+      "status_counts": {
+        "FEASIBLE": 5
+      },
+      "seed_results": [
+        {
+          "seed": 0,
+          "objective": 347,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0041448000001765,
+          "source_group": "main",
+          "result_json": "runs/mixed_large_s000__lns__s0.json"
+        },
+        {
+          "seed": 1,
+          "objective": 344,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0045477000003302,
+          "source_group": "repeats",
+          "result_json": "runs/mixed_large_s000__lns__s1.json"
+        },
+        {
+          "seed": 2,
+          "objective": 345,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0046056000001045,
+          "source_group": "repeats",
+          "result_json": "runs/mixed_large_s000__lns__s2.json"
+        },
+        {
+          "seed": 3,
+          "objective": 342,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0031302999996115,
+          "source_group": "repeats",
+          "result_json": "runs/mixed_large_s000__lns__s3.json"
+        },
+        {
+          "seed": 4,
+          "objective": 346,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0053602999996656,
+          "source_group": "repeats",
+          "result_json": "runs/mixed_large_s000__lns__s4.json"
+        }
+      ]
+    },
+    {
+      "instance": "mixed_large_s000",
+      "family": "mixed",
+      "size": "large",
+      "instance_seed": 0,
+      "method": "sa",
+      "L": 795,
+      "solver_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective": {
+        "n": 5,
+        "mean": 353.6,
+        "sample_std": 1.51657508881031,
+        "min": 351,
+        "max": 355
+      },
+      "measured_wall_seconds": {
+        "n": 5,
+        "mean": 2.000725759999932,
+        "sample_std": 0.0008115078391230514,
+        "min": 2.000080999999227,
+        "max": 2.001669999999649
+      },
+      "status_counts": {
+        "FEASIBLE": 5
+      },
+      "seed_results": [
+        {
+          "seed": 0,
+          "objective": 354,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0015551000001324,
+          "source_group": "main",
+          "result_json": "runs/mixed_large_s000__sa__s0.json"
+        },
+        {
+          "seed": 1,
+          "objective": 354,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.001669999999649,
+          "source_group": "repeats",
+          "result_json": "runs/mixed_large_s000__sa__s1.json"
+        },
+        {
+          "seed": 2,
+          "objective": 354,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.000080999999227,
+          "source_group": "repeats",
+          "result_json": "runs/mixed_large_s000__sa__s2.json"
+        },
+        {
+          "seed": 3,
+          "objective": 355,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.000130100000206,
+          "source_group": "repeats",
+          "result_json": "runs/mixed_large_s000__sa__s3.json"
+        },
+        {
+          "seed": 4,
+          "objective": 351,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.000192600000446,
+          "source_group": "repeats",
+          "result_json": "runs/mixed_large_s000__sa__s4.json"
+        }
+      ]
+    },
+    {
+      "instance": "mixed_medium_s000",
+      "family": "mixed",
+      "size": "medium",
+      "instance_seed": 0,
+      "method": "ils",
+      "L": 292,
+      "solver_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective": {
+        "n": 5,
+        "mean": 143.4,
+        "sample_std": 0.5477225575051661,
+        "min": 143,
+        "max": 144
+      },
+      "measured_wall_seconds": {
+        "n": 5,
+        "mean": 2.0001756799998476,
+        "sample_std": 0.00011321924280311606,
+        "min": 2.000067500000114,
+        "max": 2.000313699999424
+      },
+      "status_counts": {
+        "FEASIBLE": 5
+      },
+      "seed_results": [
+        {
+          "seed": 0,
+          "objective": 144,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.000067500000114,
+          "source_group": "main",
+          "result_json": "runs/mixed_medium_s000__ils__s0.json"
+        },
+        {
+          "seed": 1,
+          "objective": 143,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.000313699999424,
+          "source_group": "repeats",
+          "result_json": "runs/mixed_medium_s000__ils__s1.json"
+        },
+        {
+          "seed": 2,
+          "objective": 143,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.00014740000006,
+          "source_group": "repeats",
+          "result_json": "runs/mixed_medium_s000__ils__s2.json"
+        },
+        {
+          "seed": 3,
+          "objective": 143,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0002741999996942,
+          "source_group": "repeats",
+          "result_json": "runs/mixed_medium_s000__ils__s3.json"
+        },
+        {
+          "seed": 4,
+          "objective": 144,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0000755999999456,
+          "source_group": "repeats",
+          "result_json": "runs/mixed_medium_s000__ils__s4.json"
+        }
+      ]
+    },
+    {
+      "instance": "mixed_medium_s000",
+      "family": "mixed",
+      "size": "medium",
+      "instance_seed": 0,
+      "method": "lns",
+      "L": 292,
+      "solver_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective": {
+        "n": 5,
+        "mean": 142.4,
+        "sample_std": 0.8944271909999159,
+        "min": 141,
+        "max": 143
+      },
+      "measured_wall_seconds": {
+        "n": 5,
+        "mean": 2.002556480000385,
+        "sample_std": 0.001237322098932445,
+        "min": 2.001651000000493,
+        "max": 2.0042241999999533
+      },
+      "status_counts": {
+        "FEASIBLE": 5
+      },
+      "seed_results": [
+        {
+          "seed": 0,
+          "objective": 143,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0042241999999533,
+          "source_group": "main",
+          "result_json": "runs/mixed_medium_s000__lns__s0.json"
+        },
+        {
+          "seed": 1,
+          "objective": 143,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0016535000004296,
+          "source_group": "repeats",
+          "result_json": "runs/mixed_medium_s000__lns__s1.json"
+        },
+        {
+          "seed": 2,
+          "objective": 143,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.001651000000493,
+          "source_group": "repeats",
+          "result_json": "runs/mixed_medium_s000__lns__s2.json"
+        },
+        {
+          "seed": 3,
+          "objective": 142,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.001705600000605,
+          "source_group": "repeats",
+          "result_json": "runs/mixed_medium_s000__lns__s3.json"
+        },
+        {
+          "seed": 4,
+          "objective": 141,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.003548100000444,
+          "source_group": "repeats",
+          "result_json": "runs/mixed_medium_s000__lns__s4.json"
+        }
+      ]
+    },
+    {
+      "instance": "mixed_medium_s000",
+      "family": "mixed",
+      "size": "medium",
+      "instance_seed": 0,
+      "method": "sa",
+      "L": 292,
+      "solver_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective": {
+        "n": 5,
+        "mean": 144,
+        "sample_std": 0.0,
+        "min": 144,
+        "max": 144
+      },
+      "measured_wall_seconds": {
+        "n": 5,
+        "mean": 2.0001568400000904,
+        "sample_std": 0.00014971695988203954,
+        "min": 2.000060499999563,
+        "max": 2.0004192000005787
+      },
+      "status_counts": {
+        "FEASIBLE": 5
+      },
+      "seed_results": [
+        {
+          "seed": 0,
+          "objective": 144,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0004192000005787,
+          "source_group": "main",
+          "result_json": "runs/mixed_medium_s000__sa__s0.json"
+        },
+        {
+          "seed": 1,
+          "objective": 144,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0001408999996784,
+          "source_group": "repeats",
+          "result_json": "runs/mixed_medium_s000__sa__s1.json"
+        },
+        {
+          "seed": 2,
+          "objective": 144,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0000779000001785,
+          "source_group": "repeats",
+          "result_json": "runs/mixed_medium_s000__sa__s2.json"
+        },
+        {
+          "seed": 3,
+          "objective": 144,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.000060499999563,
+          "source_group": "repeats",
+          "result_json": "runs/mixed_medium_s000__sa__s3.json"
+        },
+        {
+          "seed": 4,
+          "objective": 144,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0000857000004544,
+          "source_group": "repeats",
+          "result_json": "runs/mixed_medium_s000__sa__s4.json"
+        }
+      ]
+    },
+    {
+      "instance": "mixed_small_s000",
+      "family": "mixed",
+      "size": "small",
+      "instance_seed": 0,
+      "method": "ils",
+      "L": 69,
+      "solver_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective": {
+        "n": 5,
+        "mean": 54,
+        "sample_std": 0.0,
+        "min": 54,
+        "max": 54
+      },
+      "measured_wall_seconds": {
+        "n": 5,
+        "mean": 2.000099399999999,
+        "sample_std": 3.3899926269078794e-05,
+        "min": 2.0000734999994165,
+        "max": 2.0001499999998487
+      },
+      "status_counts": {
+        "FEASIBLE": 5
+      },
+      "seed_results": [
+        {
+          "seed": 0,
+          "objective": 54,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.000077599999713,
+          "source_group": "main",
+          "result_json": "runs/mixed_small_s000__ils__s0.json"
+        },
+        {
+          "seed": 1,
+          "objective": 54,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0001499999998487,
+          "source_group": "repeats",
+          "result_json": "runs/mixed_small_s000__ils__s1.json"
+        },
+        {
+          "seed": 2,
+          "objective": 54,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.000119000000268,
+          "source_group": "repeats",
+          "result_json": "runs/mixed_small_s000__ils__s2.json"
+        },
+        {
+          "seed": 3,
+          "objective": 54,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0000734999994165,
+          "source_group": "repeats",
+          "result_json": "runs/mixed_small_s000__ils__s3.json"
+        },
+        {
+          "seed": 4,
+          "objective": 54,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0000769000007494,
+          "source_group": "repeats",
+          "result_json": "runs/mixed_small_s000__ils__s4.json"
+        }
+      ]
+    },
+    {
+      "instance": "mixed_small_s000",
+      "family": "mixed",
+      "size": "small",
+      "instance_seed": 0,
+      "method": "lns",
+      "L": 69,
+      "solver_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective": {
+        "n": 5,
+        "mean": 54,
+        "sample_std": 0.0,
+        "min": 54,
+        "max": 54
+      },
+      "measured_wall_seconds": {
+        "n": 5,
+        "mean": 2.001484359999631,
+        "sample_std": 0.0007868611266903232,
+        "min": 2.0005452999994304,
+        "max": 2.002427199999147
+      },
+      "status_counts": {
+        "FEASIBLE": 5
+      },
+      "seed_results": [
+        {
+          "seed": 0,
+          "objective": 54,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0020989999993617,
+          "source_group": "main",
+          "result_json": "runs/mixed_small_s000__lns__s0.json"
+        },
+        {
+          "seed": 1,
+          "objective": 54,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.002427199999147,
+          "source_group": "repeats",
+          "result_json": "runs/mixed_small_s000__lns__s1.json"
+        },
+        {
+          "seed": 2,
+          "objective": 54,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0014367000003404,
+          "source_group": "repeats",
+          "result_json": "runs/mixed_small_s000__lns__s2.json"
+        },
+        {
+          "seed": 3,
+          "objective": 54,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.000913599999876,
+          "source_group": "repeats",
+          "result_json": "runs/mixed_small_s000__lns__s3.json"
+        },
+        {
+          "seed": 4,
+          "objective": 54,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0005452999994304,
+          "source_group": "repeats",
+          "result_json": "runs/mixed_small_s000__lns__s4.json"
+        }
+      ]
+    },
+    {
+      "instance": "mixed_small_s000",
+      "family": "mixed",
+      "size": "small",
+      "instance_seed": 0,
+      "method": "sa",
+      "L": 69,
+      "solver_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective": {
+        "n": 5,
+        "mean": 54,
+        "sample_std": 0.0,
+        "min": 54,
+        "max": 54
+      },
+      "measured_wall_seconds": {
+        "n": 5,
+        "mean": 2.0001296999998885,
+        "sample_std": 7.463588305060334e-05,
+        "min": 2.0000755000000936,
+        "max": 2.0002431000002616
+      },
+      "status_counts": {
+        "FEASIBLE": 5
+      },
+      "seed_results": [
+        {
+          "seed": 0,
+          "objective": 54,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0002431000002616,
+          "source_group": "main",
+          "result_json": "runs/mixed_small_s000__sa__s0.json"
+        },
+        {
+          "seed": 1,
+          "objective": 54,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0000805999998192,
+          "source_group": "repeats",
+          "result_json": "runs/mixed_small_s000__sa__s1.json"
+        },
+        {
+          "seed": 2,
+          "objective": 54,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0001695000000836,
+          "source_group": "repeats",
+          "result_json": "runs/mixed_small_s000__sa__s2.json"
+        },
+        {
+          "seed": 3,
+          "objective": 54,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0000797999991846,
+          "source_group": "repeats",
+          "result_json": "runs/mixed_small_s000__sa__s3.json"
+        },
+        {
+          "seed": 4,
+          "objective": 54,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0000755000000936,
+          "source_group": "repeats",
+          "result_json": "runs/mixed_small_s000__sa__s4.json"
+        }
+      ]
+    },
+    {
+      "instance": "scarce_large_s000",
+      "family": "scarce",
+      "size": "large",
+      "instance_seed": 0,
+      "method": "ils",
+      "L": 796,
+      "solver_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective": {
+        "n": 5,
+        "mean": 278.4,
+        "sample_std": 0.5477225575051661,
+        "min": 278,
+        "max": 279
+      },
+      "measured_wall_seconds": {
+        "n": 5,
+        "mean": 2.0001926599999935,
+        "sample_std": 5.9434359057060614e-05,
+        "min": 2.0001216999999087,
+        "max": 2.0002699000006032
+      },
+      "status_counts": {
+        "FEASIBLE": 5
+      },
+      "seed_results": [
+        {
+          "seed": 0,
+          "objective": 278,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0001807999997254,
+          "source_group": "main",
+          "result_json": "runs/scarce_large_s000__ils__s0.json"
+        },
+        {
+          "seed": 1,
+          "objective": 278,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0002699000006032,
+          "source_group": "repeats",
+          "result_json": "runs/scarce_large_s000__ils__s1.json"
+        },
+        {
+          "seed": 2,
+          "objective": 279,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0001216999999087,
+          "source_group": "repeats",
+          "result_json": "runs/scarce_large_s000__ils__s2.json"
+        },
+        {
+          "seed": 3,
+          "objective": 279,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0002340000000913,
+          "source_group": "repeats",
+          "result_json": "runs/scarce_large_s000__ils__s3.json"
+        },
+        {
+          "seed": 4,
+          "objective": 278,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.000156899999638,
+          "source_group": "repeats",
+          "result_json": "runs/scarce_large_s000__ils__s4.json"
+        }
+      ]
+    },
+    {
+      "instance": "scarce_large_s000",
+      "family": "scarce",
+      "size": "large",
+      "instance_seed": 0,
+      "method": "lns",
+      "L": 796,
+      "solver_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective": {
+        "n": 5,
+        "mean": 275.8,
+        "sample_std": 0.4472135954999579,
+        "min": 275,
+        "max": 276
+      },
+      "measured_wall_seconds": {
+        "n": 5,
+        "mean": 1.9992117600000712,
+        "sample_std": 0.0046115015627604845,
+        "min": 1.9909999999999854,
+        "max": 2.0018159000001106
+      },
+      "status_counts": {
+        "FEASIBLE": 5
+      },
+      "seed_results": [
+        {
+          "seed": 0,
+          "objective": 276,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0018159000001106,
+          "source_group": "main",
+          "result_json": "runs/scarce_large_s000__lns__s0.json"
+        },
+        {
+          "seed": 1,
+          "objective": 276,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.001575899999807,
+          "source_group": "repeats",
+          "result_json": "runs/scarce_large_s000__lns__s1.json"
+        },
+        {
+          "seed": 2,
+          "objective": 276,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.000833600000078,
+          "source_group": "repeats",
+          "result_json": "runs/scarce_large_s000__lns__s2.json"
+        },
+        {
+          "seed": 3,
+          "objective": 275,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0008334000003742,
+          "source_group": "repeats",
+          "result_json": "runs/scarce_large_s000__lns__s3.json"
+        },
+        {
+          "seed": 4,
+          "objective": 276,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 1.9909999999999854,
+          "source_group": "repeats",
+          "result_json": "runs/scarce_large_s000__lns__s4.json"
+        }
+      ]
+    },
+    {
+      "instance": "scarce_large_s000",
+      "family": "scarce",
+      "size": "large",
+      "instance_seed": 0,
+      "method": "sa",
+      "L": 796,
+      "solver_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective": {
+        "n": 5,
+        "mean": 278.8,
+        "sample_std": 0.8366600265340756,
+        "min": 278,
+        "max": 280
+      },
+      "measured_wall_seconds": {
+        "n": 5,
+        "mean": 2.00026052000012,
+        "sample_std": 0.000192091168728838,
+        "min": 2.0000763999996707,
+        "max": 2.0005667000004905
+      },
+      "status_counts": {
+        "FEASIBLE": 5
+      },
+      "seed_results": [
+        {
+          "seed": 0,
+          "objective": 278,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0000763999996707,
+          "source_group": "main",
+          "result_json": "runs/scarce_large_s000__sa__s0.json"
+        },
+        {
+          "seed": 1,
+          "objective": 280,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0005667000004905,
+          "source_group": "repeats",
+          "result_json": "runs/scarce_large_s000__sa__s1.json"
+        },
+        {
+          "seed": 2,
+          "objective": 278,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.000253000000157,
+          "source_group": "repeats",
+          "result_json": "runs/scarce_large_s000__sa__s2.json"
+        },
+        {
+          "seed": 3,
+          "objective": 279,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.000121600000057,
+          "source_group": "repeats",
+          "result_json": "runs/scarce_large_s000__sa__s3.json"
+        },
+        {
+          "seed": 4,
+          "objective": 279,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0002849000002243,
+          "source_group": "repeats",
+          "result_json": "runs/scarce_large_s000__sa__s4.json"
+        }
+      ]
+    },
+    {
+      "instance": "scarce_medium_s000",
+      "family": "scarce",
+      "size": "medium",
+      "instance_seed": 0,
+      "method": "ils",
+      "L": 273,
+      "solver_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective": {
+        "n": 5,
+        "mean": 114,
+        "sample_std": 0.0,
+        "min": 114,
+        "max": 114
+      },
+      "measured_wall_seconds": {
+        "n": 5,
+        "mean": 2.0001247799998962,
+        "sample_std": 6.332291803912504e-05,
+        "min": 2.000087899999926,
+        "max": 2.000237699999161
+      },
+      "status_counts": {
+        "FEASIBLE": 5
+      },
+      "seed_results": [
+        {
+          "seed": 0,
+          "objective": 114,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.000098900000012,
+          "source_group": "main",
+          "result_json": "runs/scarce_medium_s000__ils__s0.json"
+        },
+        {
+          "seed": 1,
+          "objective": 114,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.000099300000329,
+          "source_group": "repeats",
+          "result_json": "runs/scarce_medium_s000__ils__s1.json"
+        },
+        {
+          "seed": 2,
+          "objective": 114,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.000087899999926,
+          "source_group": "repeats",
+          "result_json": "runs/scarce_medium_s000__ils__s2.json"
+        },
+        {
+          "seed": 3,
+          "objective": 114,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0001001000000542,
+          "source_group": "repeats",
+          "result_json": "runs/scarce_medium_s000__ils__s3.json"
+        },
+        {
+          "seed": 4,
+          "objective": 114,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.000237699999161,
+          "source_group": "repeats",
+          "result_json": "runs/scarce_medium_s000__ils__s4.json"
+        }
+      ]
+    },
+    {
+      "instance": "scarce_medium_s000",
+      "family": "scarce",
+      "size": "medium",
+      "instance_seed": 0,
+      "method": "lns",
+      "L": 273,
+      "solver_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective": {
+        "n": 5,
+        "mean": 113.4,
+        "sample_std": 0.5477225575051661,
+        "min": 113,
+        "max": 114
+      },
+      "measured_wall_seconds": {
+        "n": 5,
+        "mean": 2.002260960000058,
+        "sample_std": 0.0016209320676451489,
+        "min": 2.001063400000021,
+        "max": 2.004684300000008
+      },
+      "status_counts": {
+        "FEASIBLE": 5
+      },
+      "seed_results": [
+        {
+          "seed": 0,
+          "objective": 114,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.001189300000078,
+          "source_group": "main",
+          "result_json": "runs/scarce_medium_s000__lns__s0.json"
+        },
+        {
+          "seed": 1,
+          "objective": 113,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0011733000001186,
+          "source_group": "repeats",
+          "result_json": "runs/scarce_medium_s000__lns__s1.json"
+        },
+        {
+          "seed": 2,
+          "objective": 114,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0031945000000633,
+          "source_group": "repeats",
+          "result_json": "runs/scarce_medium_s000__lns__s2.json"
+        },
+        {
+          "seed": 3,
+          "objective": 113,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.001063400000021,
+          "source_group": "repeats",
+          "result_json": "runs/scarce_medium_s000__lns__s3.json"
+        },
+        {
+          "seed": 4,
+          "objective": 113,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.004684300000008,
+          "source_group": "repeats",
+          "result_json": "runs/scarce_medium_s000__lns__s4.json"
+        }
+      ]
+    },
+    {
+      "instance": "scarce_medium_s000",
+      "family": "scarce",
+      "size": "medium",
+      "instance_seed": 0,
+      "method": "sa",
+      "L": 273,
+      "solver_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective": {
+        "n": 5,
+        "mean": 114,
+        "sample_std": 0.0,
+        "min": 114,
+        "max": 114
+      },
+      "measured_wall_seconds": {
+        "n": 5,
+        "mean": 2.0000934600000617,
+        "sample_std": 1.1234010712521564e-05,
+        "min": 2.00008120000075,
+        "max": 2.000108799999907
+      },
+      "status_counts": {
+        "FEASIBLE": 5
+      },
+      "seed_results": [
+        {
+          "seed": 0,
+          "objective": 114,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0001007000000754,
+          "source_group": "main",
+          "result_json": "runs/scarce_medium_s000__sa__s0.json"
+        },
+        {
+          "seed": 1,
+          "objective": 114,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.00008120000075,
+          "source_group": "repeats",
+          "result_json": "runs/scarce_medium_s000__sa__s1.json"
+        },
+        {
+          "seed": 2,
+          "objective": 114,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.000108799999907,
+          "source_group": "repeats",
+          "result_json": "runs/scarce_medium_s000__sa__s2.json"
+        },
+        {
+          "seed": 3,
+          "objective": 114,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.000085699999545,
+          "source_group": "repeats",
+          "result_json": "runs/scarce_medium_s000__sa__s3.json"
+        },
+        {
+          "seed": 4,
+          "objective": 114,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.000090900000032,
+          "source_group": "repeats",
+          "result_json": "runs/scarce_medium_s000__sa__s4.json"
+        }
+      ]
+    },
+    {
+      "instance": "scarce_small_s000",
+      "family": "scarce",
+      "size": "small",
+      "instance_seed": 0,
+      "method": "ils",
+      "L": 67,
+      "solver_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective": {
+        "n": 5,
+        "mean": 49,
+        "sample_std": 0.0,
+        "min": 49,
+        "max": 49
+      },
+      "measured_wall_seconds": {
+        "n": 5,
+        "mean": 2.0000634199999694,
+        "sample_std": 1.6951754947122172e-05,
+        "min": 2.000048200000492,
+        "max": 2.0000891999998203
+      },
+      "status_counts": {
+        "FEASIBLE": 5
+      },
+      "seed_results": [
+        {
+          "seed": 0,
+          "objective": 49,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0000718999999663,
+          "source_group": "main",
+          "result_json": "runs/scarce_small_s000__ils__s0.json"
+        },
+        {
+          "seed": 1,
+          "objective": 49,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.000053800000387,
+          "source_group": "repeats",
+          "result_json": "runs/scarce_small_s000__ils__s1.json"
+        },
+        {
+          "seed": 2,
+          "objective": 49,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0000539999991815,
+          "source_group": "repeats",
+          "result_json": "runs/scarce_small_s000__ils__s2.json"
+        },
+        {
+          "seed": 3,
+          "objective": 49,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0000891999998203,
+          "source_group": "repeats",
+          "result_json": "runs/scarce_small_s000__ils__s3.json"
+        },
+        {
+          "seed": 4,
+          "objective": 49,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.000048200000492,
+          "source_group": "repeats",
+          "result_json": "runs/scarce_small_s000__ils__s4.json"
+        }
+      ]
+    },
+    {
+      "instance": "scarce_small_s000",
+      "family": "scarce",
+      "size": "small",
+      "instance_seed": 0,
+      "method": "lns",
+      "L": 67,
+      "solver_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective": {
+        "n": 5,
+        "mean": 49,
+        "sample_std": 0.0,
+        "min": 49,
+        "max": 49
+      },
+      "measured_wall_seconds": {
+        "n": 5,
+        "mean": 2.000814139999966,
+        "sample_std": 0.0003635124592754123,
+        "min": 2.000381099999686,
+        "max": 2.001333899999736
+      },
+      "status_counts": {
+        "FEASIBLE": 5
+      },
+      "seed_results": [
+        {
+          "seed": 0,
+          "objective": 49,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0005928999999014,
+          "source_group": "main",
+          "result_json": "runs/scarce_small_s000__lns__s0.json"
+        },
+        {
+          "seed": 1,
+          "objective": 49,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.001333899999736,
+          "source_group": "repeats",
+          "result_json": "runs/scarce_small_s000__lns__s1.json"
+        },
+        {
+          "seed": 2,
+          "objective": 49,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0009617000005164,
+          "source_group": "repeats",
+          "result_json": "runs/scarce_small_s000__lns__s2.json"
+        },
+        {
+          "seed": 3,
+          "objective": 49,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.000381099999686,
+          "source_group": "repeats",
+          "result_json": "runs/scarce_small_s000__lns__s3.json"
+        },
+        {
+          "seed": 4,
+          "objective": 49,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0008010999999897,
+          "source_group": "repeats",
+          "result_json": "runs/scarce_small_s000__lns__s4.json"
+        }
+      ]
+    },
+    {
+      "instance": "scarce_small_s000",
+      "family": "scarce",
+      "size": "small",
+      "instance_seed": 0,
+      "method": "sa",
+      "L": 67,
+      "solver_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "objective": {
+        "n": 5,
+        "mean": 49,
+        "sample_std": 0.0,
+        "min": 49,
+        "max": 49
+      },
+      "measured_wall_seconds": {
+        "n": 5,
+        "mean": 2.000047799999993,
+        "sample_std": 7.149824983545272e-06,
+        "min": 2.000039900000047,
+        "max": 2.0000578999997742
+      },
+      "status_counts": {
+        "FEASIBLE": 5
+      },
+      "seed_results": [
+        {
+          "seed": 0,
+          "objective": 49,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.000039900000047,
+          "source_group": "main",
+          "result_json": "runs/scarce_small_s000__sa__s0.json"
+        },
+        {
+          "seed": 1,
+          "objective": 49,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0000503999999637,
+          "source_group": "repeats",
+          "result_json": "runs/scarce_small_s000__sa__s1.json"
+        },
+        {
+          "seed": 2,
+          "objective": 49,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.000042100000428,
+          "source_group": "repeats",
+          "result_json": "runs/scarce_small_s000__sa__s2.json"
+        },
+        {
+          "seed": 3,
+          "objective": 49,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.000048699999752,
+          "source_group": "repeats",
+          "result_json": "runs/scarce_small_s000__sa__s3.json"
+        },
+        {
+          "seed": 4,
+          "objective": 49,
+          "status": "FEASIBLE",
+          "measured_wall_seconds": 2.0000578999997742,
+          "source_group": "repeats",
+          "result_json": "runs/scarce_small_s000__sa__s4.json"
+        }
+      ]
+    }
+  ],
+  "warm_cold": {
+    "n_pairs": 24,
+    "delta_definition": "warm objective minus cold objective",
+    "by_method": [
+      {
+        "method": "cp_sat",
+        "n_pairs": 12,
+        "objective_delta": {
+          "n": 12,
+          "mean": 130.41666666666666,
+          "sample_std": 136.1232451816657,
+          "min": 0,
+          "max": 367
+        },
+        "warm_better": 10,
+        "equal": 2,
+        "cold_better": 0,
+        "warm_measured_wall_seconds": {
+          "n": 12,
+          "mean": 1.5567867750000535,
+          "sample_std": 0.8269974107023705,
+          "min": 0.009941000000253553,
+          "max": 2.02422579999984
+        },
+        "cold_measured_wall_seconds": {
+          "n": 12,
+          "mean": 1.75827612499999,
+          "sample_std": 0.5966869114757533,
+          "min": 0.1484227999999348,
+          "max": 2.0105319000003874
+        },
+        "warm_status_counts": {
+          "UNKNOWN": 1,
+          "FEASIBLE": 8,
+          "OPTIMAL": 3
+        },
+        "cold_status_counts": {
+          "UNKNOWN": 6,
+          "FEASIBLE": 4,
+          "OPTIMAL": 2
+        }
+      },
+      {
+        "method": "mip",
+        "n_pairs": 12,
+        "objective_delta": {
+          "n": 12,
+          "mean": 72.25,
+          "sample_std": 132.7630322313886,
+          "min": -1,
+          "max": 367
+        },
+        "warm_better": 8,
+        "equal": 3,
+        "cold_better": 1,
+        "warm_measured_wall_seconds": {
+          "n": 12,
+          "mean": 1.7498757750000398,
+          "sample_std": 1.2835161361863507,
+          "min": 0.005366700000195124,
+          "max": 4.140366300000096
+        },
+        "cold_measured_wall_seconds": {
+          "n": 12,
+          "mean": 1.6884635833334112,
+          "sample_std": 0.7999787421396006,
+          "min": 0.4710101000000577,
+          "max": 2.7214672999998584
+        },
+        "warm_status_counts": {
+          "FEASIBLE": 8,
+          "OPTIMAL": 4
+        },
+        "cold_status_counts": {
+          "FEASIBLE": 8,
+          "OPTIMAL": 4
+        }
+      }
+    ],
+    "pairs": [
+      {
+        "instance": "mixed_large_s000",
+        "family": "mixed",
+        "size": "large",
+        "method": "cp_sat",
+        "L": 795,
+        "solver_seed": 0,
+        "warm_objective": 341,
+        "cold_objective": 0,
+        "delta_warm_minus_cold": 341,
+        "warm_status": "UNKNOWN",
+        "cold_status": "UNKNOWN",
+        "warm_bound": 385.0,
+        "cold_bound": 385.0,
+        "warm_measured_wall_seconds": 2.010099999999966,
+        "cold_measured_wall_seconds": 2.0082871999993586,
+        "warm_seed_objective": 341,
+        "warm_seed_wall_seconds": 0.09512389999963489
+      },
+      {
+        "instance": "mixed_large_s000",
+        "family": "mixed",
+        "size": "large",
+        "method": "mip",
+        "L": 795,
+        "solver_seed": 0,
+        "warm_objective": 341,
+        "cold_objective": 0,
+        "delta_warm_minus_cold": 341,
+        "warm_status": "FEASIBLE",
+        "cold_status": "FEASIBLE",
+        "warm_bound": 385.0,
+        "cold_bound": 385.0,
+        "warm_measured_wall_seconds": 2.4567698999999266,
+        "cold_measured_wall_seconds": 2.4069327000006524,
+        "warm_seed_objective": 341,
+        "warm_seed_wall_seconds": 0.12433410000039657
+      },
+      {
+        "instance": "mixed_medium_s000",
+        "family": "mixed",
+        "size": "medium",
+        "method": "cp_sat",
+        "L": 292,
+        "solver_seed": 0,
+        "warm_objective": 139,
+        "cold_objective": 0,
+        "delta_warm_minus_cold": 139,
+        "warm_status": "FEASIBLE",
+        "cold_status": "UNKNOWN",
+        "warm_bound": 162.0,
+        "cold_bound": 162.0,
+        "warm_measured_wall_seconds": 2.0048643000000084,
+        "cold_measured_wall_seconds": 2.0025377000001754,
+        "warm_seed_objective": 139,
+        "warm_seed_wall_seconds": 0.03621740000016871
+      },
+      {
+        "instance": "mixed_medium_s000",
+        "family": "mixed",
+        "size": "medium",
+        "method": "mip",
+        "L": 292,
+        "solver_seed": 0,
+        "warm_objective": 139,
+        "cold_objective": 122,
+        "delta_warm_minus_cold": 17,
+        "warm_status": "FEASIBLE",
+        "cold_status": "FEASIBLE",
+        "warm_bound": 162.0,
+        "cold_bound": 162.0,
+        "warm_measured_wall_seconds": 2.024174099999982,
+        "cold_measured_wall_seconds": 1.7048931999997876,
+        "warm_seed_objective": 139,
+        "warm_seed_wall_seconds": 0.04914889999963634
+      },
+      {
+        "instance": "mixed_small_s000",
+        "family": "mixed",
+        "size": "small",
+        "method": "cp_sat",
+        "L": 69,
+        "solver_seed": 0,
+        "warm_objective": 54,
+        "cold_objective": 50,
+        "delta_warm_minus_cold": 4,
+        "warm_status": "FEASIBLE",
+        "cold_status": "FEASIBLE",
+        "warm_bound": 63.0,
+        "cold_bound": 63.0,
+        "warm_measured_wall_seconds": 2.002778500000204,
+        "cold_measured_wall_seconds": 2.0028486000001067,
+        "warm_seed_objective": 54,
+        "warm_seed_wall_seconds": 0.03329040000062378
+      },
+      {
+        "instance": "mixed_small_s000",
+        "family": "mixed",
+        "size": "small",
+        "method": "mip",
+        "L": 69,
+        "solver_seed": 0,
+        "warm_objective": 54,
+        "cold_objective": 54,
+        "delta_warm_minus_cold": 0,
+        "warm_status": "OPTIMAL",
+        "cold_status": "OPTIMAL",
+        "warm_bound": 54.0,
+        "cold_bound": 54.0,
+        "warm_measured_wall_seconds": 0.8403203999996549,
+        "cold_measured_wall_seconds": 1.4186077000003934,
+        "warm_seed_objective": 54,
+        "warm_seed_wall_seconds": 0.01844589999927848
+      },
+      {
+        "instance": "overload_large_s000",
+        "family": "overload",
+        "size": "large",
+        "method": "cp_sat",
+        "L": 1179,
+        "solver_seed": 0,
+        "warm_objective": 367,
+        "cold_objective": 0,
+        "delta_warm_minus_cold": 367,
+        "warm_status": "FEASIBLE",
+        "cold_status": "UNKNOWN",
+        "warm_bound": 417.0,
+        "cold_bound": 417.0,
+        "warm_measured_wall_seconds": 2.02422579999984,
+        "cold_measured_wall_seconds": 2.0105319000003874,
+        "warm_seed_objective": 367,
+        "warm_seed_wall_seconds": 0.1952197000000524
+      },
+      {
+        "instance": "overload_large_s000",
+        "family": "overload",
+        "size": "large",
+        "method": "mip",
+        "L": 1179,
+        "solver_seed": 0,
+        "warm_objective": 367,
+        "cold_objective": 0,
+        "delta_warm_minus_cold": 367,
+        "warm_status": "FEASIBLE",
+        "cold_status": "FEASIBLE",
+        "warm_bound": 417.0,
+        "cold_bound": 417.0,
+        "warm_measured_wall_seconds": 2.9612145000000965,
+        "cold_measured_wall_seconds": 2.7214672999998584,
+        "warm_seed_objective": 367,
+        "warm_seed_wall_seconds": 0.12075699999968492
+      },
+      {
+        "instance": "overload_medium_s000",
+        "family": "overload",
+        "size": "medium",
+        "method": "cp_sat",
+        "L": 429,
+        "solver_seed": 0,
+        "warm_objective": 165,
+        "cold_objective": 0,
+        "delta_warm_minus_cold": 165,
+        "warm_status": "FEASIBLE",
+        "cold_status": "UNKNOWN",
+        "warm_bound": 177.0,
+        "cold_bound": 177.0,
+        "warm_measured_wall_seconds": 2.005818700000418,
+        "cold_measured_wall_seconds": 2.0039230000002135,
+        "warm_seed_objective": 165,
+        "warm_seed_wall_seconds": 0.06750069999998232
+      },
+      {
+        "instance": "overload_medium_s000",
+        "family": "overload",
+        "size": "medium",
+        "method": "mip",
+        "L": 429,
+        "solver_seed": 0,
+        "warm_objective": 165,
+        "cold_objective": 130,
+        "delta_warm_minus_cold": 35,
+        "warm_status": "FEASIBLE",
+        "cold_status": "FEASIBLE",
+        "warm_bound": 177.0,
+        "cold_bound": 177.0,
+        "warm_measured_wall_seconds": 4.140366300000096,
+        "cold_measured_wall_seconds": 2.101442500000303,
+        "warm_seed_objective": 165,
+        "warm_seed_wall_seconds": 0.04756600000018807
+      },
+      {
+        "instance": "overload_small_s000",
+        "family": "overload",
+        "size": "small",
+        "method": "cp_sat",
+        "L": 104,
+        "solver_seed": 0,
+        "warm_objective": 61,
+        "cold_objective": 52,
+        "delta_warm_minus_cold": 9,
+        "warm_status": "FEASIBLE",
+        "cold_status": "FEASIBLE",
+        "warm_bound": 70.0,
+        "cold_bound": 70.0,
+        "warm_measured_wall_seconds": 2.0029739000001427,
+        "cold_measured_wall_seconds": 2.00207649999993,
+        "warm_seed_objective": 61,
+        "warm_seed_wall_seconds": 0.029597899999316724
+      },
+      {
+        "instance": "overload_small_s000",
+        "family": "overload",
+        "size": "small",
+        "method": "mip",
+        "L": 104,
+        "solver_seed": 0,
+        "warm_objective": 61,
+        "cold_objective": 62,
+        "delta_warm_minus_cold": -1,
+        "warm_status": "FEASIBLE",
+        "cold_status": "OPTIMAL",
+        "warm_bound": 62.0,
+        "cold_bound": 62.0,
+        "warm_measured_wall_seconds": 1.7599906000004921,
+        "cold_measured_wall_seconds": 0.52953559999969,
+        "warm_seed_objective": 61,
+        "warm_seed_wall_seconds": 0.024900700000216602
+      },
+      {
+        "instance": "planted_large_s000",
+        "family": "planted",
+        "size": "large",
+        "method": "cp_sat",
+        "L": 267,
+        "solver_seed": 0,
+        "warm_objective": 267,
+        "cold_objective": 119,
+        "delta_warm_minus_cold": 148,
+        "warm_status": "OPTIMAL",
+        "cold_status": "FEASIBLE",
+        "warm_bound": 267.0,
+        "cold_bound": 267.0,
+        "warm_measured_wall_seconds": 0.5994308999997884,
+        "cold_measured_wall_seconds": 2.00449320000007,
+        "warm_seed_objective": 266,
+        "warm_seed_wall_seconds": 0.10945100000026287
+      },
+      {
+        "instance": "planted_large_s000",
+        "family": "planted",
+        "size": "large",
+        "method": "mip",
+        "L": 267,
+        "solver_seed": 0,
+        "warm_objective": 266,
+        "cold_objective": 226,
+        "delta_warm_minus_cold": 40,
+        "warm_status": "FEASIBLE",
+        "cold_status": "FEASIBLE",
+        "warm_bound": 267.0,
+        "cold_bound": 267.0,
+        "warm_measured_wall_seconds": 2.1229395000000295,
+        "cold_measured_wall_seconds": 2.1807637000001705,
+        "warm_seed_objective": 266,
+        "warm_seed_wall_seconds": 0.08030429999962507
+      },
+      {
+        "instance": "planted_medium_s000",
+        "family": "planted",
+        "size": "medium",
+        "method": "cp_sat",
+        "L": 113,
+        "solver_seed": 0,
+        "warm_objective": 113,
+        "cold_objective": 113,
+        "delta_warm_minus_cold": 0,
+        "warm_status": "OPTIMAL",
+        "cold_status": "OPTIMAL",
+        "warm_bound": 113.0,
+        "cold_bound": 113.0,
+        "warm_measured_wall_seconds": 0.01060719999986759,
+        "cold_measured_wall_seconds": 0.9096033999994688,
+        "warm_seed_objective": 113,
+        "warm_seed_wall_seconds": 0.008247599999776867
+      },
+      {
+        "instance": "planted_medium_s000",
+        "family": "planted",
+        "size": "medium",
+        "method": "mip",
+        "L": 113,
+        "solver_seed": 0,
+        "warm_objective": 113,
+        "cold_objective": 105,
+        "delta_warm_minus_cold": 8,
+        "warm_status": "OPTIMAL",
+        "cold_status": "FEASIBLE",
+        "warm_bound": 113.0,
+        "cold_bound": 113.0,
+        "warm_measured_wall_seconds": 0.008376699999644188,
+        "cold_measured_wall_seconds": 1.9303511000007347,
+        "warm_seed_objective": 113,
+        "warm_seed_wall_seconds": 0.007392800000161515
+      },
+      {
+        "instance": "planted_small_s000",
+        "family": "planted",
+        "size": "small",
+        "method": "cp_sat",
+        "L": 47,
+        "solver_seed": 0,
+        "warm_objective": 47,
+        "cold_objective": 47,
+        "delta_warm_minus_cold": 0,
+        "warm_status": "OPTIMAL",
+        "cold_status": "OPTIMAL",
+        "warm_bound": 47.0,
+        "cold_bound": 47.0,
+        "warm_measured_wall_seconds": 0.009941000000253553,
+        "cold_measured_wall_seconds": 0.1484227999999348,
+        "warm_seed_objective": 47,
+        "warm_seed_wall_seconds": 0.008802800000012212
+      },
+      {
+        "instance": "planted_small_s000",
+        "family": "planted",
+        "size": "small",
+        "method": "mip",
+        "L": 47,
+        "solver_seed": 0,
+        "warm_objective": 47,
+        "cold_objective": 47,
+        "delta_warm_minus_cold": 0,
+        "warm_status": "OPTIMAL",
+        "cold_status": "OPTIMAL",
+        "warm_bound": 47.0,
+        "cold_bound": 47.0,
+        "warm_measured_wall_seconds": 0.005366700000195124,
+        "cold_measured_wall_seconds": 0.4813570999995136,
+        "warm_seed_objective": 47,
+        "warm_seed_wall_seconds": 0.004872399999840127
+      },
+      {
+        "instance": "scarce_large_s000",
+        "family": "scarce",
+        "size": "large",
+        "method": "cp_sat",
+        "L": 796,
+        "solver_seed": 0,
+        "warm_objective": 275,
+        "cold_objective": 0,
+        "delta_warm_minus_cold": 275,
+        "warm_status": "FEASIBLE",
+        "cold_status": "UNKNOWN",
+        "warm_bound": 372.0,
+        "cold_bound": 372.0,
+        "warm_measured_wall_seconds": 2.005863800000043,
+        "cold_measured_wall_seconds": 2.002984600000673,
+        "warm_seed_objective": 275,
+        "warm_seed_wall_seconds": 0.1528284000005442
+      },
+      {
+        "instance": "scarce_large_s000",
+        "family": "scarce",
+        "size": "large",
+        "method": "mip",
+        "L": 796,
+        "solver_seed": 0,
+        "warm_objective": 275,
+        "cold_objective": 228,
+        "delta_warm_minus_cold": 47,
+        "warm_status": "FEASIBLE",
+        "cold_status": "FEASIBLE",
+        "warm_bound": 372.0,
+        "cold_bound": 372.0,
+        "warm_measured_wall_seconds": 2.7952696000002106,
+        "cold_measured_wall_seconds": 2.4651929999999993,
+        "warm_seed_objective": 275,
+        "warm_seed_wall_seconds": 0.08805070000016713
+      },
+      {
+        "instance": "scarce_medium_s000",
+        "family": "scarce",
+        "size": "medium",
+        "method": "cp_sat",
+        "L": 273,
+        "solver_seed": 0,
+        "warm_objective": 113,
+        "cold_objective": 0,
+        "delta_warm_minus_cold": 113,
+        "warm_status": "FEASIBLE",
+        "cold_status": "UNKNOWN",
+        "warm_bound": 165.0,
+        "cold_bound": 165.0,
+        "warm_measured_wall_seconds": 2.00415619999967,
+        "cold_measured_wall_seconds": 2.001156700000138,
+        "warm_seed_objective": 113,
+        "warm_seed_wall_seconds": 0.025497000000541448
+      },
+      {
+        "instance": "scarce_medium_s000",
+        "family": "scarce",
+        "size": "medium",
+        "method": "mip",
+        "L": 273,
+        "solver_seed": 0,
+        "warm_objective": 113,
+        "cold_objective": 100,
+        "delta_warm_minus_cold": 13,
+        "warm_status": "FEASIBLE",
+        "cold_status": "FEASIBLE",
+        "warm_bound": 165.0,
+        "cold_bound": 115.0,
+        "warm_measured_wall_seconds": 1.6213818999995055,
+        "cold_measured_wall_seconds": 1.8500089999997726,
+        "warm_seed_objective": 113,
+        "warm_seed_wall_seconds": 0.03237309999985882
+      },
+      {
+        "instance": "scarce_small_s000",
+        "family": "scarce",
+        "size": "small",
+        "method": "cp_sat",
+        "L": 67,
+        "solver_seed": 0,
+        "warm_objective": 49,
+        "cold_objective": 45,
+        "delta_warm_minus_cold": 4,
+        "warm_status": "FEASIBLE",
+        "cold_status": "FEASIBLE",
+        "warm_bound": 63.0,
+        "cold_bound": 63.0,
+        "warm_measured_wall_seconds": 2.0006810000004407,
+        "cold_measured_wall_seconds": 2.0024478999994244,
+        "warm_seed_objective": 49,
+        "warm_seed_wall_seconds": 0.017441300000427873
+      },
+      {
+        "instance": "scarce_small_s000",
+        "family": "scarce",
+        "size": "small",
+        "method": "mip",
+        "L": 67,
+        "solver_seed": 0,
+        "warm_objective": 49,
+        "cold_objective": 49,
+        "delta_warm_minus_cold": 0,
+        "warm_status": "OPTIMAL",
+        "cold_status": "OPTIMAL",
+        "warm_bound": 49.0,
+        "cold_bound": 49.0,
+        "warm_measured_wall_seconds": 0.262339100000645,
+        "cold_measured_wall_seconds": 0.4710101000000577,
+        "warm_seed_objective": 49,
+        "warm_seed_wall_seconds": 0.013431099999252183
+      }
+    ]
+  },
+  "stress": [
+    {
+      "method": "greedy",
+      "objective": 5412,
+      "known_optimum": 6000,
+      "gap_to_known_optimum_pct": 9.8,
+      "relative_to_known_optimum_pct": 90.2,
+      "status": "FEASIBLE",
+      "bound": 6000.0,
+      "measured_wall_seconds": 0.5784360999996352,
+      "time_budget": 2.0,
+      "valid": true,
+      "skipped": false,
+      "initialization": null,
+      "seed_objective": null,
+      "model_variables": null,
+      "max_variables": null,
+      "termination": null,
+      "interpretation": "Validated returned schedule; global optimality only when status is OPTIMAL"
+    },
+    {
+      "method": "cp_sat",
+      "objective": 5412,
+      "known_optimum": 6000,
+      "gap_to_known_optimum_pct": 9.8,
+      "relative_to_known_optimum_pct": 90.2,
+      "status": "UNKNOWN",
+      "bound": 6000.0,
+      "measured_wall_seconds": 2.0643248999995194,
+      "time_budget": 2.0,
+      "valid": true,
+      "skipped": false,
+      "initialization": "greedy_hint",
+      "seed_objective": 5412,
+      "model_variables": null,
+      "max_variables": null,
+      "termination": null,
+      "interpretation": "Returned feasible incumbent; optimizer did not complete/establish a solution status within its budget"
+    },
+    {
+      "method": "ils",
+      "objective": 5839,
+      "known_optimum": 6000,
+      "gap_to_known_optimum_pct": 2.683333333333333,
+      "relative_to_known_optimum_pct": 97.31666666666666,
+      "status": "FEASIBLE",
+      "bound": 6000.0,
+      "measured_wall_seconds": 2.003626599999734,
+      "time_budget": 2.0,
+      "valid": true,
+      "skipped": false,
+      "initialization": null,
+      "seed_objective": null,
+      "model_variables": null,
+      "max_variables": null,
+      "termination": null,
+      "interpretation": "Validated returned schedule; global optimality only when status is OPTIMAL"
+    },
+    {
+      "method": "sa",
+      "objective": 5769,
+      "known_optimum": 6000,
+      "gap_to_known_optimum_pct": 3.85,
+      "relative_to_known_optimum_pct": 96.15,
+      "status": "FEASIBLE",
+      "bound": 6000.0,
+      "measured_wall_seconds": 2.002817900000082,
+      "time_budget": 2.0,
+      "valid": true,
+      "skipped": false,
+      "initialization": null,
+      "seed_objective": null,
+      "model_variables": null,
+      "max_variables": null,
+      "termination": null,
+      "interpretation": "Validated returned schedule; global optimality only when status is OPTIMAL"
+    },
+    {
+      "method": "lns",
+      "objective": 5412,
+      "known_optimum": 6000,
+      "gap_to_known_optimum_pct": 9.8,
+      "relative_to_known_optimum_pct": 90.2,
+      "status": "FEASIBLE",
+      "bound": 6000.0,
+      "measured_wall_seconds": 2.024063500000011,
+      "time_budget": 2.0,
+      "valid": true,
+      "skipped": false,
+      "initialization": null,
+      "seed_objective": 5412,
+      "model_variables": null,
+      "max_variables": null,
+      "termination": "time_limit",
+      "interpretation": "Validated returned schedule; global optimality only when status is OPTIMAL"
+    },
+    {
+      "method": "mip",
+      "objective": 5412,
+      "known_optimum": 6000,
+      "gap_to_known_optimum_pct": 9.8,
+      "relative_to_known_optimum_pct": 90.2,
+      "status": "SKIPPED_MODEL_LIMIT",
+      "bound": 6000.0,
+      "measured_wall_seconds": 0.4220992999998998,
+      "time_budget": 2.0,
+      "valid": true,
+      "skipped": true,
+      "initialization": "greedy_hint",
+      "seed_objective": 5412,
+      "model_variables": 600000,
+      "max_variables": 250000,
+      "termination": "time-indexed model exceeds configured variable limit",
+      "interpretation": "Search skipped by an explicit guard; K is a retained feasible initialization, not a completed optimizer run"
+    }
+  ],
+  "statistics_note": "Repeat standard deviations use n-1; warm/cold differences are paired by instance/method; measured wall time includes initialization",
+  "limitations": [
+    "Five stochastic seeds on six selected instances",
+    "One seed per exact warm/cold configuration",
+    "One structured maximal-size stress instance",
+    "2-second soft wall budget on a single CPU environment",
+    "No claim of universal algorithm ranking or statistical significance"
+  ]
+}

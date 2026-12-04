@@ -1,0 +1,60 @@
+{
+  "started_utc": "2026-12-04T04:01:08.960947+00:00",
+  "python": "3.13.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64",
+  "logical_cpus": 8,
+  "cpu_model": "unknown",
+  "versions": {
+    "ortools": "9.15.6755",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "matplotlib": "3.10.8"
+  },
+  "workers_per_solver": 1,
+  "parallel_runs": 1,
+  "gpu_used": false,
+  "policy": "session",
+  "time_limit": 2.0,
+  "solver_seeds": [
+    0
+  ],
+  "n_instances": 1,
+  "methods": [
+    "greedy",
+    "cp_sat",
+    "ils",
+    "sa",
+    "lns",
+    "mip"
+  ],
+  "code_sha256": "05424da9fbb20c911d3d899fa58eba18f08a3a59902d65e258ec1d64464e0041",
+  "protocol_sha256": {
+    "runner": "21c27122c3392e90fe7a1280548482b3a5f832fc525262e986c572e40dbc091c",
+    "validator": "6e3d1c092fb830493e7993d06cab2f89d60648ad12064688a7f49305a5730dfb"
+  },
+  "inputs": {
+    "max_size_sparse": {
+      "input_sha256": "741180149d51eef0ed516c8b604cab8b057c0b8f87167906d4194ce6bd25576a",
+      "metadata_sha256": "bb9ff522a24a39e0d7a07cb5a8a1a2b0e729f119f12b11a2e13eac11130b837e"
+    }
+  },
+  "warm_start_exact": true,
+  "command": [
+    "D:\\BTL\\BTL-TULKH\\.venv\\Scripts\\python.exe",
+    "D:\\BTL\\BTL-TULKH\\scripts\\benchmark.py",
+    "--time-limit",
+    "2.0",
+    "--output",
+    "D:\\BTL\\BTL-TULKH\\results\\v1_rerun\\stress",
+    "--data",
+    "D:\\BTL\\BTL-TULKH\\data\\stress",
+    "--seeds",
+    "0"
+  ],
+  "finished_utc": "2026-12-04T04:01:18.477311+00:00",
+  "elapsed_seconds": 9.42828610000015,
+  "n_runs": 6,
+  "failures": 0,
+  "reused_runs": 0
+}

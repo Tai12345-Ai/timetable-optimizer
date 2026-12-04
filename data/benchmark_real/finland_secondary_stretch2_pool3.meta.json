@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "source": "derived_from_XHSTT-2014",
+  "family": "real_stretch2_pool3",
+  "name": "finland_secondary_stretch2_pool3",
+  "T": 21,
+  "N": 14,
+  "M": 52,
+  "L": 280,
+  "features": {
+    "class_load_mean": 0.7285714285714285,
+    "class_load_max": 0.8666666666666667,
+    "teacher_demand_ratio": 0.4857142857142857,
+    "eligible_teachers_mean": 3.0,
+    "single_teacher_subjects": 0,
+    "duration_hist": {
+      "2": 46,
+      "4": 6
+    }
+  },
+  "xhstt_id": "FI-MP-06",
+  "variant": "stretch2_pool3",
+  "derived_from_XHSTT_not_official": true,
+  "changes": [
+    "soft constraints, spread rules, unavailability and rooms dropped",
+    "original week replaced by the Topic 8 week of 60 periods",
+    "each event kept as one contiguous block",
+    "every duration doubled",
+    "teacher groups of three are INVENTED to create teacher choice"
+  ],
+  "known_optimum": null,
+  "file": "finland_secondary_stretch2_pool3.txt",
+  "sha256": "66589c8f58c77294ba4c0a43f4724ee0200c4f8cc0287083fc7d3daf28279f20",
+  "reference": {
+    "session": {
+      "bound": 280,
+      "optimum": null,
+      "status": "OPTIMAL",
+      "capacity_bound": 280,
+      "seconds": 0.183
+    },
+    "day": {
+      "bound": 280,
+      "optimum": null,
+      "status": "OPTIMAL",
+      "capacity_bound": 280,
+      "seconds": 0.153
+    },
+    "week": {
+      "bound": 280,
+      "optimum": null,
+      "status": "OPTIMAL",
+      "capacity_bound": 280,
+      "seconds": 0.095
+    }
+  }
+}

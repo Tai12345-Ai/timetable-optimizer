@@ -1,0 +1,1562 @@
+{
+  "schema_version": 1,
+  "instance": "planted_medium_s002",
+  "policy": "session",
+  "T": 9,
+  "N": 22,
+  "M": 30,
+  "requests": 149,
+  "objective": 149,
+  "method": "cp_sat",
+  "status": "OPTIMAL",
+  "wall_time": 0.11025009999957547,
+  "bound": 149,
+  "seed": 0,
+  "trace": [
+    {
+      "time": 0.11023789999944711,
+      "objective": 149,
+      "phase": "initial"
+    }
+  ],
+  "info": {
+    "full_problem": true,
+    "fixed_requests": 0,
+    "movable_requests": 149,
+    "workers": 1,
+    "time_limit": 2.0,
+    "initialization": "greedy_hint",
+    "seed_objective": 149,
+    "seed_wall_time": 0.1079026999996131,
+    "proof": "feasible objective matches global cardinality upper bound"
+  },
+  "assignments": [
+    {
+      "request_id": 0,
+      "class": 1,
+      "subject": 13,
+      "teacher": 1,
+      "start": 34,
+      "duration": 3,
+      "day": 3,
+      "session": 2
+    },
+    {
+      "request_id": 1,
+      "class": 1,
+      "subject": 15,
+      "teacher": 2,
+      "start": 25,
+      "duration": 4,
+      "day": 3,
+      "session": 1
+    },
+    {
+      "request_id": 2,
+      "class": 1,
+      "subject": 17,
+      "teacher": 9,
+      "start": 43,
+      "duration": 6,
+      "day": 4,
+      "session": 2
+    },
+    {
+      "request_id": 3,
+      "class": 1,
+      "subject": 27,
+      "teacher": 3,
+      "start": 13,
+      "duration": 4,
+      "day": 2,
+      "session": 1
+    },
+    {
+      "request_id": 4,
+      "class": 2,
+      "subject": 1,
+      "teacher": 3,
+      "start": 19,
+      "duration": 6,
+      "day": 2,
+      "session": 2
+    },
+    {
+      "request_id": 5,
+      "class": 2,
+      "subject": 5,
+      "teacher": 9,
+      "start": 37,
+      "duration": 5,
+      "day": 4,
+      "session": 1
+    },
+    {
+      "request_id": 6,
+      "class": 2,
+      "subject": 18,
+      "teacher": 4,
+      "start": 3,
+      "duration": 4,
+      "day": 1,
+      "session": 1
+    },
+    {
+      "request_id": 7,
+      "class": 2,
+      "subject": 20,
+      "teacher": 1,
+      "start": 28,
+      "duration": 3,
+      "day": 3,
+      "session": 1
+    },
+    {
+      "request_id": 8,
+      "class": 2,
+      "subject": 21,
+      "teacher": 1,
+      "start": 1,
+      "duration": 1,
+      "day": 1,
+      "session": 1
+    },
+    {
+      "request_id": 9,
+      "class": 2,
+      "subject": 22,
+      "teacher": 5,
+      "start": 36,
+      "duration": 1,
+      "day": 3,
+      "session": 2
+    },
+    {
+      "request_id": 10,
+      "class": 2,
+      "subject": 23,
+      "teacher": 3,
+      "start": 25,
+      "duration": 3,
+      "day": 3,
+      "session": 1
+    },
+    {
+      "request_id": 11,
+      "class": 2,
+      "subject": 26,
+      "teacher": 5,
+      "start": 31,
+      "duration": 5,
+      "day": 3,
+      "session": 2
+    },
+    {
+      "request_id": 12,
+      "class": 2,
+      "subject": 29,
+      "teacher": 4,
+      "start": 17,
+      "duration": 2,
+      "day": 2,
+      "session": 1
+    },
+    {
+      "request_id": 13,
+      "class": 2,
+      "subject": 30,
+      "teacher": 6,
+      "start": 7,
+      "duration": 1,
+      "day": 1,
+      "session": 2
+    },
+    {
+      "request_id": 14,
+      "class": 3,
+      "subject": 2,
+      "teacher": 4,
+      "start": 19,
+      "duration": 6,
+      "day": 2,
+      "session": 2
+    },
+    {
+      "request_id": 15,
+      "class": 3,
+      "subject": 3,
+      "teacher": 9,
+      "start": 49,
+      "duration": 1,
+      "day": 5,
+      "session": 1
+    },
+    {
+      "request_id": 16,
+      "class": 3,
+      "subject": 4,
+      "teacher": 6,
+      "start": 17,
+      "duration": 2,
+      "day": 2,
+      "session": 1
+    },
+    {
+      "request_id": 17,
+      "class": 3,
+      "subject": 15,
+      "teacher": 2,
+      "start": 13,
+      "duration": 4,
+      "day": 2,
+      "session": 1
+    },
+    {
+      "request_id": 18,
+      "class": 3,
+      "subject": 17,
+      "teacher": 7,
+      "start": 43,
+      "duration": 6,
+      "day": 4,
+      "session": 2
+    },
+    {
+      "request_id": 19,
+      "class": 3,
+      "subject": 21,
+      "teacher": 1,
+      "start": 7,
+      "duration": 1,
+      "day": 1,
+      "session": 2
+    },
+    {
+      "request_id": 20,
+      "class": 3,
+      "subject": 22,
+      "teacher": 7,
+      "start": 25,
+      "duration": 1,
+      "day": 3,
+      "session": 1
+    },
+    {
+      "request_id": 21,
+      "class": 4,
+      "subject": 3,
+      "teacher": 6,
+      "start": 20,
+      "duration": 1,
+      "day": 2,
+      "session": 2
+    },
+    {
+      "request_id": 22,
+      "class": 4,
+      "subject": 14,
+      "teacher": 5,
+      "start": 7,
+      "duration": 3,
+      "day": 1,
+      "session": 2
+    },
+    {
+      "request_id": 23,
+      "class": 4,
+      "subject": 17,
+      "teacher": 3,
+      "start": 55,
+      "duration": 6,
+      "day": 5,
+      "session": 2
+    },
+    {
+      "request_id": 24,
+      "class": 4,
+      "subject": 19,
+      "teacher": 2,
+      "start": 4,
+      "duration": 3,
+      "day": 1,
+      "session": 1
+    },
+    {
+      "request_id": 25,
+      "class": 4,
+      "subject": 22,
+      "teacher": 7,
+      "start": 19,
+      "duration": 1,
+      "day": 2,
+      "session": 2
+    },
+    {
+      "request_id": 26,
+      "class": 4,
+      "subject": 23,
+      "teacher": 1,
+      "start": 10,
+      "duration": 3,
+      "day": 1,
+      "session": 2
+    },
+    {
+      "request_id": 27,
+      "class": 5,
+      "subject": 2,
+      "teacher": 9,
+      "start": 31,
+      "duration": 6,
+      "day": 3,
+      "session": 2
+    },
+    {
+      "request_id": 28,
+      "class": 5,
+      "subject": 3,
+      "teacher": 7,
+      "start": 14,
+      "duration": 1,
+      "day": 2,
+      "session": 1
+    },
+    {
+      "request_id": 29,
+      "class": 5,
+      "subject": 4,
+      "teacher": 2,
+      "start": 29,
+      "duration": 2,
+      "day": 3,
+      "session": 1
+    },
+    {
+      "request_id": 30,
+      "class": 5,
+      "subject": 14,
+      "teacher": 5,
+      "start": 1,
+      "duration": 3,
+      "day": 1,
+      "session": 1
+    },
+    {
+      "request_id": 31,
+      "class": 5,
+      "subject": 17,
+      "teacher": 7,
+      "start": 49,
+      "duration": 6,
+      "day": 5,
+      "session": 1
+    },
+    {
+      "request_id": 32,
+      "class": 5,
+      "subject": 21,
+      "teacher": 1,
+      "start": 13,
+      "duration": 1,
+      "day": 2,
+      "session": 1
+    },
+    {
+      "request_id": 33,
+      "class": 6,
+      "subject": 1,
+      "teacher": 3,
+      "start": 31,
+      "duration": 6,
+      "day": 3,
+      "session": 2
+    },
+    {
+      "request_id": 34,
+      "class": 6,
+      "subject": 4,
+      "teacher": 6,
+      "start": 11,
+      "duration": 2,
+      "day": 1,
+      "session": 2
+    },
+    {
+      "request_id": 35,
+      "class": 6,
+      "subject": 7,
+      "teacher": 6,
+      "start": 26,
+      "duration": 4,
+      "day": 3,
+      "session": 1
+    },
+    {
+      "request_id": 36,
+      "class": 6,
+      "subject": 8,
+      "teacher": 6,
+      "start": 4,
+      "duration": 3,
+      "day": 1,
+      "session": 1
+    },
+    {
+      "request_id": 37,
+      "class": 6,
+      "subject": 10,
+      "teacher": 5,
+      "start": 55,
+      "duration": 4,
+      "day": 5,
+      "session": 2
+    },
+    {
+      "request_id": 38,
+      "class": 6,
+      "subject": 15,
+      "teacher": 2,
+      "start": 7,
+      "duration": 4,
+      "day": 1,
+      "session": 2
+    },
+    {
+      "request_id": 39,
+      "class": 6,
+      "subject": 22,
+      "teacher": 7,
+      "start": 1,
+      "duration": 1,
+      "day": 1,
+      "session": 1
+    },
+    {
+      "request_id": 40,
+      "class": 7,
+      "subject": 1,
+      "teacher": 5,
+      "start": 49,
+      "duration": 6,
+      "day": 5,
+      "session": 1
+    },
+    {
+      "request_id": 41,
+      "class": 7,
+      "subject": 7,
+      "teacher": 6,
+      "start": 39,
+      "duration": 4,
+      "day": 4,
+      "session": 1
+    },
+    {
+      "request_id": 42,
+      "class": 7,
+      "subject": 14,
+      "teacher": 5,
+      "start": 10,
+      "duration": 3,
+      "day": 1,
+      "session": 2
+    },
+    {
+      "request_id": 43,
+      "class": 7,
+      "subject": 21,
+      "teacher": 1,
+      "start": 19,
+      "duration": 1,
+      "day": 2,
+      "session": 2
+    },
+    {
+      "request_id": 44,
+      "class": 7,
+      "subject": 22,
+      "teacher": 5,
+      "start": 48,
+      "duration": 1,
+      "day": 4,
+      "session": 2
+    },
+    {
+      "request_id": 45,
+      "class": 7,
+      "subject": 29,
+      "teacher": 8,
+      "start": 31,
+      "duration": 2,
+      "day": 3,
+      "session": 2
+    },
+    {
+      "request_id": 46,
+      "class": 8,
+      "subject": 4,
+      "teacher": 6,
+      "start": 32,
+      "duration": 2,
+      "day": 3,
+      "session": 2
+    },
+    {
+      "request_id": 47,
+      "class": 8,
+      "subject": 6,
+      "teacher": 9,
+      "start": 27,
+      "duration": 4,
+      "day": 3,
+      "session": 1
+    },
+    {
+      "request_id": 48,
+      "class": 8,
+      "subject": 12,
+      "teacher": 4,
+      "start": 1,
+      "duration": 2,
+      "day": 1,
+      "session": 1
+    },
+    {
+      "request_id": 49,
+      "class": 8,
+      "subject": 22,
+      "teacher": 7,
+      "start": 13,
+      "duration": 1,
+      "day": 2,
+      "session": 1
+    },
+    {
+      "request_id": 50,
+      "class": 8,
+      "subject": 23,
+      "teacher": 1,
+      "start": 16,
+      "duration": 3,
+      "day": 2,
+      "session": 1
+    },
+    {
+      "request_id": 51,
+      "class": 8,
+      "subject": 29,
+      "teacher": 8,
+      "start": 25,
+      "duration": 2,
+      "day": 3,
+      "session": 1
+    },
+    {
+      "request_id": 52,
+      "class": 8,
+      "subject": 30,
+      "teacher": 6,
+      "start": 31,
+      "duration": 1,
+      "day": 3,
+      "session": 2
+    },
+    {
+      "request_id": 53,
+      "class": 9,
+      "subject": 1,
+      "teacher": 9,
+      "start": 19,
+      "duration": 6,
+      "day": 2,
+      "session": 2
+    },
+    {
+      "request_id": 54,
+      "class": 9,
+      "subject": 4,
+      "teacher": 2,
+      "start": 11,
+      "duration": 2,
+      "day": 1,
+      "session": 2
+    },
+    {
+      "request_id": 55,
+      "class": 9,
+      "subject": 10,
+      "teacher": 9,
+      "start": 15,
+      "duration": 4,
+      "day": 2,
+      "session": 1
+    },
+    {
+      "request_id": 56,
+      "class": 9,
+      "subject": 22,
+      "teacher": 5,
+      "start": 42,
+      "duration": 1,
+      "day": 4,
+      "session": 1
+    },
+    {
+      "request_id": 57,
+      "class": 9,
+      "subject": 26,
+      "teacher": 5,
+      "start": 25,
+      "duration": 5,
+      "day": 3,
+      "session": 1
+    },
+    {
+      "request_id": 58,
+      "class": 9,
+      "subject": 27,
+      "teacher": 8,
+      "start": 37,
+      "duration": 4,
+      "day": 4,
+      "session": 1
+    },
+    {
+      "request_id": 59,
+      "class": 9,
+      "subject": 28,
+      "teacher": 1,
+      "start": 51,
+      "duration": 4,
+      "day": 5,
+      "session": 1
+    },
+    {
+      "request_id": 60,
+      "class": 9,
+      "subject": 29,
+      "teacher": 8,
+      "start": 13,
+      "duration": 2,
+      "day": 2,
+      "session": 1
+    },
+    {
+      "request_id": 61,
+      "class": 9,
+      "subject": 30,
+      "teacher": 6,
+      "start": 30,
+      "duration": 1,
+      "day": 3,
+      "session": 1
+    },
+    {
+      "request_id": 62,
+      "class": 10,
+      "subject": 3,
+      "teacher": 7,
+      "start": 18,
+      "duration": 1,
+      "day": 2,
+      "session": 1
+    },
+    {
+      "request_id": 63,
+      "class": 10,
+      "subject": 7,
+      "teacher": 6,
+      "start": 21,
+      "duration": 4,
+      "day": 2,
+      "session": 2
+    },
+    {
+      "request_id": 64,
+      "class": 10,
+      "subject": 8,
+      "teacher": 6,
+      "start": 34,
+      "duration": 3,
+      "day": 3,
+      "session": 2
+    },
+    {
+      "request_id": 65,
+      "class": 10,
+      "subject": 10,
+      "teacher": 4,
+      "start": 49,
+      "duration": 4,
+      "day": 5,
+      "session": 1
+    },
+    {
+      "request_id": 66,
+      "class": 10,
+      "subject": 20,
+      "teacher": 1,
+      "start": 31,
+      "duration": 3,
+      "day": 3,
+      "session": 2
+    },
+    {
+      "request_id": 67,
+      "class": 10,
+      "subject": 26,
+      "teacher": 5,
+      "start": 37,
+      "duration": 5,
+      "day": 4,
+      "session": 1
+    },
+    {
+      "request_id": 68,
+      "class": 10,
+      "subject": 29,
+      "teacher": 8,
+      "start": 1,
+      "duration": 2,
+      "day": 1,
+      "session": 1
+    },
+    {
+      "request_id": 69,
+      "class": 11,
+      "subject": 4,
+      "teacher": 6,
+      "start": 43,
+      "duration": 2,
+      "day": 4,
+      "session": 2
+    },
+    {
+      "request_id": 70,
+      "class": 11,
+      "subject": 15,
+      "teacher": 2,
+      "start": 37,
+      "duration": 4,
+      "day": 4,
+      "session": 1
+    },
+    {
+      "request_id": 71,
+      "class": 11,
+      "subject": 22,
+      "teacher": 5,
+      "start": 24,
+      "duration": 1,
+      "day": 2,
+      "session": 2
+    },
+    {
+      "request_id": 72,
+      "class": 11,
+      "subject": 23,
+      "teacher": 3,
+      "start": 7,
+      "duration": 3,
+      "day": 1,
+      "session": 2
+    },
+    {
+      "request_id": 73,
+      "class": 11,
+      "subject": 29,
+      "teacher": 8,
+      "start": 41,
+      "duration": 2,
+      "day": 4,
+      "session": 1
+    },
+    {
+      "request_id": 74,
+      "class": 12,
+      "subject": 3,
+      "teacher": 7,
+      "start": 12,
+      "duration": 1,
+      "day": 1,
+      "session": 2
+    },
+    {
+      "request_id": 75,
+      "class": 12,
+      "subject": 4,
+      "teacher": 2,
+      "start": 41,
+      "duration": 2,
+      "day": 4,
+      "session": 1
+    },
+    {
+      "request_id": 76,
+      "class": 12,
+      "subject": 11,
+      "teacher": 8,
+      "start": 27,
+      "duration": 4,
+      "day": 3,
+      "session": 1
+    },
+    {
+      "request_id": 77,
+      "class": 12,
+      "subject": 21,
+      "teacher": 1,
+      "start": 43,
+      "duration": 1,
+      "day": 4,
+      "session": 2
+    },
+    {
+      "request_id": 78,
+      "class": 12,
+      "subject": 23,
+      "teacher": 1,
+      "start": 44,
+      "duration": 3,
+      "day": 4,
+      "session": 2
+    },
+    {
+      "request_id": 79,
+      "class": 12,
+      "subject": 28,
+      "teacher": 4,
+      "start": 37,
+      "duration": 4,
+      "day": 4,
+      "session": 1
+    },
+    {
+      "request_id": 80,
+      "class": 12,
+      "subject": 29,
+      "teacher": 8,
+      "start": 47,
+      "duration": 2,
+      "day": 4,
+      "session": 2
+    },
+    {
+      "request_id": 81,
+      "class": 13,
+      "subject": 5,
+      "teacher": 4,
+      "start": 55,
+      "duration": 5,
+      "day": 5,
+      "session": 2
+    },
+    {
+      "request_id": 82,
+      "class": 13,
+      "subject": 10,
+      "teacher": 4,
+      "start": 27,
+      "duration": 4,
+      "day": 3,
+      "session": 1
+    },
+    {
+      "request_id": 83,
+      "class": 13,
+      "subject": 16,
+      "teacher": 9,
+      "start": 7,
+      "duration": 6,
+      "day": 1,
+      "session": 2
+    },
+    {
+      "request_id": 84,
+      "class": 13,
+      "subject": 17,
+      "teacher": 7,
+      "start": 31,
+      "duration": 6,
+      "day": 3,
+      "session": 2
+    },
+    {
+      "request_id": 85,
+      "class": 13,
+      "subject": 23,
+      "teacher": 3,
+      "start": 4,
+      "duration": 3,
+      "day": 1,
+      "session": 1
+    },
+    {
+      "request_id": 86,
+      "class": 13,
+      "subject": 24,
+      "teacher": 2,
+      "start": 43,
+      "duration": 3,
+      "day": 4,
+      "session": 2
+    },
+    {
+      "request_id": 87,
+      "class": 13,
+      "subject": 25,
+      "teacher": 6,
+      "start": 1,
+      "duration": 3,
+      "day": 1,
+      "session": 1
+    },
+    {
+      "request_id": 88,
+      "class": 13,
+      "subject": 28,
+      "teacher": 1,
+      "start": 21,
+      "duration": 4,
+      "day": 2,
+      "session": 2
+    },
+    {
+      "request_id": 89,
+      "class": 14,
+      "subject": 3,
+      "teacher": 7,
+      "start": 20,
+      "duration": 1,
+      "day": 2,
+      "session": 2
+    },
+    {
+      "request_id": 90,
+      "class": 14,
+      "subject": 14,
+      "teacher": 5,
+      "start": 13,
+      "duration": 3,
+      "day": 2,
+      "session": 1
+    },
+    {
+      "request_id": 91,
+      "class": 14,
+      "subject": 22,
+      "teacher": 3,
+      "start": 54,
+      "duration": 1,
+      "day": 5,
+      "session": 1
+    },
+    {
+      "request_id": 92,
+      "class": 14,
+      "subject": 29,
+      "teacher": 4,
+      "start": 25,
+      "duration": 2,
+      "day": 3,
+      "session": 1
+    },
+    {
+      "request_id": 93,
+      "class": 14,
+      "subject": 30,
+      "teacher": 6,
+      "start": 19,
+      "duration": 1,
+      "day": 2,
+      "session": 2
+    },
+    {
+      "request_id": 94,
+      "class": 15,
+      "subject": 3,
+      "teacher": 9,
+      "start": 42,
+      "duration": 1,
+      "day": 4,
+      "session": 1
+    },
+    {
+      "request_id": 95,
+      "class": 15,
+      "subject": 4,
+      "teacher": 8,
+      "start": 17,
+      "duration": 2,
+      "day": 2,
+      "session": 1
+    },
+    {
+      "request_id": 96,
+      "class": 15,
+      "subject": 6,
+      "teacher": 8,
+      "start": 55,
+      "duration": 4,
+      "day": 5,
+      "session": 2
+    },
+    {
+      "request_id": 97,
+      "class": 15,
+      "subject": 18,
+      "teacher": 4,
+      "start": 13,
+      "duration": 4,
+      "day": 2,
+      "session": 1
+    },
+    {
+      "request_id": 98,
+      "class": 15,
+      "subject": 22,
+      "teacher": 7,
+      "start": 6,
+      "duration": 1,
+      "day": 1,
+      "session": 1
+    },
+    {
+      "request_id": 99,
+      "class": 15,
+      "subject": 24,
+      "teacher": 2,
+      "start": 52,
+      "duration": 3,
+      "day": 5,
+      "session": 1
+    },
+    {
+      "request_id": 100,
+      "class": 16,
+      "subject": 4,
+      "teacher": 2,
+      "start": 23,
+      "duration": 2,
+      "day": 2,
+      "session": 2
+    },
+    {
+      "request_id": 101,
+      "class": 16,
+      "subject": 5,
+      "teacher": 9,
+      "start": 50,
+      "duration": 5,
+      "day": 5,
+      "session": 1
+    },
+    {
+      "request_id": 102,
+      "class": 16,
+      "subject": 8,
+      "teacher": 3,
+      "start": 28,
+      "duration": 3,
+      "day": 3,
+      "session": 1
+    },
+    {
+      "request_id": 103,
+      "class": 16,
+      "subject": 11,
+      "teacher": 8,
+      "start": 3,
+      "duration": 4,
+      "day": 1,
+      "session": 1
+    },
+    {
+      "request_id": 104,
+      "class": 16,
+      "subject": 15,
+      "teacher": 2,
+      "start": 19,
+      "duration": 4,
+      "day": 2,
+      "session": 2
+    },
+    {
+      "request_id": 105,
+      "class": 16,
+      "subject": 21,
+      "teacher": 1,
+      "start": 49,
+      "duration": 1,
+      "day": 5,
+      "session": 1
+    },
+    {
+      "request_id": 106,
+      "class": 16,
+      "subject": 22,
+      "teacher": 7,
+      "start": 7,
+      "duration": 1,
+      "day": 1,
+      "session": 2
+    },
+    {
+      "request_id": 107,
+      "class": 17,
+      "subject": 5,
+      "teacher": 3,
+      "start": 49,
+      "duration": 5,
+      "day": 5,
+      "session": 1
+    },
+    {
+      "request_id": 108,
+      "class": 17,
+      "subject": 6,
+      "teacher": 4,
+      "start": 45,
+      "duration": 4,
+      "day": 4,
+      "session": 2
+    },
+    {
+      "request_id": 109,
+      "class": 17,
+      "subject": 9,
+      "teacher": 8,
+      "start": 9,
+      "duration": 4,
+      "day": 1,
+      "session": 2
+    },
+    {
+      "request_id": 110,
+      "class": 17,
+      "subject": 17,
+      "teacher": 7,
+      "start": 55,
+      "duration": 6,
+      "day": 5,
+      "session": 2
+    },
+    {
+      "request_id": 111,
+      "class": 17,
+      "subject": 23,
+      "teacher": 3,
+      "start": 1,
+      "duration": 3,
+      "day": 1,
+      "session": 1
+    },
+    {
+      "request_id": 112,
+      "class": 17,
+      "subject": 29,
+      "teacher": 8,
+      "start": 43,
+      "duration": 2,
+      "day": 4,
+      "session": 2
+    },
+    {
+      "request_id": 113,
+      "class": 17,
+      "subject": 30,
+      "teacher": 6,
+      "start": 37,
+      "duration": 1,
+      "day": 4,
+      "session": 1
+    },
+    {
+      "request_id": 114,
+      "class": 18,
+      "subject": 2,
+      "teacher": 4,
+      "start": 31,
+      "duration": 6,
+      "day": 3,
+      "session": 2
+    },
+    {
+      "request_id": 115,
+      "class": 18,
+      "subject": 6,
+      "teacher": 6,
+      "start": 49,
+      "duration": 4,
+      "day": 5,
+      "session": 1
+    },
+    {
+      "request_id": 116,
+      "class": 18,
+      "subject": 16,
+      "teacher": 9,
+      "start": 1,
+      "duration": 6,
+      "day": 1,
+      "session": 1
+    },
+    {
+      "request_id": 117,
+      "class": 18,
+      "subject": 17,
+      "teacher": 7,
+      "start": 37,
+      "duration": 6,
+      "day": 4,
+      "session": 1
+    },
+    {
+      "request_id": 118,
+      "class": 18,
+      "subject": 20,
+      "teacher": 1,
+      "start": 25,
+      "duration": 3,
+      "day": 3,
+      "session": 1
+    },
+    {
+      "request_id": 119,
+      "class": 18,
+      "subject": 22,
+      "teacher": 7,
+      "start": 24,
+      "duration": 1,
+      "day": 2,
+      "session": 2
+    },
+    {
+      "request_id": 120,
+      "class": 18,
+      "subject": 26,
+      "teacher": 5,
+      "start": 19,
+      "duration": 5,
+      "day": 2,
+      "session": 2
+    },
+    {
+      "request_id": 121,
+      "class": 18,
+      "subject": 29,
+      "teacher": 8,
+      "start": 7,
+      "duration": 2,
+      "day": 1,
+      "session": 2
+    },
+    {
+      "request_id": 122,
+      "class": 19,
+      "subject": 3,
+      "teacher": 6,
+      "start": 38,
+      "duration": 1,
+      "day": 4,
+      "session": 1
+    },
+    {
+      "request_id": 123,
+      "class": 19,
+      "subject": 7,
+      "teacher": 8,
+      "start": 49,
+      "duration": 4,
+      "day": 5,
+      "session": 1
+    },
+    {
+      "request_id": 124,
+      "class": 19,
+      "subject": 12,
+      "teacher": 4,
+      "start": 7,
+      "duration": 2,
+      "day": 1,
+      "session": 2
+    },
+    {
+      "request_id": 125,
+      "class": 19,
+      "subject": 21,
+      "teacher": 1,
+      "start": 37,
+      "duration": 1,
+      "day": 4,
+      "session": 1
+    },
+    {
+      "request_id": 126,
+      "class": 19,
+      "subject": 24,
+      "teacher": 2,
+      "start": 55,
+      "duration": 3,
+      "day": 5,
+      "session": 2
+    },
+    {
+      "request_id": 127,
+      "class": 19,
+      "subject": 30,
+      "teacher": 6,
+      "start": 13,
+      "duration": 1,
+      "day": 2,
+      "session": 1
+    },
+    {
+      "request_id": 128,
+      "class": 20,
+      "subject": 4,
+      "teacher": 2,
+      "start": 35,
+      "duration": 2,
+      "day": 3,
+      "session": 2
+    },
+    {
+      "request_id": 129,
+      "class": 20,
+      "subject": 15,
+      "teacher": 2,
+      "start": 31,
+      "duration": 4,
+      "day": 3,
+      "session": 2
+    },
+    {
+      "request_id": 130,
+      "class": 20,
+      "subject": 17,
+      "teacher": 3,
+      "start": 43,
+      "duration": 6,
+      "day": 4,
+      "session": 2
+    },
+    {
+      "request_id": 131,
+      "class": 20,
+      "subject": 21,
+      "teacher": 1,
+      "start": 55,
+      "duration": 1,
+      "day": 5,
+      "session": 2
+    },
+    {
+      "request_id": 132,
+      "class": 20,
+      "subject": 22,
+      "teacher": 7,
+      "start": 26,
+      "duration": 1,
+      "day": 3,
+      "session": 1
+    },
+    {
+      "request_id": 133,
+      "class": 20,
+      "subject": 24,
+      "teacher": 2,
+      "start": 49,
+      "duration": 3,
+      "day": 5,
+      "session": 1
+    },
+    {
+      "request_id": 134,
+      "class": 20,
+      "subject": 30,
+      "teacher": 6,
+      "start": 25,
+      "duration": 1,
+      "day": 3,
+      "session": 1
+    },
+    {
+      "request_id": 135,
+      "class": 21,
+      "subject": 4,
+      "teacher": 2,
+      "start": 17,
+      "duration": 2,
+      "day": 2,
+      "session": 1
+    },
+    {
+      "request_id": 136,
+      "class": 21,
+      "subject": 7,
+      "teacher": 6,
+      "start": 55,
+      "duration": 4,
+      "day": 5,
+      "session": 2
+    },
+    {
+      "request_id": 137,
+      "class": 21,
+      "subject": 18,
+      "teacher": 4,
+      "start": 9,
+      "duration": 4,
+      "day": 1,
+      "session": 2
+    },
+    {
+      "request_id": 138,
+      "class": 21,
+      "subject": 19,
+      "teacher": 2,
+      "start": 1,
+      "duration": 3,
+      "day": 1,
+      "session": 1
+    },
+    {
+      "request_id": 139,
+      "class": 21,
+      "subject": 20,
+      "teacher": 1,
+      "start": 4,
+      "duration": 3,
+      "day": 1,
+      "session": 1
+    },
+    {
+      "request_id": 140,
+      "class": 21,
+      "subject": 24,
+      "teacher": 2,
+      "start": 46,
+      "duration": 3,
+      "day": 4,
+      "session": 2
+    },
+    {
+      "request_id": 141,
+      "class": 21,
+      "subject": 27,
+      "teacher": 8,
+      "start": 21,
+      "duration": 4,
+      "day": 2,
+      "session": 2
+    },
+    {
+      "request_id": 142,
+      "class": 21,
+      "subject": 29,
+      "teacher": 8,
+      "start": 19,
+      "duration": 2,
+      "day": 2,
+      "session": 2
+    },
+    {
+      "request_id": 143,
+      "class": 22,
+      "subject": 9,
+      "teacher": 8,
+      "start": 33,
+      "duration": 4,
+      "day": 3,
+      "session": 2
+    },
+    {
+      "request_id": 144,
+      "class": 22,
+      "subject": 14,
+      "teacher": 5,
+      "start": 4,
+      "duration": 3,
+      "day": 1,
+      "session": 1
+    },
+    {
+      "request_id": 145,
+      "class": 22,
+      "subject": 22,
+      "teacher": 5,
+      "start": 30,
+      "duration": 1,
+      "day": 3,
+      "session": 1
+    },
+    {
+      "request_id": 146,
+      "class": 22,
+      "subject": 26,
+      "teacher": 5,
+      "start": 43,
+      "duration": 5,
+      "day": 4,
+      "session": 2
+    },
+    {
+      "request_id": 147,
+      "class": 22,
+      "subject": 28,
+      "teacher": 3,
+      "start": 37,
+      "duration": 4,
+      "day": 4,
+      "session": 1
+    },
+    {
+      "request_id": 148,
+      "class": 22,
+      "subject": 30,
+      "teacher": 6,
+      "start": 48,
+      "duration": 1,
+      "day": 4,
+      "session": 2
+    }
+  ],
+  "unscheduled": [],
+  "validation_errors": [],
+  "benchmark_record": {
+    "instance": "planted_medium_s002",
+    "family": "planted",
+    "size": "medium",
+    "instance_seed": 2,
+    "method": "cp_sat",
+    "solver_seed": 0,
+    "policy": "session",
+    "T": 9,
+    "N": 22,
+    "M": 30,
+    "L": 149,
+    "objective": 149,
+    "scheduled_pct": 100.0,
+    "status": "OPTIMAL",
+    "valid": true,
+    "time_budget": 2.0,
+    "wall_time": 0.11025009999957547,
+    "measured_wall_time": 0.11031430000002729,
+    "model_build_time": null,
+    "bound": 149,
+    "capacity_upper_bound": 149,
+    "known_optimum": 149,
+    "gap_to_bound_pct": 0.0,
+    "relative_to_known_optimum_pct": 100.0,
+    "workers": 1,
+    "result_json": "runs/planted_medium_s002__cp_sat__s0.json"
+  },
+  "input_sha256": "007b9d08bffb4adbc54024fe3344b90c94779b702a396cf16234d6283586ab46",
+  "metadata_sha256": "672d4fbeaae6492acfcbf7c6bd81a53a23158311dda049ad052fc62df0fabc7f",
+  "code_sha256": "05424da9fbb20c911d3d899fa58eba18f08a3a59902d65e258ec1d64464e0041",
+  "protocol_sha256": {
+    "runner": "21c27122c3392e90fe7a1280548482b3a5f832fc525262e986c572e40dbc091c",
+    "validator": "6e3d1c092fb830493e7993d06cab2f89d60648ad12064688a7f49305a5730dfb"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "source": "synthetic_topic8_v2",
+  "family": "edge",
+  "name": "edge_empty_class",
+  "T": 1,
+  "N": 3,
+  "M": 1,
+  "L": 1,
+  "features": {
+    "class_load_mean": 0.02777777777777778,
+    "class_load_max": 0.08333333333333333,
+    "teacher_demand_ratio": 0.08333333333333333,
+    "eligible_teachers_mean": 1.0,
+    "single_teacher_subjects": 1,
+    "duration_hist": {
+      "5": 1
+    }
+  },
+  "note": "classes 1 and 3 study nothing",
+  "file": "edge_empty_class.txt",
+  "sha256": "c0c1da0c8e77894afff85bd597a5cdf1b41de2fdeb6c78cf3793fc39848ee679",
+  "reference": {
+    "session": {
+      "bound": 1,
+      "optimum": null,
+      "status": "OPTIMAL",
+      "capacity_bound": 1,
+      "seconds": 0.013
+    },
+    "day": {
+      "bound": 1,
+      "optimum": null,
+      "status": "OPTIMAL",
+      "capacity_bound": 1,
+      "seconds": 0.017
+    },
+    "week": {
+      "bound": 1,
+      "optimum": null,
+      "status": "OPTIMAL",
+      "capacity_bound": 1,
+      "seconds": 0.017
+    }
+  }
+}

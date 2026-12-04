@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "source": "synthetic_topic8",
+  "family": "overload",
+  "size": "small",
+  "seed": 0,
+  "policy": "session",
+  "known_optimum": null,
+  "optimum_proof": null,
+  "T": 4,
+  "N": 8,
+  "M": 16,
+  "L": 104,
+  "sha256": "fb66de7454f61845c1beb99a3d33c233c61d9ea80ab7dac58f371ca01ccc9d21",
+  "file": "overload_small_s000.txt"
+}

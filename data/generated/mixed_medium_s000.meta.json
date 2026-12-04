@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "source": "synthetic_topic8",
+  "family": "mixed",
+  "size": "medium",
+  "seed": 0,
+  "policy": "session",
+  "known_optimum": null,
+  "optimum_proof": null,
+  "T": 9,
+  "N": 22,
+  "M": 30,
+  "L": 292,
+  "sha256": "496b84d321580403b725df2af89243bc738c7d0996b21635966c2364ebb3e40b",
+  "file": "mixed_medium_s000.txt"
+}

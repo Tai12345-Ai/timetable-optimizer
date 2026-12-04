@@ -1,0 +1,117 @@
+{
+  "report": "report/bao_cao_chu_de_8.docx",
+  "total_solver_runs": {
+    "v1": 462,
+    "v2": 3110,
+    "real": 810,
+    "ablation": 192,
+    "all": 4574
+  },
+  "experiment": "results/main",
+  "n_runs": 360,
+  "n_instances": 60,
+  "test_count": 120,
+  "aggregation": "mean seeds per instance/method then equal-weight mean instances",
+  "csv_sha256": "2e8a135d807728c4bd115a1d38fb40d593388bd71c06a321974a36b58e023291",
+  "code_sha256": "05424da9fbb20c911d3d899fa58eba18f08a3a59902d65e258ec1d64464e0041",
+  "summary": {
+    "greedy": {
+      "objective": 192.53333333333333,
+      "scheduled_pct": 67.42491104563514,
+      "capacity_gap": 11.859586861655572,
+      "seconds": 0.07127628333333481,
+      "stdev": 0.0,
+      "optimal": 12,
+      "runs": 60,
+      "planted_full": 11,
+      "planted_runs": 15,
+      "maximum_seconds": 0.20561560000078316,
+      "statuses": {
+        "FEASIBLE": 48,
+        "OPTIMAL": 12
+      }
+    },
+    "cp_sat": {
+      "objective": 193.13333333333333,
+      "scheduled_pct": 67.87840029381252,
+      "capacity_gap": 11.350148082585365,
+      "seconds": 1.5379747283333625,
+      "stdev": 0.0,
+      "optimal": 16,
+      "runs": 60,
+      "planted_full": 15,
+      "planted_runs": 15,
+      "maximum_seconds": 2.02422579999984,
+      "statuses": {
+        "UNKNOWN": 1,
+        "FEASIBLE": 43,
+        "OPTIMAL": 16
+      }
+    },
+    "ils": {
+      "objective": 199.56666666666666,
+      "scheduled_pct": 69.06002934845084,
+      "capacity_gap": 9.29534760872434,
+      "seconds": 1.4799738666667053,
+      "stdev": 0.0,
+      "optimal": 16,
+      "runs": 60,
+      "planted_full": 15,
+      "planted_runs": 15,
+      "maximum_seconds": 2.001823300000069,
+      "statuses": {
+        "FEASIBLE": 44,
+        "OPTIMAL": 16
+      }
+    },
+    "sa": {
+      "objective": 199.11666666666667,
+      "scheduled_pct": 68.96135178995982,
+      "capacity_gap": 9.446179349630691,
+      "seconds": 1.4882074666666616,
+      "stdev": 0.0,
+      "optimal": 16,
+      "runs": 60,
+      "planted_full": 15,
+      "planted_runs": 15,
+      "maximum_seconds": 2.0015551000001324,
+      "statuses": {
+        "FEASIBLE": 44,
+        "OPTIMAL": 16
+      }
+    },
+    "lns": {
+      "objective": 195.13333333333333,
+      "scheduled_pct": 68.16105353010637,
+      "capacity_gap": 10.777093388870812,
+      "seconds": 1.4960874483333175,
+      "stdev": 0.0,
+      "optimal": 16,
+      "runs": 60,
+      "planted_full": 15,
+      "planted_runs": 15,
+      "maximum_seconds": 2.006376199999977,
+      "statuses": {
+        "FEASIBLE": 44,
+        "OPTIMAL": 16
+      }
+    },
+    "mip": {
+      "objective": 192.56666666666666,
+      "scheduled_pct": 67.47466228941624,
+      "capacity_gap": 11.80667680874552,
+      "seconds": 1.6893363833333903,
+      "stdev": 0.0,
+      "optimal": 15,
+      "runs": 60,
+      "planted_full": 11,
+      "planted_runs": 15,
+      "maximum_seconds": 4.140366300000096,
+      "statuses": {
+        "FEASIBLE": 45,
+        "OPTIMAL": 15
+      }
+    }
+  },
+  "build_source": "scripts/build_report.py"
+}

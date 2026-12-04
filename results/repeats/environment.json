@@ -1,0 +1,87 @@
+{
+  "started_utc": "2026-12-04T03:58:01.423667+00:00",
+  "python": "3.13.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64",
+  "logical_cpus": 8,
+  "cpu_model": "unknown",
+  "versions": {
+    "ortools": "9.15.6755",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "matplotlib": "3.10.8"
+  },
+  "workers_per_solver": 1,
+  "parallel_runs": 1,
+  "gpu_used": false,
+  "policy": "session",
+  "time_limit": 2.0,
+  "solver_seeds": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "n_instances": 6,
+  "methods": [
+    "ils",
+    "sa",
+    "lns"
+  ],
+  "code_sha256": "05424da9fbb20c911d3d899fa58eba18f08a3a59902d65e258ec1d64464e0041",
+  "protocol_sha256": {
+    "runner": "21c27122c3392e90fe7a1280548482b3a5f832fc525262e986c572e40dbc091c",
+    "validator": "6e3d1c092fb830493e7993d06cab2f89d60648ad12064688a7f49305a5730dfb"
+  },
+  "inputs": {
+    "mixed_large_s000": {
+      "input_sha256": "2b8ac0718c9da049d0131b8f556574b89613f034e818c2f405454b453e748870",
+      "metadata_sha256": "e3ed130b3ae1a5c5e5a2592bf849ce91406e6272a86cbd23aeb7c101a037667f"
+    },
+    "mixed_medium_s000": {
+      "input_sha256": "496b84d321580403b725df2af89243bc738c7d0996b21635966c2364ebb3e40b",
+      "metadata_sha256": "bd8e5b50bd52c354ee03476595c7ffdd99829c422d6dc94b7002ea641a20309f"
+    },
+    "mixed_small_s000": {
+      "input_sha256": "77f6db149727cbebbf369c8086e1ecc158c171dc088f826e1f517d56bb6efebe",
+      "metadata_sha256": "a61dcd3911aa55d15ccf30a0e12b18b78a94a982a7e3490a1ba7569cc5cc20ea"
+    },
+    "scarce_large_s000": {
+      "input_sha256": "3b3e1887a94e7ad2d2a0e1eafd68001eecc84c23291e4d541f3696c680bae9b1",
+      "metadata_sha256": "7bba925ec610a37f2ba1f2e7d16d8d9317e9d1aaeadb227457d16d79078c6bd4"
+    },
+    "scarce_medium_s000": {
+      "input_sha256": "dba2a23bc72ce44933d23794ac32952d71eff9f6dad082a46558a9520a5610da",
+      "metadata_sha256": "b22ef49449d2d9e6d246634ec498c90eb60dd0453d6fca670a1ab1ed1541dd13"
+    },
+    "scarce_small_s000": {
+      "input_sha256": "87f5a9c485205ae0c9b1753c6d8e369df3a8bec38fa1b5014502a190e7aefda0",
+      "metadata_sha256": "d38a27341fd48bcde9171263d065015f213c719868a7a861848e1014b4b381ba"
+    }
+  },
+  "warm_start_exact": true,
+  "command": [
+    "D:\\BTL\\BTL-TULKH\\.venv\\Scripts\\python.exe",
+    "D:\\BTL\\BTL-TULKH\\scripts\\benchmark.py",
+    "--time-limit",
+    "2.0",
+    "--output",
+    "D:\\BTL\\BTL-TULKH\\results\\v1_rerun\\repeats",
+    "--families",
+    "mixed",
+    "scarce",
+    "--instance-seeds",
+    "0",
+    "--methods",
+    "ils",
+    "sa",
+    "lns",
+    "--seeds",
+    "1,2,3,4"
+  ],
+  "finished_utc": "2026-12-04T04:00:26.530860+00:00",
+  "elapsed_seconds": 144.98467970000002,
+  "n_runs": 72,
+  "failures": 0,
+  "reused_runs": 0
+}

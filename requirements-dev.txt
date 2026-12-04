@@ -1,0 +1,6 @@
+-r requirements-demo.txt
+pytest==9.2.0
+python-docx>=1.2,<2
+reportlab>=4,<5
+pypdf>=6,<7
+

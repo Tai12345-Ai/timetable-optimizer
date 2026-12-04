@@ -1,0 +1,55 @@
+{
+  "schema_version": 2,
+  "source": "derived_from_XHSTT-2014",
+  "family": "real_native",
+  "name": "finland_secondary_native",
+  "T": 21,
+  "N": 14,
+  "M": 64,
+  "L": 280,
+  "features": {
+    "class_load_mean": 0.36428571428571427,
+    "class_load_max": 0.43333333333333335,
+    "teacher_demand_ratio": 0.24285714285714285,
+    "eligible_teachers_mean": 1.0,
+    "single_teacher_subjects": 64,
+    "duration_hist": {
+      "1": 56,
+      "2": 8
+    }
+  },
+  "xhstt_id": "FI-MP-06",
+  "variant": "native",
+  "derived_from_XHSTT_not_official": true,
+  "changes": [
+    "soft constraints, spread rules, unavailability and rooms dropped",
+    "original week replaced by the Topic 8 week of 60 periods",
+    "each event kept as one contiguous block"
+  ],
+  "known_optimum": null,
+  "file": "finland_secondary_native.txt",
+  "sha256": "ebfd307870075b9a3b151b22940ce7adf787c4ad6a18e66c3d26446ac1f1a329",
+  "reference": {
+    "session": {
+      "bound": 280,
+      "optimum": null,
+      "status": "OPTIMAL",
+      "capacity_bound": 280,
+      "seconds": 0.045
+    },
+    "day": {
+      "bound": 280,
+      "optimum": null,
+      "status": "OPTIMAL",
+      "capacity_bound": 280,
+      "seconds": 0.103
+    },
+    "week": {
+      "bound": 280,
+      "optimum": null,
+      "status": "OPTIMAL",
+      "capacity_bound": 280,
+      "seconds": 0.018
+    }
+  }
+}

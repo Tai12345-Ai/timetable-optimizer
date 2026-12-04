@@ -1,0 +1,58 @@
+{
+  "schema_version": 2,
+  "source": "derived_from_XHSTT-2014",
+  "family": "real_full",
+  "name": "brazil2_full",
+  "T": 14,
+  "N": 6,
+  "M": 49,
+  "L": 148,
+  "features": {
+    "class_load_mean": 1.0,
+    "class_load_max": 1.0,
+    "teacher_demand_ratio": 0.4285714285714286,
+    "eligible_teachers_mean": 1.0,
+    "single_teacher_subjects": 49,
+    "duration_hist": {
+      "1": 9,
+      "2": 12,
+      "3": 19,
+      "4": 9
+    }
+  },
+  "xhstt_id": "BR-SA-00",
+  "variant": "full",
+  "derived_from_XHSTT_not_official": true,
+  "changes": [
+    "soft constraints, spread rules, unavailability and rooms dropped",
+    "original week replaced by the Topic 8 week of 60 periods",
+    "each event kept as one contiguous block",
+    "lessons repeated until class or teacher reaches 60 periods"
+  ],
+  "known_optimum": null,
+  "file": "brazil2_full.txt",
+  "sha256": "915700ddc3c932eeb6e04ce485a82df435357b9397856d7b802a9d3911599cbf",
+  "reference": {
+    "session": {
+      "bound": 148,
+      "optimum": null,
+      "status": "OPTIMAL",
+      "capacity_bound": 148,
+      "seconds": 0.049
+    },
+    "day": {
+      "bound": 148,
+      "optimum": null,
+      "status": "OPTIMAL",
+      "capacity_bound": 148,
+      "seconds": 0.058
+    },
+    "week": {
+      "bound": 148,
+      "optimum": null,
+      "status": "OPTIMAL",
+      "capacity_bound": 148,
+      "seconds": 0.014
+    }
+  }
+}

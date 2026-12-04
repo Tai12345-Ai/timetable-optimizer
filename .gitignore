@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+outputs/
+results/user_runs/
+results/reproduced/
+
+# Course materials belong to the lecturers: kept locally, not published.
+_reference/
+references/course_materials/*.pdf
+
+# Third-party XHSTT archives: re-download with scripts/fetch_external_data.py
+data/external/archives/
+data/external/extracted/

@@ -1,0 +1,17 @@
+{
+  "group": "long",
+  "python": "3.13.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "logical_cpus": 8,
+  "parallel_runs": 4,
+  "workers_per_solver": 1,
+  "seeds": 10,
+  "started": "2026-12-04 11:05:12",
+  "n_jobs_total": 270,
+  "n_jobs_reused": 240,
+  "code_sha256": "bc99e66ffd78a21d97ee61ef3738ae59ced09ad737f10612ba4c2aa32fd3f709",
+  "execution_order": "shuffled, random.Random(20261204)",
+  "ortools": "9.15.6755",
+  "finished": "2026-12-04 11:09:12",
+  "invalid_runs": 0
+}

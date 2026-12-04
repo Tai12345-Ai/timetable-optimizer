@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "source": "synthetic_topic8_v2",
+  "family": "tight",
+  "name": "tight_n50_g10_x0_s0",
+  "T": 50,
+  "N": 50,
+  "M": 86,
+  "L": 1600,
+  "features": {
+    "class_load_mean": 1.0,
+    "class_load_max": 1.0,
+    "teacher_demand_ratio": 1.0,
+    "eligible_teachers_mean": 10.0,
+    "single_teacher_subjects": 0,
+    "duration_hist": {
+      "1": 36,
+      "2": 21,
+      "3": 19,
+      "4": 5,
+      "6": 5
+    }
+  },
+  "n": 50,
+  "group": 10,
+  "seed": 0,
+  "extra_teachers": 0,
+  "known_optimum": 1600,
+  "optimum_proof": "planted witness schedules every request",
+  "file": "tight_n50_g10_x0_s0.txt",
+  "sha256": "17c481fedf4cedb906e6b50b5cd59518621ba7dbf4cb3c52116cac97bb477706",
+  "reference": {
+    "session": {
+      "bound": 1600,
+      "optimum": 1600,
+      "status": "PLANTED_WITNESS",
+      "capacity_bound": 1600,
+      "seconds": 0.0
+    },
+    "day": {
+      "bound": 1600,
+      "optimum": null,
+      "status": "CAPACITY_ONLY",
+      "capacity_bound": 1600,
+      "seconds": 0.001
+    },
+    "week": {
+      "bound": 1600,
+      "optimum": null,
+      "status": "CAPACITY_ONLY",
+      "capacity_bound": 1600,
+      "seconds": 0.001
+    }
+  },
+  "witness": "tight_n50_g10_x0_s0.solution.txt"
+}

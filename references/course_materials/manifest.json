@@ -1,0 +1,42 @@
+[
+  {
+    "file": "01-project-topic-1-.pdf",
+    "sha256": "41aa36c2be724c209ae4e60dbbacbb3fe07f036d7143b5b38108f0c3af11060b",
+    "size_bytes": 514193
+  },
+  {
+    "file": "02-week06-Modelling.pdf",
+    "sha256": "97d09077255be1a96b08f607a044ce26d61804798f2bf633d396a08325ccbbbd",
+    "size_bytes": 1745971
+  },
+  {
+    "file": "03-week04-05-linear-programming-1-.pdf",
+    "sha256": "5bce181a201f10ce293cb0014a7a43b6aacba876b05a45779dd2953b55b702f3",
+    "size_bytes": 2719604
+  },
+  {
+    "file": "04-week10-Constraint-Programming.pdf",
+    "sha256": "a733c8d3d835426a4b9a3a02ad19234a4500fe5b49c53d01e227d588547a7879",
+    "size_bytes": 4729929
+  },
+  {
+    "file": "05-Baitapthuchanh_So2.pdf",
+    "sha256": "8196e8d7852f0463d803257013eb830119660e9a0439886249bd57827c7ec8f1",
+    "size_bytes": 321014
+  },
+  {
+    "file": "06-Balanced-course-assignment.pdf",
+    "sha256": "baa4703d4106208e134e45b4606900807a24b9dd3a613c5f61d1a9fa6dbcc4fb",
+    "size_bytes": 1227022
+  },
+  {
+    "file": "07-branch-and-bound-algorithm.pdf",
+    "sha256": "d32ddc908198a17dba53d411de2b8625746919be21f0255fc5dc294be4896058",
+    "size_bytes": 2338496
+  },
+  {
+    "file": "08-week11-12-heuristic.pdf",
+    "sha256": "dd5e499731a00097a554d32a4d02715853820288f445a0544227312bb4560687",
+    "size_bytes": 2081829
+  }
+]

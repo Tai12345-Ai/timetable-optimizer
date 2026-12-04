@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "source": "derived_from_XHSTT-2014",
+  "family": "real_stretch2",
+  "name": "finland_high_stretch2",
+  "T": 18,
+  "N": 10,
+  "M": 84,
+  "L": 172,
+  "features": {
+    "class_load_mean": 0.99,
+    "class_load_max": 1.1,
+    "teacher_demand_ratio": 0.55,
+    "eligible_teachers_mean": 1.0,
+    "single_teacher_subjects": 84,
+    "duration_hist": {
+      "2": 33,
+      "4": 41,
+      "6": 10
+    }
+  },
+  "xhstt_id": "FI-WP-06",
+  "variant": "stretch2",
+  "derived_from_XHSTT_not_official": true,
+  "changes": [
+    "soft constraints, spread rules, unavailability and rooms dropped",
+    "original week replaced by the Topic 8 week of 60 periods",
+    "each event kept as one contiguous block",
+    "every duration doubled"
+  ],
+  "known_optimum": null,
+  "file": "finland_high_stretch2.txt",
+  "sha256": "3bd872d9d75d2dc6f6e2dd61b242c650ac17f8cd934b47fd392cf98dfe5c6694",
+  "reference": {
+    "session": {
+      "bound": 159,
+      "optimum": null,
+      "status": "OPTIMAL",
+      "capacity_bound": 168,
+      "seconds": 0.05
+    },
+    "day": {
+      "bound": 168,
+      "optimum": null,
+      "status": "OPTIMAL",
+      "capacity_bound": 168,
+      "seconds": 0.048
+    },
+    "week": {
+      "bound": 168,
+      "optimum": null,
+      "status": "OPTIMAL",
+      "capacity_bound": 168,
+      "seconds": 0.093
+    }
+  }
+}
