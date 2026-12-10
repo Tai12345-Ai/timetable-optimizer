@@ -22,9 +22,7 @@ sys.path.insert(0, str(ROOT))
 from timetable.core import (load_instance, validate_solution, solution_dict,
                             cardinality_upper_bound, solution_text, POLICIES)
 from timetable.solvers import solve, METHODS
-from scripts.verify_artifacts import code_digest, sha256, verify_run, VALID_RUN_STATUSES
-
-STOCHASTIC = {"ils", "sa", "lns"}
+from scripts.verify_artifacts import STOCHASTIC, VALID_RUN_STATUSES, code_digest, sha256, verify_run
 
 
 def atomic_write(path: Path, contents: str) -> None:

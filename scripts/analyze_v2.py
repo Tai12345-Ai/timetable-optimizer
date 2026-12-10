@@ -10,7 +10,7 @@ results/v2/charts/*.png. Statistics are implemented here (no SciPy needed):
 from __future__ import annotations
 
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 from itertools import combinations
 import json
 import math
@@ -20,8 +20,17 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "results/v2"
-LABEL = {"greedy": "Greedy", "cp_sat": "CP-SAT", "ils": "ILS", "sa": "SA", "lns": "CP-LNS",
-         "mip": "MILP", "hybrid": "HYB (mới)"}
+LABEL = {
+    "greedy": "Greedy",
+    "cp_sat": "CP-SAT",
+    "mip": "MILP",
+    "ils": "ILS",
+    "sa": "SA",
+    "lns": "CP-LNS",
+    "tabu_gls": "Tabu-GLS",
+    "memetic": "Memetic",
+    "hybrid": "HYB v2",
+}
 
 
 def load(group: str) -> list[dict]:
@@ -112,10 +121,14 @@ def friedman(table: list[list[float]]) -> tuple[float, float, list[float]]:
     """table[instance][method] (lower is better). Returns chi2, p, mean ranks."""
     n, k = len(table), len(table[0])
     sums = [0.0] * k
+    ties = 0
     for row in table:
         for j, rk in enumerate(_ranks(row)):
             sums[j] += rk
+        ties += sum(count ** 3 - count for count in Counter(row).values())
+    correction = 1.0 - ties / (n * (k ** 3 - k)) if k > 1 else 0.0
     chi2 = 12 / (n * k * (k + 1)) * sum(s * s for s in sums) - 3 * n * (k + 1)
+    chi2 = max(0.0, chi2 / correction) if correction > 0.0 else 0.0
     return chi2, _chi2_sf(chi2, k - 1), [s / n for s in sums]
 
 
@@ -155,6 +168,9 @@ def main() -> int:
     lines += [f"- Tổng số lượt chạy: **{len(all_runs)}**; lượt không hợp lệ hoặc lỗi: **{len(invalid)}**.", ""]
     summary["runs"] = len(all_runs)
     summary["invalid"] = len(invalid)
+    unversioned = sum(not r.get("code_sha256") for r in all_runs)
+    if unversioned:
+        lines += [f"- **Kết quả sơ bộ.** {unversioned}/{len(all_runs)} lượt thiếu hash mã solver trong log.", ""]
     for r in invalid[:10]:
         lines.append(f"  - {r['instance']} {r['method']} {r['policy']}: {r['status']} {r.get('errors')}")
 
@@ -163,8 +179,10 @@ def main() -> int:
         wrong = [r for r in edge if r.get("valid") and r.get("ref_optimum") is not None
                  and r["objective"] > r["ref_optimum"]]
         hit = sum(1 for r in edge if r.get("valid") and r["objective"] == reference(r))
+        edge_methods = len({r["method"] for r in edge})
+        edge_insts = len({r["instance"] for r in edge})
         lines += ["## 1. Edge cases (đúng/sai)", "",
-                  f"{len(edge)} lượt (9 bộ × 3 policy × 7 phương pháp, 1 s). Đạt đúng giá trị tham chiếu: "
+                  f"{len(edge)} lượt ({edge_insts} bộ × 3 policy × {edge_methods} phương pháp, 1 s). Đạt đúng giá trị tham chiếu: "
                   f"{hit}/{len(edge)}; vượt tối ưu (lỗi nghiêm trọng): {len(wrong)}.", ""]
         miss = defaultdict(list)
         for r in edge:
@@ -189,8 +207,11 @@ def main() -> int:
             rs = by.get((i, m), [])
             return st.mean(f(r) for r in rs) if rs else None
 
+        seeds_by_method = {m: sorted({r["seed"] for r in valid if r["method"] == m}) for m in methods}
+        seed_counts = ", ".join(f"{LABEL[m]} {len(seeds)}" for m, seeds in seeds_by_method.items())
+        summary["seeds_by_method"] = seeds_by_method
         lines += ["## 2. Main (policy session, 5 s/lượt, 1 luồng/solver)", "",
-                  f"{len(insts)} instance; seeds: ILS/SA/CP-LNS/HYB 10, CP-SAT 3, Greedy/MILP 1. "
+                  f"{len(insts)} instance. Số seed quan sát theo phương pháp gồm {seed_counts}. "
                   "Gap = (tham chiếu − K)/tham chiếu, tham chiếu = tối ưu đã chứng minh nếu có, "
                   "nếu không = cận trên đã chứng minh (nên gap là cận trên của gap thật).", "",
                   "| Phương pháp | Gap TB (%) | Gap TB bộ biết tối ưu (%) | Gap TB bộ chưa biết (%) | Số bộ đạt tối ưu/cận (theo trung bình seed) | Thời gian TB (s) |",
@@ -210,6 +231,35 @@ def main() -> int:
         summary["main"] = method_rows
         lines.append("")
 
+        # Separate breakdown for exact solver model-limit skips and build timeouts.
+        exact_methods = [m for m in ("mip", "cp_sat") if m in methods]
+        if exact_methods:
+            exact_status = {}
+            lines += ["### Trạng thái mô hình chính xác (tách riêng SKIPPED_MODEL_LIMIT / BUILD_TIMEOUT)", "",
+                      "| Phương pháp | Tổng lượt | OPTIMAL | FEASIBLE | UNKNOWN / NOT_SOLVED | BUILD_TIMEOUT | SKIPPED_MODEL_LIMIT |",
+                      "|---|---:|---:|---:|---:|---:|---:|"]
+            for m in exact_methods:
+                m_runs = [r for r in valid if r["method"] == m]
+                counts = defaultdict(int)
+                for r in m_runs:
+                    counts[r.get("status", "UNKNOWN")] += 1
+                unk_or_ns = counts["UNKNOWN"] + counts["NOT_SOLVED"]
+                exact_status[m] = {
+                    "total": len(m_runs),
+                    "OPTIMAL": counts["OPTIMAL"],
+                    "FEASIBLE": counts["FEASIBLE"],
+                    "UNKNOWN_OR_NOT_SOLVED": unk_or_ns,
+                    "BUILD_TIMEOUT": counts["BUILD_TIMEOUT"],
+                    "SKIPPED_MODEL_LIMIT": counts["SKIPPED_MODEL_LIMIT"],
+                }
+                lines.append(
+                    f"| {LABEL[m]} | {len(m_runs)} | {counts['OPTIMAL']} | {counts['FEASIBLE']} | "
+                    f"{unk_or_ns} | {counts['BUILD_TIMEOUT']} | {counts['SKIPPED_MODEL_LIMIT']} |"
+                )
+            summary["exact_status_breakdown"] = exact_status
+            lines += ["", "Lưu ý: các lượt `SKIPPED_MODEL_LIMIT` và `BUILD_TIMEOUT` của MILP/CP-SAT chỉ trả về "
+                      "nghiệm khởi tạo Greedy (không phải kết quả giải chính xác), cần đọc tách riêng với lượt đã giải.", ""]
+
         # by family
         families = sorted({fam[i] for i in insts})
         lines += ["### Gap trung bình theo họ dữ liệu (%)", "",
@@ -228,20 +278,22 @@ def main() -> int:
         sweep = [i for i in insts if fam[i] == "sweep"]
         if sweep:
             meta = {r["instance"]: (r["structure"], r["size"], r["load"]) for r in valid}
-            lines += ["### Họ sweep: gap TB (%) của ILS / SA / HYB theo cấu trúc", "",
-                      "| Cấu trúc | ILS | SA | HYB | Greedy | CP-SAT |", "|---|---:|---:|---:|---:|---:|"]
+            lines += ["### Họ sweep: gap TB (%) theo cấu trúc và hệ số tải", "",
+                      "| Cấu trúc | " + " | ".join(LABEL[m] for m in methods) + " |",
+                      "|---|" + "---:|" * len(methods)]
             for s in sorted({meta[i][0] for i in sweep}):
                 group = [i for i in sweep if meta[i][0] == s]
                 cells = []
-                for m in ("ils", "sa", "hybrid", "greedy", "cp_sat"):
+                for m in methods:
                     vals = [inst_mean(i, m) for i in group if inst_mean(i, m) is not None]
                     cells.append(f"{st.mean(vals):.2f}" if vals else "–")
                 lines.append(f"| {s} | " + " | ".join(cells) + " |")
-            lines += ["", "| Hệ số tải ρ | ILS | SA | HYB | Greedy | CP-SAT |", "|---|---:|---:|---:|---:|---:|"]
+            lines += ["", "| Hệ số tải ρ | " + " | ".join(LABEL[m] for m in methods) + " |",
+                      "|---|" + "---:|" * len(methods)]
             for ld in sorted({meta[i][2] for i in sweep}):
                 group = [i for i in sweep if meta[i][2] == ld]
                 cells = []
-                for m in ("ils", "sa", "hybrid", "greedy", "cp_sat"):
+                for m in methods:
                     vals = [inst_mean(i, m) for i in group if inst_mean(i, m) is not None]
                     cells.append(f"{st.mean(vals):.2f}" if vals else "–")
                 lines.append(f"| {ld} | " + " | ".join(cells) + " |")
@@ -253,8 +305,10 @@ def main() -> int:
         chi2, p, ranks = friedman(table)
         best = methods[min(range(len(methods)), key=lambda j: ranks[j])]
         lines += ["### Kiểm định thống kê (trên gap trung bình mỗi instance)", "",
-                  f"Friedman: χ² = {chi2:.1f}, df = {len(methods) - 1}, p = {p:.2e} (n = {len(complete)} instance).", "",
-                  "| Phương pháp | Hạng TB (thấp = tốt) |", "|---|---:|"]
+                  f"Friedman: χ² = {chi2:.1f}, df = {len(methods) - 1}, p = {p:.2e} (n = {len(complete)} instance).", ""]
+        if len(complete) <= 10:
+            lines += ["P-value Friedman dùng xấp xỉ χ² trên mẫu nhỏ và mang tính thăm dò.", ""]
+        lines += ["| Phương pháp | Hạng TB (thấp = tốt) |", "|---|---:|"]
         for m, rk in sorted(zip(methods, ranks), key=lambda t: t[1]):
             lines.append(f"| {LABEL[m]} | {rk:.2f} |")
         raw = {}
@@ -281,21 +335,27 @@ def main() -> int:
         if "hybrid" in methods and "ils" in methods:
             better = worse = same = 0
             for i in insts:
-                h = sorted(by.get((i, "hybrid"), []), key=lambda r: r["seed"])
-                s = sorted(by.get((i, "ils"), []), key=lambda r: r["seed"])
-                if len(h) < 5 or len(s) < 5:
+                h = {r["seed"]: r["objective"] for r in by.get((i, "hybrid"), [])}
+                s = {r["seed"]: r["objective"] for r in by.get((i, "ils"), [])}
+                shared_seeds = sorted(h.keys() & s.keys())
+                if len(shared_seeds) < 5:
                     continue
-                p_i, n_i = wilcoxon([r["objective"] for r in h], [r["objective"] for r in s])
+                hyb_scores = [h[seed] for seed in shared_seeds]
+                ils_scores = [s[seed] for seed in shared_seeds]
+                p_i, _ = wilcoxon(hyb_scores, ils_scores)
                 if p_i < 0.05:
-                    if st.mean(r["objective"] for r in h) > st.mean(r["objective"] for r in s):
+                    if st.mean(hyb_scores) > st.mean(ils_scores):
                         better += 1
                     else:
                         worse += 1
                 else:
                     same += 1
-            lines += [f"Theo từng instance (Wilcoxon trên 10 seed, α = 0,05): HYB tốt hơn ILS có ý nghĩa ở "
-                      f"**{better}** instance, kém hơn ở **{worse}**, không khác biệt ở {same}.", ""]
-            summary["hyb_vs_ils_instances"] = {"better": better, "worse": worse, "same": same}
+            tested = better + worse + same
+            lines += [f"Wilcoxon theo từng instance cần tối thiểu 5 seed ghép cặp. Đã kiểm định {tested}/{len(insts)} instance.", ""]
+            if tested:
+                lines += [f"Với α = 0,05, HYB hơn ILS ở {better} instance, kém hơn ở {worse} và "
+                          f"chưa thấy khác biệt có ý nghĩa ở {same}.", ""]
+            summary["hyb_vs_ils_instances"] = {"better": better, "worse": worse, "same": same, "tested": tested}
 
         # anytime
         lines += ["### Anytime: gap TB (%) theo thời gian (lấy từ trace của lượt 5 s)", "",
@@ -314,8 +374,10 @@ def main() -> int:
             anytime[m] = row
             lines.append(f"| {LABEL[m]} | " + " | ".join(f"{v:.2f}" for v in row) + " |")
         summary["anytime"] = anytime
-        lines += ["", "Lưu ý: ILS/SA/HYB tự chia thời gian theo ngân sách, nên giá trị ở 0,5–2 s lấy từ lượt 5 s "
-                  "chỉ xấp xỉ một lượt chạy với ngân sách ngắn hơn.", ""]
+        lines += ["", "Lưu ý: ILS/SA/Tabu-GLS/Memetic/HYB v2 tự chia pha khởi tạo/làm nguội theo ngân sách, "
+                  "nên giá trị ở 0,5–2 s lấy từ trace của lượt 5 s chỉ xấp xỉ lượt chạy ngân sách ngắn hơn. "
+                  "CP-SAT, MILP và CP-LNS đã nối trace khởi tạo Greedy; phần dựng mô hình đi ngang cho đến khi "
+                  "backend tìm nghiệm tốt hơn (MILP qua MPSolver chỉ ghi mốc cuối sau khởi tạo).", ""]
 
         # csv
         with (OUT / "main_by_instance.csv").open("w", encoding="utf-8") as fh:
@@ -375,30 +437,40 @@ def main() -> int:
         for r in long_runs:
             by[r["instance"], r["method"]].append(r)
         insts = sorted({r["instance"] for r in long_runs})
-        lines += ["## 3. Long (30 s, 10 seed) trên các instance khó nhất", "",
-                  "| Instance | Tham chiếu | ILS TB (min–max) | SA TB | HYB TB (min–max) | p Wilcoxon HYB vs ILS |",
-                  "|---|---:|---:|---:|---:|---:|"]
+        long_methods = [m for m in LABEL if any(r["method"] == m for r in long_runs)]
+        header_cols = [f"{LABEL[m]} TB (min–max)" for m in long_methods]
+        has_hyb_ils = "hybrid" in long_methods and "ils" in long_methods
+        extra_h = ["p Wilcoxon HYB vs ILS"] if has_hyb_ils else []
+        lines += ["## 3. Long (30 s, nhiều seed) trên các instance khó nhất", "",
+                  "| Instance | Tham chiếu | " + " | ".join(header_cols + extra_h) + " |",
+                  "|---|---:|" + "---:|" * (len(header_cols) + len(extra_h))]
         for i in insts:
-            ref = reference(by[i, "ils"][0])
+            first_run = next(r for m in long_methods for r in by.get((i, m), []))
+            ref = reference(first_run)
+
             def cell(m):
-                ks = [r["objective"] for r in by[i, m]]
-                return f"{st.mean(ks):.1f} ({min(ks)}–{max(ks)})"
-            pv, _ = wilcoxon(sorted([r["objective"] for r in by[i, "hybrid"]]),
-                             sorted([r["objective"] for r in by[i, "ils"]]))
-            hyb = [r["objective"] for r in sorted(by[i, "hybrid"], key=lambda r: r["seed"])]
-            ils = [r["objective"] for r in sorted(by[i, "ils"], key=lambda r: r["seed"])]
-            pv, _ = wilcoxon(hyb, ils)
-            lines.append(f"| {i} | {ref} | {cell('ils')} | {st.mean(r['objective'] for r in by[i, 'sa']):.1f} | "
-                         f"{cell('hybrid')} | {pv:.3f} |")
+                ks = [r["objective"] for r in by.get((i, m), [])]
+                return f"{st.mean(ks):.1f} ({min(ks)}–{max(ks)})" if ks else "–"
+
+            cells = [cell(m) for m in long_methods]
+            if has_hyb_ils and by.get((i, "hybrid")) and by.get((i, "ils")):
+                hyb = [r["objective"] for r in sorted(by[i, "hybrid"], key=lambda r: r["seed"])]
+                ils = [r["objective"] for r in sorted(by[i, "ils"], key=lambda r: r["seed"])]
+                pv, _ = wilcoxon(hyb, ils)
+                cells.append(f"{pv:.3f}")
+            elif has_hyb_ils:
+                cells.append("–")
+            lines.append(f"| {i} | {ref} | " + " | ".join(cells) + " |")
         lines.append("")
 
     # ---------------- policy
     pol = [r for r in load("policy") if r.get("valid")]
     if pol:
+        pol_methods = [m for m in LABEL if any(r["method"] == m for r in pol)]
         lines += ["## 4. Policy day / week (5 s)", "", "| Policy | Phương pháp | K TB tổng | Gap TB (%) |",
                   "|---|---|---:|---:|"]
         for policy in ("day", "week"):
-            for m in ("greedy", "cp_sat", "ils", "sa", "hybrid"):
+            for m in pol_methods:
                 rs = [r for r in pol if r["policy"] == policy and r["method"] == m]
                 if rs:
                     per = defaultdict(list)
@@ -410,7 +482,7 @@ def main() -> int:
         lines += ["", "Với policy day/week, tham chiếu của instance lớn chỉ là cận sức chứa (lỏng), nên gap ở đây "
                   "là cận trên thô.", ""]
 
-    (OUT / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (OUT / "summary.md").write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
     (OUT / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
     if hasattr(sys.stdout, "reconfigure"):  # Windows consoles default to cp1252
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")

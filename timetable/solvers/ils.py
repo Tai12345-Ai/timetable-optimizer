@@ -11,11 +11,12 @@ import time
 
 from timetable.core import Assignment, HORIZON, Instance, Schedule, Solution
 from timetable.solvers.greedy import (
-    _Context, _choose_placement, _construct, _fill, _order_ids, _prepare, _record, _result,
+    _Context, _augment_teacher_insert, _build_teacher_owners, _choose_placement,
+    _construct, _dirty_pool, _fill, _order_ids, _prepare, _record, _result,
 )
 
 
-INITIAL_STRATEGIES = ("scarcity", "shortest", "demand", "longest")
+INITIAL_STRATEGIES = ("scarcity", "shortest", "longest", "demand")
 
 
 def _initial_schedule(ctx: _Context, deadline: float, started: float,
@@ -160,7 +161,9 @@ class _EjectionEngine:
 
 
 def _perturb(schedule: Schedule, ctx: _Context, rng: random.Random,
-             size: int, iteration: int) -> tuple[list[int], int | None, str]:
+             size: int, iteration: int, *,
+             dirty_classes: set[int] | None = None,
+             dirty_teachers: set[int] | None = None) -> tuple[list[int], int | None, str]:
     """Remove a related subset, without ever introducing overlap violations."""
     assigned = list(schedule.assignments)
     if not assigned:
@@ -185,34 +188,84 @@ def _perturb(schedule: Schedule, ctx: _Context, rng: random.Random,
         target = None
     removed = assigned[:size]
     for rid in removed:
-        schedule.remove(rid)
+        old = schedule.remove(rid)
+        if old is not None:
+            if dirty_classes is not None:
+                dirty_classes.add(ctx.instance.requests[rid].class_id)
+            if dirty_teachers is not None:
+                dirty_teachers.add(old.teacher)
     return removed, target, mode
 
 
 def _improve(schedule: Schedule, ctx: _Context, deadline: float,
              rng: random.Random, started: float, trace: list[dict],
              *, priority: tuple[int, ...] = (), depth: int = 2,
-             randomized: bool = True, attempts: int = 24) -> int:
-    _fill(schedule, ctx.valid_ids, ctx, deadline,
+             randomized: bool = True, attempts: int = 24,
+             dirty_classes: set[int] | None = None,
+             dirty_teachers: set[int] | None = None) -> int:
+    has_dirty = dirty_classes is not None or dirty_teachers is not None
+    if has_dirty:
+        pool = _dirty_pool(schedule, ctx, dirty_classes or (), dirty_teachers or (), priority)
+    else:
+        pool = list(ctx.valid_ids)
+    _fill(schedule, pool, ctx, deadline,
           strategy="randomized" if randomized else "shortest", rng=rng,
           randomness=0.45 if randomized else 0.0, priority=priority,
           on_count=lambda k: _record(trace, started, k, "greedy_repair"))
     if time.perf_counter() >= deadline or len(schedule.assignments) == ctx.upper_bound:
         return 0
-    missing = [rid for rid in ctx.valid_ids if rid not in schedule.assignments]
-    ordered = _order_ids(missing, ctx, "scarcity")
-    # Mix difficult requests with a random part so later requests cannot starve.
-    first = ordered[:attempts // 2]
-    rest = ordered[len(first):]
-    chosen = first + rng.sample(rest, min(attempts - len(first), len(rest)))
-    engine = _EjectionEngine(schedule, ctx, deadline, rng)
+
+    # Prioritize dirty unscheduled requests first; top up from the rest only if needed.
+    if has_dirty:
+        dirty_missing = _dirty_pool(schedule, ctx, dirty_classes or (), dirty_teachers or (), priority)
+        ordered_dirty = _order_ids(dirty_missing, ctx, "scarcity")
+        chosen = list(dict.fromkeys([*(rid for rid in priority if rid not in schedule.assignments and rid in ctx.valid_set),
+                                     *ordered_dirty[:attempts]]))
+        if len(chosen) < attempts:
+            chosen_set = set(chosen)
+            rest = [rid for rid in ctx.valid_ids if rid not in schedule.assignments and rid not in chosen_set]
+            chosen.extend(rng.sample(rest, min(attempts - len(chosen), len(rest))))
+    else:
+        missing = [rid for rid in ctx.valid_ids if rid not in schedule.assignments]
+        ordered = _order_ids(missing, ctx, "scarcity")
+        # Mix difficult requests with a random part so later requests cannot starve.
+        first = ordered[:attempts // 2]
+        rest = ordered[len(first):]
+        chosen = list(dict.fromkeys([*(rid for rid in priority if rid not in schedule.assignments and rid in ctx.valid_set),
+                                     *first, *rng.sample(rest, min(attempts - len(first), len(rest)))]))
+
     success_count = 0
-    for rid in chosen:
-        if time.perf_counter() >= deadline or len(schedule.assignments) == ctx.upper_bound:
-            break
-        if engine.insert(rid, depth=depth):
-            success_count += 1
-            _record(trace, started, len(schedule.assignments), "ejection_chain")
+    # 1) Bipartite teacher-only augmenting paths (fast, fixed start times, depth <= 5).
+    if chosen and time.perf_counter() < deadline and len(schedule.assignments) < ctx.upper_bound:
+        teacher_owners = _build_teacher_owners(schedule)
+        for rid in chosen:
+            if time.perf_counter() >= deadline or len(schedule.assignments) == ctx.upper_bound:
+                break
+            if rid in schedule.assignments:
+                continue
+            if _augment_teacher_insert(schedule, rid, ctx, max_depth=5,
+                                       deadline=deadline, teacher_owners=teacher_owners):
+                success_count += 1
+                _record(trace, started, len(schedule.assignments), "augment_teacher")
+
+    # 2) Bounded recursive ejection chains for remaining candidates.
+    remaining_chosen = [rid for rid in chosen if rid not in schedule.assignments]
+    if remaining_chosen and time.perf_counter() < deadline and len(schedule.assignments) < ctx.upper_bound:
+        engine = _EjectionEngine(schedule, ctx, deadline, rng)
+        for rid in remaining_chosen:
+            if time.perf_counter() >= deadline or len(schedule.assignments) == ctx.upper_bound:
+                break
+            if engine.insert(rid, depth=depth):
+                success_count += 1
+                _record(trace, started, len(schedule.assignments), "ejection_chain")
+
+    # 3) Optional full-pool sweep only when spare time remains after dirty repair.
+    if (has_dirty and not randomized
+            and len(schedule.assignments) < ctx.upper_bound
+            and time.perf_counter() + 0.03 < deadline):
+        sweep_end = min(deadline, time.perf_counter() + 0.03)
+        _fill(schedule, ctx.valid_ids, ctx, sweep_end, strategy="shortest", rng=rng,
+              randomness=0.0, on_count=lambda k: _record(trace, started, k, "greedy_repair"))
     return success_count
 
 
@@ -243,11 +296,15 @@ def solve(instance: Instance, time_limit: float = 5.0, seed: int = 0,
         iterations += 1
         candidate = current.copy()
         size = min(35, max(1, 1 + stagnant // 4 + len(current.assignments) // 120))
-        _, target, _ = _perturb(candidate, ctx, rng, size, iterations)
+        dirty_c: set[int] = set()
+        dirty_t: set[int] = set()
+        _, target, _ = _perturb(candidate, ctx, rng, size, iterations,
+                                dirty_classes=dirty_c, dirty_teachers=dirty_t)
         neighborhood_end = min(deadline, time.perf_counter() + min(0.25, max(0.015, seconds * 0.08)))
         ejections += _improve(candidate, ctx, neighborhood_end, rng, started, trace,
                              priority=() if target is None else (target,), depth=depth,
-                             randomized=iterations % 3 != 0, attempts=16)
+                             randomized=iterations % 3 != 0, attempts=16,
+                             dirty_classes=dirty_c, dirty_teachers=dirty_t)
         candidate_k = len(candidate.assignments)
         if candidate_k > len(best.assignments):
             best = candidate.copy()
@@ -255,7 +312,9 @@ def solve(instance: Instance, time_limit: float = 5.0, seed: int = 0,
             _record(trace, started, candidate_k, "ils_incumbent")
         else:
             stagnant += 1
-        if candidate_k >= len(current.assignments):
+        if stagnant and stagnant % 24 == 0:
+            current = best.copy()
+        elif candidate_k >= len(current.assignments):
             if candidate_k == len(current.assignments):
                 accepted_equal += 1
             current = candidate
@@ -264,8 +323,6 @@ def solve(instance: Instance, time_limit: float = 5.0, seed: int = 0,
             # remains intact. This permits escaping a cardinality plateau.
             current = candidate
             restarts += 1
-        if stagnant and stagnant % 24 == 0:
-            current = best.copy()
     return _result(best, ctx, "ils", started, seed, trace,
                    {"iterations": iterations, "successful_ejection_chains": ejections,
                     "equal_moves_accepted": accepted_equal, "restarts": restarts,

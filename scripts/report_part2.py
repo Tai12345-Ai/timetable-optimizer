@@ -12,9 +12,18 @@ import statistics as st
 from analyze_v2 import holm, wilcoxon
 
 ROOT = Path(__file__).resolve().parents[1]
-V2_METHODS = ("greedy", "cp_sat", "mip", "ils", "sa", "lns", "hybrid")
-V2_LABEL = {"greedy": "Greedy", "cp_sat": "CP-SAT", "mip": "MILP", "ils": "ILS", "sa": "SA",
-            "lns": "CP-LNS", "hybrid": "HYB"}
+V2_METHODS = ("greedy", "cp_sat", "mip", "ils", "sa", "lns", "tabu_gls", "memetic", "hybrid")
+V2_LABEL = {
+    "greedy": "Greedy",
+    "cp_sat": "CP-SAT",
+    "mip": "MILP",
+    "ils": "ILS",
+    "sa": "SA",
+    "lns": "CP-LNS",
+    "tabu_gls": "Tabu-GLS",
+    "memetic": "Memetic",
+    "hybrid": "HYB",
+}
 REAL_SCHOOL = {"brazil2": "Brazil 2 (BR-SA-00)", "brazil4": "Brazil 4 (BR-SM-00)",
                "brazil6": "Brazil 6 (BR-SN-00)", "finland_high": "Phần Lan, THPT (FI-WP-06)",
                "finland_secondary": "Phần Lan, THCS (FI-MP-06)"}
@@ -252,10 +261,15 @@ def section_design(r, nb, data, env, counts):
 
 # ------------------------------------------------------------------ results
 
+def active_methods(summary: dict) -> list[str]:
+    return [m for m in V2_METHODS if m in summary["main"]]
+
+
 def method_table(r, data_runs, summary, title_note: str):
     by = group(data_runs)
     instances = sorted({x["instance"] for x in data_runs})
-    methods = sorted(V2_METHODS, key=lambda m: summary["friedman"]["ranks"][m])
+    present = active_methods(summary)
+    methods = sorted(present, key=lambda m: summary["friedman"]["ranks"][m])
     rows = []
     for m in methods:
         row = summary["main"][m]
@@ -275,13 +289,14 @@ def section_v2_results(r, nb, data):
     first, second = methods[0], methods[1]
     r.p(f"{V2_LABEL[first]} có gap trung bình thấp nhất ({num(summary['main'][first]['gap'])}%), tiếp theo là {V2_LABEL[second]} ({num(summary['main'][second]['gap'])}%). Greedy ở mức {num(summary['main']['greedy']['gap'])}% nhưng chỉ tốn khoảng {num(summary['main']['greedy']['wall'])} giây. Hai mô hình chính xác không vượt xa Greedy dưới ngân sách 5 giây trên các instance lớn.")
     families = ["unit", "fullblock", "tight", "hdtt_unit2", "hdtt_block2", "sweep"]
+    present = active_methods(summary)
+    col_w = [1.1, .35] + [round(5.35 / len(present), 2)] * len(present)
     rows = []
     for family in families:
         members = [i for i in instances if by[i, "ils"][0]["family"] == family]
         rows.append([V2_FAMILY[family], len(members),
-                     *(num(st.mean(mean_of(by, i, m, gap) for i in members)) for m in V2_METHODS)])
-    r.table(["Họ", "n", *(V2_LABEL[m] for m in V2_METHODS)], rows,
-            [1.2, .35, .75, .75, .7, .7, .7, .85, .7], size=9.2)
+                     *(num(st.mean(mean_of(by, i, m, gap) for i in members)) for m in present)])
+    r.table(["Họ", "n", *(V2_LABEL[m] for m in present)], rows, col_w, size=8.6 if len(present) > 7 else 9.2)
     r.caption("Bảng  Gap trung bình (%) theo họ dữ liệu.")
     sweep = [i for i in instances if by[i, "ils"][0]["family"] == "sweep"]
     for key, title in (("structure", "Cấu trúc"), ("load", "Hệ số tải")):
@@ -289,9 +304,8 @@ def section_v2_results(r, nb, data):
         for value in sorted({by[i, "ils"][0][key] for i in sweep}):
             members = [i for i in sweep if by[i, "ils"][0][key] == value]
             rows.append([str(value).replace(".", ","), len(members),
-                         *(num(st.mean(mean_of(by, i, m, gap) for i in members)) for m in V2_METHODS)])
-        r.table([title, "n", *(V2_LABEL[m] for m in V2_METHODS)], rows,
-                [1.2, .35, .75, .75, .7, .7, .7, .85, .7], size=9.2)
+                         *(num(st.mean(mean_of(by, i, m, gap) for i in members)) for m in present)])
+        r.table([title, "n", *(V2_LABEL[m] for m in present)], rows, col_w, size=8.6 if len(present) > 7 else 9.2)
     r.caption("Bảng  Gap trung bình (%) của họ sweep theo cấu trúc và theo hệ số tải.")
     r.image(ROOT / "results/v2/charts/gap_by_family_v2.png", "Hình  Gap theo họ dữ liệu, bộ 2", width=6.4)
 
@@ -307,7 +321,8 @@ def leaders(friedman) -> str:
 def statistics_tables(r, runs, summary):
     friedman = summary["friedman"]
     best = friedman["best"]
-    r.p(f"Kiểm định Friedman trên {len({x['instance'] for x in runs})} instance cho χ² = {num(friedman['chi2'], 1)} với 6 bậc tự do, p = {pval(friedman['p'])}. {leaders(friedman)}")
+    dof = max(1, len(friedman["ranks"]) - 1)
+    r.p(f"Kiểm định Friedman trên {len({x['instance'] for x in runs})} instance cho χ² = {num(friedman['chi2'], 1)} với {dof} bậc tự do, p = {pval(friedman['p'])}. {leaders(friedman)}")
     rows = []
     for m, p in sorted(friedman["wilcoxon_holm"].items(), key=lambda kv: kv[1]):
         w, t, l = friedman["win_tie_loss"][m]
@@ -317,7 +332,8 @@ def statistics_tables(r, runs, summary):
 
 
 def anytime_table(r, summary, chart: Path, caption: str):
-    rows = [[V2_LABEL[m], *(num(v) for v in summary["anytime"][m])] for m in V2_METHODS]
+    present = [m for m in V2_METHODS if m in summary["anytime"]]
+    rows = [[V2_LABEL[m], *(num(v) for v in summary["anytime"][m])] for m in present]
     r.table(["Phương pháp", "0,5 s", "1 s", "2 s", "5 s"], rows, [1.6, 1.2, 1.2, 1.2, 1.2], size=10)
     r.caption("Bảng  Gap trung bình (%) theo thời gian, lấy từ trace của các lượt 5 giây.")
     r.image(chart, caption, width=5.9)
@@ -339,7 +355,7 @@ def section_v2_statistics(r, nb, data):
     per = summary["hyb_vs_ils_instances"]
     r.p(f"Theo từng instance với 10 seed (chưa hiệu chỉnh đa kiểm định), HYB hơn ILS có ý nghĩa ở {per['better']} instance, kém hơn ở {per['worse']}, còn lại {per['same']} không khác biệt. Trên {len(rest)} instance không thuộc hai họ unit và fullblock, gap của HYB là {num(st.mean(h))}% và ILS là {num(st.mean(s))}%, HYB thắng {wins}, hòa {len(rest) - wins - losses}, thua {losses}, p = {pval(p)}. Vì vậy phần hơn rõ ràng của HYB ở ngân sách 5 giây đến từ việc giải đúng các trường hợp thời lượng đồng nhất ({len(exact)} instance được chứng minh tối ưu theo đường này), không phải từ phần tìm kiếm.")
     anytime_table(r, summary, ROOT / "results/v2/charts/anytime_v2.png", "Hình  Gap theo thời gian, bộ 2")
-    r.p("ILS, SA và HYB chia thời gian theo ngân sách, nên giá trị ở 0,5 đến 2 giây chỉ xấp xỉ một lượt chạy thật với ngân sách ngắn đó. CP-SAT, MILP và CP-LNS có gap lớn ở 0,5 giây vì phải dựng mô hình trước khi cải thiện.", size=10.5)
+    r.p("Trong bộ kết quả lịch sử, ILS, SA và HYB chia thời gian theo tổng ngân sách. Giá trị từ 0,5 đến 2 giây lấy từ trace 5 giây chỉ xấp xỉ một lượt độc lập với ngân sách ngắn hơn. Đường hội tụ của CP-SAT, MILP và CP-LNS còn phản ánh thời gian dựng mô hình và tìm kiếm trong backend.", size=10.5)
 
 
 def section_v2_other(r, nb, data):
@@ -364,10 +380,13 @@ def section_v2_other(r, nb, data):
     significant = sum(adjusted[i] < 0.05 and mean_of(by, i, "hybrid", lambda x: x["objective"]) > mean_of(by, i, "ils", lambda x: x["objective"]) for i in searched)
     r.p(f"Với 30 giây và 10 seed, trên {len(searched)} instance không giải đúng, HYB có K trung bình cao hơn ILS ở {higher} bộ, trong đó {significant} bộ còn có ý nghĩa sau hiệu chỉnh Holm. Chênh lệch tuyệt đối nhỏ. Kết luận thận trọng là tiêu chí chấp nhận kiểu SA có lợi nhẹ khi ngân sách dài.")
     pol = group(data["policy"])
+    pol_methods = [m for m in V2_METHODS if any(x["method"] == m for x in data["policy"])]
     rows = []
     for policy in ("day", "week"):
-        for m in ("greedy", "cp_sat", "ils", "sa", "hybrid"):
+        for m in pol_methods:
             runs = [x for x in data["policy"] if x["policy"] == policy and x["method"] == m]
+            if not runs:
+                continue
             per = defaultdict(list)
             for x in runs:
                 per[x["instance"]].append(x)
@@ -386,16 +405,17 @@ def section_real_results(r, nb, data):
     n = len({x["instance"] for x in runs})
     methods, by, instances = method_table(r, runs, summary, f"Bảng  Bộ 3, {n} instance, 5 giây; xếp theo hạng Friedman.")
     variants = ("native", "x2", "full", "full_pool3", "stretch2", "stretch2_pool3")
+    present = active_methods(summary)
+    col_w = [1.15, .35] + [round(5.3 / len(present), 2)] * len(present)
     rows = []
     for variant in variants:
         members = [i for i in instances if by[i, "ils"][0]["family"] == f"real_{variant}"]
-        rows.append([variant, len(members), *(num(st.mean(mean_of(by, i, m, gap) for i in members)) for m in V2_METHODS)])
-    r.table(["Biến thể", "n", *(V2_LABEL[m] for m in V2_METHODS)], rows,
-            [1.25, .35, .75, .75, .7, .7, .7, .85, .75], size=9.2)
+        rows.append([variant, len(members), *(num(st.mean(mean_of(by, i, m, gap) for i in members)) for m in present)])
+    r.table(["Biến thể", "n", *(V2_LABEL[m] for m in present)], rows, col_w, size=8.6 if len(present) > 7 else 9.2)
     r.caption("Bảng  Gap trung bình (%) theo biến thể chuyển đổi.")
     statistics_tables(r, runs, summary)
     native = [i for i in instances if by[i, "ils"][0]["family"] == "real_native"]
-    solved = [V2_LABEL[m] for m in V2_METHODS if all(x["objective"] == x["L"] for i in native for x in by[i, m])]
+    solved = [V2_LABEL[m] for m in present if all(x["objective"] == x["L"] for i in native for x in by[i, m])]
     first = methods[0]
     r.p(f"Trên {len(native)} instance native, các phương pháp xếp đủ mọi yêu cầu ở mọi lượt gồm: {', '.join(solved) if solved else 'không phương pháp nào'}. Các biến thể tăng tải mới tạo ra khác biệt. Gap trung bình của ILS, HYB và CP-SAT đều khoảng {num(summary['main']['ils']['gap'], 3)}%, nên bộ này không phân biệt được ba phương pháp đó.")
     anytime_table(r, summary, ROOT / "results/real/charts/anytime_v2.png", "Hình  Gap theo thời gian, bộ 3")
@@ -443,14 +463,16 @@ def appendix(r, runs, title: str):
     r.page(title)
     by = group(runs)
     instances = sorted({x["instance"] for x in runs})
+    present = [m for m in V2_METHODS if any((i, m) in by for i in instances)]
+    col_w = [1.95, .42, .63] + [round(3.8 / len(present), 2)] * len(present)
     rows = []
     for i in instances:
         first = by[i, "ils"][0]
         mark = "" if first.get("ref_optimum") is not None else "*"
         rows.append([i.removesuffix("_s0"), first["L"], f"{reference(first)}{mark}",
-                     *(num(mean_of(by, i, m, lambda x: x["objective"]), 1) for m in V2_METHODS)])
-    r.table(["Instance", "L", "Tham chiếu", *(V2_LABEL[m] for m in V2_METHODS)], rows,
-            [2.15, .45, .65, .55, .55, .5, .5, .5, .55, .5], size=7.6)
+                     *(num(mean_of(by, i, m, lambda x: x["objective"]), 1) for m in present)])
+    r.table(["Instance", "L", "Tham chiếu", *(V2_LABEL[m] for m in present)], rows,
+            col_w, size=7.0 if len(present) > 7 else 7.6)
     r.caption("K trung bình theo seed, 5 giây. Tham chiếu có dấu * là cận trên đã chứng minh; không dấu là tối ưu.")
 
 

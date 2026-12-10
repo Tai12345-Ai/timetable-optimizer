@@ -22,23 +22,16 @@ from timetable.solvers import METHODS
 VALID_RUN_STATUSES = {
     "OPTIMAL", "FEASIBLE", "UNKNOWN", "NOT_SOLVED", "BUILD_TIMEOUT", "SKIPPED_MODEL_LIMIT",
 }
+STOCHASTIC = {"ils", "sa", "lns", "tabu_gls", "memetic", "hybrid"}
 
 
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-# Modules added for benchmark v2 (bounds, v2 generator, HYB solver). The v1
-# receipts were produced without them, so they are excluded from the v1 code
-# digest; v2 results are produced and checked by scripts/eval_v2.py instead.
-V2_ONLY_MODULES = {"timetable/bounds.py", "timetable/generator_v2.py", "timetable/solvers/hybrid.py"}
-
-
 def code_digest() -> str:
     code_hash = hashlib.sha256()
     for code_path in sorted((ROOT / "timetable").rglob("*.py")):
-        if code_path.relative_to(ROOT).as_posix() in V2_ONLY_MODULES:
-            continue
         code_hash.update(code_path.relative_to(ROOT).as_posix().encode())
         code_hash.update(code_path.read_bytes())
     return code_hash.hexdigest()
@@ -83,10 +76,11 @@ def verify_run(receipt_path: Path, receipt: dict, instance, policy: str) -> None
             f"Run bound contradicts known optimum: {receipt_path}")
 
 
-def verify(results_root: Path = ROOT / "results") -> dict:
+def verify(results_root: Path = ROOT / "results", *, expected_code_sha256: str | None = None) -> dict:
     counts = {"course_pdfs": 0, "sample_outputs": 0, "synthetic_instances": 0,
               "witnesses": 0, "benchmark_outputs": 0}
     current_code_sha256 = code_digest()
+    measured_code_sha256 = current_code_sha256 if expected_code_sha256 is None else expected_code_sha256
     # The course PDFs are not published with the repository: check whichever are
     # present and report the count instead of failing on a public clone.
     for row in json.loads((ROOT / "references/course_materials/manifest.json").read_text(encoding="utf-8")):
@@ -137,7 +131,7 @@ def verify(results_root: Path = ROOT / "results") -> dict:
         environment = json.loads((folder / "environment.json").read_text(encoding="utf-8"))
         require(bool(environment.get("finished_utc")), f"Experiment {group} is incomplete")
         require(environment.get("failures") == 0, f"Experiment {group} contains failed runs")
-        require(environment["code_sha256"] == current_code_sha256,
+        require(environment["code_sha256"] == measured_code_sha256,
                 f"Delivered solver code differs from the measured version in {group}")
         with (folder / "benchmark.csv").open(newline="", encoding="utf-8") as file:
             rows = list(csv.DictReader(file))
@@ -146,7 +140,7 @@ def verify(results_root: Path = ROOT / "results") -> dict:
         require(len(names) == environment["n_instances"] and len(rows) == environment["n_runs"]
                 and all(method in METHODS for method in methods), f"Wrong run dimensions in {group}")
         expected = {f"runs/{name}__{method}__s{seed}.json" for name in names for method in methods
-                    for seed in (seeds if method in {"ils", "sa", "lns"} else seeds[:1])}
+                    for seed in (seeds if method in STOCHASTIC else seeds[:1])}
         require(len(expected) == len(rows) and expected == {row["result_json"] for row in rows},
                 f"Incomplete or duplicate run matrix in {group}")
         for row in rows:
@@ -156,7 +150,7 @@ def verify(results_root: Path = ROOT / "results") -> dict:
             receipt_path = folder / run_path
             receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
             require(receipt["input_sha256"] == sha256(path), f"Run used a different input: {receipt_path}")
-            require(receipt["code_sha256"] == current_code_sha256, f"Mixed code versions: {receipt_path}")
+            require(receipt["code_sha256"] == measured_code_sha256, f"Mixed code versions: {receipt_path}")
             if "protocol_sha256" in environment:
                 require(receipt["protocol_sha256"] == environment["protocol_sha256"]
                         and receipt["metadata_sha256"] == sha256(path.with_suffix(".meta.json")),
@@ -172,6 +166,7 @@ def verify(results_root: Path = ROOT / "results") -> dict:
     return {"status": "PASSED", "checked_at_utc": datetime.now(timezone.utc).isoformat(),
             "checks": counts, "experiment_groups": groups,
             "current_code_sha256": current_code_sha256,
+            "measured_code_sha256": measured_code_sha256,
             "note": "Validated saved schedules and reconciled them with JSON/CSV. Native solver proofs were not replayed."}
 
 
@@ -179,9 +174,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "results/artifact_verification.json")
     parser.add_argument("--results-root", type=Path, default=ROOT / "results")
+    parser.add_argument("--expected-code-sha256", help="Measured solver digest for verifying an archived run")
     args = parser.parse_args()
     try:
-        result = verify(args.results_root)
+        result = verify(args.results_root, expected_code_sha256=args.expected_code_sha256)
     except (ValueError, OSError, KeyError, TypeError) as exc:
         parser.exit(1, f"Artifact verification failed: {exc}\n")
     args.output.parent.mkdir(parents=True, exist_ok=True)

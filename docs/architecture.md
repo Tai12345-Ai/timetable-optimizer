@@ -9,14 +9,16 @@ flowchart TD
     CLI["CLI"] --> Parse["Đọc Instance"]
     UI["Streamlit"] --> Parse
     Bench["Benchmark"] --> Parse
-    Parse --> Dispatch["Chọn solver"]
-    Dispatch --> Build["Greedy / ILS / SA"]
-    Dispatch --> Exact["CP-SAT / MILP"]
-    Dispatch --> LNS["Adaptive CP-LNS"]
-    LNS --> Repair["CP-SAT repair"]
-    Build --> Result["Solution"]
-    Exact --> Result
+    Parse --> Dispatch["Chọn solver (9 phương pháp / 4 nhóm)"]
+    Dispatch --> G1["Nhóm 1: MILP (u/v) & Bounds (exact_uniform)"]
+    Dispatch --> G2["Nhóm 2: CP-SAT & Adaptive CP-LNS"]
+    G2 --> Repair["CP-SAT repair"]
+    Dispatch --> G3["Nhóm 3: Greedy / Dirty-ILS / Dirty-SA"]
+    Dispatch --> G4["Nhóm 4: Tabu-GLS / Memetic / HYB v2"]
+    G1 --> Result["Solution"]
     Repair --> Result
+    G3 --> Result
+    G4 --> Result
     Result --> Check["Validator độc lập"]
     Check --> Export["TXT / JSON / CSV / giao diện"]
 ```
@@ -25,13 +27,17 @@ Trong LNS, CP repair trả ứng viên cho vòng tìm kiếm LNS, sau đó LNS g
 
 | Module | Trách nhiệm | Điều không nên đặt vào module này |
 |---|---|---|
-| `timetable/core.py` | Schema, ràng buộc chung, parser/exporter, occupancy, validator, cận | Quy tắc chấp nhận SA hoặc điểm chọn greedy |
-| `timetable/solvers/__init__.py` | Danh sách `METHODS` và nạp solver theo tên | Một mô hình bài toán riêng cho từng method |
-| `greedy.py` | Portfolio xây lịch và helper chung cho sửa bằng greedy | Tự đổi mục tiêu đếm thành tổng thời lượng |
-| `ils.py`, `sa.py` | Tổ chức tìm kiếm trên lịch bộ phận khả thi | Xuất cận giả từ việc hết giờ/chưa cải thiện |
-| `cp_sat.py` | Mô hình interval toàn cục hoặc bài sửa có vùng di chuyển | Coi optimality của vùng cố định là toàn cục |
-| `lns.py` | Chọn vùng, cập nhật trọng số, gọi CP repair và giữ incumbent | Trực tiếp viết lại bản sao ràng buộc CP |
-| `mip.py` | Mô hình biến nhị phân theo thời gian, chọn backend MIP | Dùng LP liên tục làm lịch nguyên |
+| `timetable/core.py` | Schema, ràng buộc chung, parser/exporter, occupancy, validator, cận sức chứa | Quy tắc chấp nhận SA hoặc điểm chọn greedy |
+| `timetable/bounds.py` | Cận cấu hình `relaxation_bound` (`O(|y|)`) và giải đúng `exact_uniform` cho mọi thời lượng đồng nhất `d` | Heuristic không chứng minh được cận |
+| `timetable/solvers/__init__.py` | Danh sách 9 `METHODS` và nạp solver theo tên | Một mô hình bài toán riêng cho từng method |
+| `greedy.py` | Portfolio xây lịch, `_dirty_pool`, `_augment_teacher_insert` và helper chung | Tự đổi mục tiêu đếm thành tổng thời lượng |
+| `ils.py`, `sa.py` | Nhóm 3: Tìm kiếm quỹ đạo khả thi với dirty-pool & đường tăng đổi giáo viên | Xuất cận giả từ việc hết giờ/chưa cải thiện |
+| `cp_sat.py` | Nhóm 2: Mô hình optional interval + cắt buổi/ngày, hỗ trợ `require_improvement` | Coi optimality của vùng cố định là toàn cục |
+| `lns.py` | Nhóm 2: Conflict-Cluster CP-LNS, VNS mở rộng vùng, mảng owner `O(d)`, cache vùng UNSAT | Trực tiếp viết lại bản sao ràng buộc CP |
+| `mip.py` | Nhóm 1: Mô hình 0–1 ILP phân rã biến `u[c,m,s]`/`v[t,m,s]` (hoặc `expanded`), chọn backend MIP | Dùng LP liên tục làm lịch nguyên |
+| `tabu_gls.py` | Nhóm 4: Guided Tabu Search + Strategic Oscillation (`_ConflictState`, GLS utility, duration trade) | Lưu lịch còn xung đột vào `best` |
+| `memetic.py` | Nhóm 4: Quần thể tinh hoa, 3 phép lai bảo toàn cấu trúc, Path Relinking, thay thế giữ đa dạng | Sinh cá thể con vi phạm ràng buộc cứng |
+| `hybrid.py` | Nhóm 4: HYB v2 (`exact_uniform` + Tabu-GLS Strategic Oscillation + Dirty-ILS/SA thích nghi) | Ghi đè `bound_source` hoặc phá tương thích ngược |
 | `cli.py` | Parse tham số, gọi solve, validate, xuất kết quả và mã thoát | Một thuật toán tìm kiếm ẩn riêng cho CLI |
 | `app.py` | Nhập dữ liệu, gọi solver, lưu phiên chạy và trình bày | Tự sửa lịch sau validator mà không kiểm lại |
 | `generator.py` | Sinh input đúng schema, metadata, nhân chứng planted | Gắn nhãn dữ liệu tổng hợp là benchmark chính thức |
@@ -122,10 +128,13 @@ Các phương pháp đều có `solve(instance, time_limit, seed, policy, **kwar
 | CP-SAT/MILP | `hint=Solution(...)` hoặc dict gán | Incumbent khả thi do người gọi cung cấp; override automatic warm start |
 | CP-SAT | `workers`, `max_intervals` | Số worker và giới hạn alternative interval |
 | CP-SAT | `movable`, `fixed_assignments` | Hợp đồng bài sửa LNS, mô tả bên dưới |
-| MILP | `backend`, `max_variables` | Chọn backend MIP và giới hạn số biến |
+| MILP | `formulation` (`"decomposed"`/`"expanded"`), `backend`, `max_variables` | Chọn dạng mô hình phân rã/mở rộng, backend MIP và giới hạn số biến |
 | ILS | `ejection_depth` | Giới hạn sâu chuỗi đẩy, được chặn trong khoảng của triển khai |
 | SA | `initial_acceptance`, `final_acceptance` | Hiệu chuẩn nhiệt độ theo mất một yêu cầu |
 | LNS | `initial`/`hint`, `max_requests`, `repair_time`, `destroy_fraction`, `max_iterations` | Nghiệm khởi tạo và quy mô/vòng sửa |
+| Tabu-GLS | `max_steps` | Số bước tối đa mỗi pha Strategic Oscillation |
+| Memetic | `pop_size` | Kích thước quần thể tinh hoa (mặc định 6–8) |
+| HYB v2 | `operators`, `acceptance`, `breakout`, `bound_share`, `exact_special_cases` | Tùy chọn động cơ, quy tắc chấp nhận và trường hợp đặc biệt cho ablation |
 
 ### Hợp đồng CP repair
 

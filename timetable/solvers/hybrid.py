@@ -1,29 +1,23 @@
-"""HYB: ILS + SA acceptance + exact special cases (+ optional Kempe / window repair).
+"""HYB v2: Exact uniform flow + adaptive Tabu-GLS Strategic Oscillation + Dirty-ILS/SA.
 
-A hybrid for Topic 8 assembled from the literature review and kept only where
-ablation on this project showed it does not hurt:
+Three-phase hybrid for Topic 8:
+  * Phase 0 (Exact Special Cases): if all schedulable requests share any uniform
+    duration ``d`` under ``session``, ``day``, or ``week``, solve to proven
+    optimality via max flow + Konig edge colouring (``timetable.bounds.exact_uniform``).
+  * Phase 1 (Constructive + Bipartite Augmentation): greedy portfolio (first
+    order always completes), followed by bipartite teacher augmenting paths
+    (``_augment_teacher_insert``) and an initial bounded ejection-chain pass.
+  * Phase 2 (Adaptive Two-Engine Search): adaptively combines
+      (a) ``tabu_gls``: Strategic Oscillation + Guided Tabu Search engine
+          borrowed from ``timetable.solvers.tabu_gls`` to resolve long conflict
+          chains and lift ``K -> K + 1`` on tight instances;
+      (b) ``ils``: Dirty-pool ILS with SA acceptance (``p_0 = 0.30 -> p_f = 0.01``)
+          to escape overload/packing basins.
 
-* exact special cases first: if every schedulable lesson lasts 1 period, or
-  every one fills a whole policy block, the instance is solved to optimality by
-  max flow + Konig edge colouring (timetable.bounds.exact_uniform);
-* core: the project's ILS (ejection chains, FET/KHE style, destroy/repair);
-* acceptance: simulated-annealing rule on the cardinality (GOAL combines SA and
-  ILS; default ``acceptance="sa"``, ``"ils"`` restores the plain ILS rule);
-* optional operators (``operators=``), all feasible-by-construction:
-  - "kempe": session Kempe chains (GOAL; Lu & Hao 2010). Pick two sessions
-    and a seed resource; the connected component of blocks in those sessions
-    sharing a class or a teacher swaps sessions. Always feasible, K-neutral;
-  - "mirror": reflect a connected component inside one session;
-  - "window": exact CP-SAT re-packing of a resource-pair week or a session
-    window (fix-and-optimize, Dorneles et al. 2014; Demirovic & Musliu 2017);
-  - adaptive (ALNS-style) weights choose among the active operators;
-* optional ``breakout=True``: requests that stay unscheduled get priority;
-* optional ``bound_share>0``: spend that share of the budget on the
-  configuration relaxation (timetable.bounds) and stop at the proven bound.
-
-Ablation (6 large instances, 3-4 seeds, 5 s and 20 s) found Kempe, mirror and
-window repair did NOT improve on plain ILS, so they are off by default.
-Only feasible partial schedules are ever stored; the best one is returned.
+Backward-compatible optional parameters (``operators``, ``acceptance``,
+``breakout``, ``bound_share``, ``exact_special_cases``) and helpers
+(``kempe_swap``, ``mirror``, ``window_repair``) are preserved.
+Only 100% feasible schedules are ever stored in ``best`` or returned.
 """
 from __future__ import annotations
 
@@ -33,8 +27,14 @@ import random
 import time
 
 from timetable.core import HORIZON, POLICIES, Instance, Schedule, Solution, valid_starts
-from timetable.solvers.greedy import _prepare, _record, _result
+from timetable.solvers.greedy import (
+    _augment_teacher_insert, _build_teacher_owners, _dirty_pool, _fill,
+    _order_ids, _prepare, _record, _result,
+)
 from timetable.solvers.ils import _improve, _initial_schedule, _perturb
+from timetable.solvers.tabu_gls import (
+    _ConflictState, _oscillation_episode, _sync_state_to_schedule,
+)
 
 
 def _unit(policy: str) -> int | None:
@@ -243,12 +243,17 @@ def solve(instance: Instance, time_limit: float = 5.0, seed: int = 0,
     ctx = _prepare(instance, policy)
     trace = [{"time": 0.0, "objective": 0, "phase": "empty"}]
     info = {"operators": {}, "bound_source": "shared capacity relaxation"}
-    # 1) proven bound (small share of the budget, single worker)
+
+    # Phase 0: Exact special case for any uniform duration d, plus optional relaxation bound.
     from timetable.bounds import exact_uniform, relaxation_bound
-    if kwargs.get("exact_special_cases", True):
+    if seconds > 0 and kwargs.get("exact_special_cases", True):
         exact = exact_uniform(instance, policy)
         if exact is not None:
-            info.update(bound_source="exact max-flow (uniform durations)")
+            info.update(
+                bound_source="exact max-flow (uniform durations)",
+                slot_length=exact.info.get("slot_length"),
+                proof=exact.info.get("proof"),
+            )
             ctx.upper_bound = exact.objective
             return _result(Schedule(instance, policy, exact.assignments), ctx, "hybrid", started, seed,
                            trace, info)
@@ -258,39 +263,136 @@ def solve(instance: Instance, time_limit: float = 5.0, seed: int = 0,
         if rb["bound"] < ctx.upper_bound:
             ctx.upper_bound = rb["bound"]
             info.update(bound_source="configuration relaxation (timetable.bounds)", relaxation_status=rb["status"])
-    # 2) construction + first ejection pass, as in ILS
+
+    # Phase 1: Greedy portfolio + bipartite teacher augmentation + first ejection pass.
     init_end = min(deadline, time.perf_counter() + min(1.0, seconds * 0.2))
     current = _initial_schedule(ctx, init_end, started, trace, hard_deadline=deadline)
     if time.perf_counter() < deadline and len(current.assignments) < ctx.upper_bound:
         local_end = min(deadline, time.perf_counter() + min(0.35, seconds * 0.15))
         _improve(current, ctx, local_end, rng, started, trace, depth=2, randomized=False)
     best = current.copy()
+
+    # Phase 2: Adaptive combination of Tabu-GLS Strategic Oscillation and Dirty-ILS/SA.
     unit = _unit(policy)
-    operators = list(kwargs.get("operators", ("ils",)))
+    operators = list(kwargs.get("operators", ("tabu_gls", "ils")))
     if not unit:
-        operators = ["ils"]
-    weights = {op: 1.0 for op in operators}
+        operators = [op for op in operators if op not in ("kempe", "mirror", "window")]
+        if not operators:
+            operators = ["ils"]
+    weights = {op: (1.2 if op == "tabu_gls" and len(operators) > 1 else 1.0) for op in operators}
     stats = {op: {"tried": 0, "improved": 0} for op in operators}
     iterations = stagnant = 0
     acceptance = kwargs.get("acceptance", "sa")
     breakout = bool(kwargs.get("breakout", False))
     fails = defaultdict(int)
+    req_pen = [0] * instance.n_requests
+    tabu_state: _ConflictState | None = None
     search_start = time.perf_counter()
     t_hot, t_cold = -1.0 / math.log(0.3), -1.0 / math.log(0.01)
+
     while time.perf_counter() < deadline and len(best.assignments) < ctx.upper_bound:
         iterations += 1
         op = rng.choices(operators, weights=[weights[o] for o in operators])[0]
         stats[op]["tried"] += 1
+        nb_end = min(deadline, time.perf_counter() + min(0.25, max(0.015, seconds * 0.06)))
+
+        if op == "tabu_gls":
+            # Intensify on best when current drifted far below, otherwise on current.
+            base_sched = (
+                best if len(current.assignments) < len(best.assignments) and rng.random() < 0.65
+                else current
+            )
+            if tabu_state is None:
+                tabu_state = _ConflictState.from_schedule(base_sched)
+            else:
+                _sync_state_to_schedule(tabu_state, base_sched)
+            requests = instance.requests
+            burst_gain = 0
+            burst_traded = False
+            for _ in range(3):
+                if time.perf_counter() >= nb_end or len(tabu_state.assignments) == ctx.upper_bound:
+                    break
+                missing = [rid for rid in ctx.valid_ids if rid not in tabu_state.assignments]
+                if not missing:
+                    break
+                if len(missing) <= 24:
+                    cand_m = missing
+                else:
+                    by_scarcity = _order_ids(missing, ctx, "scarcity")[:10]
+                    by_short = _order_ids(missing, ctx, "shortest")[:10]
+                    top = list(dict.fromkeys([*by_short, *by_scarcity]))
+                    top_set = set(top)
+                    rest = [rid for rid in missing if rid not in top_set]
+                    cand_m = top + rng.sample(rest, min(8, len(rest)))
+                w_m = [
+                    (1.0 + 0.5 * fails[rid]) / ((requests[rid].duration ** 1.5) * (len(requests[rid].eligible_teachers) ** 0.5))
+                    for rid in cand_m
+                ]
+                r_target = rng.choices(cand_m, weights=w_m, k=1)[0]
+                outcome, _, dirty_c, dirty_t = _oscillation_episode(
+                    tabu_state, ctx, r_target, rng, nb_end,
+                    max_steps=180, req_pen=req_pen,
+                )
+                if outcome == "improved":
+                    burst_gain += 1
+                elif outcome == "traded":
+                    burst_traded = True
+                    rep_end = min(nb_end, time.perf_counter() + 0.04)
+                    if rep_end > time.perf_counter():
+                        tmp = tabu_state.to_schedule()
+                        added = _fill(tmp, _dirty_pool(tmp, ctx, dirty_c, dirty_t), ctx, rep_end,
+                                      strategy="shortest")
+                        if time.perf_counter() < rep_end and len(tmp.assignments) < ctx.upper_bound:
+                            left = _order_ids(_dirty_pool(tmp, ctx, dirty_c, dirty_t), ctx, "shortest")[:6]
+                            if left:
+                                owners = _build_teacher_owners(tmp)
+                                for q in left:
+                                    if time.perf_counter() >= rep_end:
+                                        break
+                                    if _augment_teacher_insert(tmp, q, ctx, max_depth=5,
+                                                               deadline=rep_end, teacher_owners=owners):
+                                        added += 1
+                        if added > 0:
+                            _sync_state_to_schedule(tabu_state, tmp)
+                            burst_gain += added
+                else:
+                    fails[r_target] += 1
+                    # Fail fast on overloaded instances instead of burning 3 episodes.
+                    break
+            candidate = tabu_state.to_schedule()
+            k, kc = len(candidate.assignments), len(current.assignments)
+            reward = 0.25
+            if k > len(best.assignments):
+                best = candidate.copy()
+                current = candidate
+                stagnant = 0
+                stats[op]["improved"] += 1
+                reward = 6.5
+                _record(trace, started, k, "hybrid_tabu_gls")
+            else:
+                stagnant += 1
+                if burst_gain > 0 and k >= kc:
+                    current = candidate
+                    reward = 2.2
+                elif burst_traded and k >= kc:
+                    current = candidate
+                    reward = 1.4
+            weights[op] = max(0.12, 0.85 * weights[op] + 0.15 * reward)
+            continue
+
         candidate = current.copy()
         missing = [rid for rid in ctx.valid_ids if rid not in candidate.assignments]
         if breakout and missing:
             target = rng.choices(missing, weights=[1 + fails[r] for r in missing])[0]
         else:
             target = rng.choice(missing) if missing else None
-        nb_end = min(deadline, time.perf_counter() + min(0.25, max(0.015, seconds * 0.06)))
+        dirty_c: set[int] | None = None
+        dirty_t: set[int] | None = None
         if op == "ils":
             size = min(35, max(1, 1 + stagnant // 4 + len(candidate.assignments) // 120))
-            _, perturb_target, _ = _perturb(candidate, ctx, rng, size, iterations)
+            dirty_c, dirty_t = set(), set()
+            _, perturb_target, _ = _perturb(candidate, ctx, rng, size, iterations,
+                                            dirty_classes=dirty_c, dirty_teachers=dirty_t)
             if not breakout or target is None:
                 target = perturb_target
         elif op == "kempe":
@@ -304,7 +406,8 @@ def solve(instance: Instance, time_limit: float = 5.0, seed: int = 0,
                 window_repair(candidate, rng, unit, target, missing, min(0.3, remaining * 0.5))
         _improve(candidate, ctx, nb_end, rng, started, trace,
                  priority=() if target is None else (target,), depth=2,
-                 randomized=iterations % 3 != 0, attempts=16)
+                 randomized=iterations % 3 != 0, attempts=16,
+                 dirty_classes=dirty_c, dirty_teachers=dirty_t)
         k, kc = len(candidate.assignments), len(current.assignments)
         if breakout:
             for rid in ctx.valid_ids:
@@ -319,7 +422,9 @@ def solve(instance: Instance, time_limit: float = 5.0, seed: int = 0,
             _record(trace, started, k, f"hybrid_{op}")
         else:
             stagnant += 1
-        if k >= kc:
+        if acceptance != "sa" and stagnant and stagnant % 30 == 0:
+            current = best.copy()
+        elif k >= kc:
             current = candidate
             reward = max(reward, 1.5 if k > kc else 1.0)
         elif acceptance == "sa":
@@ -329,9 +434,8 @@ def solve(instance: Instance, time_limit: float = 5.0, seed: int = 0,
                 current = candidate
         elif stagnant and stagnant % 12 == 0:
             current = candidate
-        if acceptance != "sa" and stagnant and stagnant % 30 == 0:
-            current = best.copy()
-        weights[op] = max(0.15, 0.85 * weights[op] + 0.15 * reward)
+        weights[op] = max(0.12, 0.85 * weights[op] + 0.15 * reward)
+
     info.update(iterations=iterations, operators=stats, weights=weights,
                 upper_bound_used=ctx.upper_bound, feasible_states_only=True)
     return _result(best, ctx, "hybrid", started, seed, trace, info)

@@ -28,24 +28,20 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 DATA = ROOT / "data/benchmark_v2"
 OUT = ROOT / "results/v2"
-METHODS = ("greedy", "cp_sat", "ils", "sa", "lns", "mip", "hybrid")
-STOCHASTIC = ("ils", "sa", "lns", "hybrid")
+METHODS = ("greedy", "cp_sat", "mip", "ils", "sa", "lns", "tabu_gls", "memetic", "hybrid")
+STOCHASTIC = ("ils", "sa", "lns", "tabu_gls", "memetic", "hybrid")
 CHECKPOINTS = (0.5, 1.0, 2.0, 5.0, 10.0, 30.0)
 
 
 def run_one(job: dict) -> dict:
     from timetable.core import load_instance, validate_solution
     from timetable.solvers import solve
-    from timetable.solvers.hybrid import solve as solve_hybrid
 
     inst = load_instance((ROOT / job["data"] if "data" in job else DATA) / job["file"])
     began = time.perf_counter()
     kwargs = dict(time_limit=job["budget"], seed=job["seed"], policy=job["policy"], workers=1)
     try:
-        if job["method"] == "hybrid":
-            sol = solve_hybrid(inst, **kwargs)
-        else:
-            sol = solve(inst, job["method"], **kwargs)
+        sol = solve(inst, job["method"], **kwargs)
         measured = time.perf_counter() - began
         errors = validate_solution(inst, sol, job["policy"])
         trace = sol.trace or []
@@ -92,7 +88,7 @@ def jobs_for(group: str, args) -> list[dict]:
         hardest = sorted(gaps, key=lambda k: -sum(gaps[k]) / len(gaps[k]))[:args.long_instances]
         files = {m["name"]: m["file"] for m in instances()}
         for name in hardest:
-            for method in ("ils", "sa", "hybrid"):
+            for method in ("ils", "sa", "tabu_gls", "memetic", "hybrid"):
                 for seed in range(args.seeds):
                     jobs.append(dict(group=group, file=files[name], instance=name, method=method, seed=seed,
                                      budget=30.0, policy="session"))
@@ -100,7 +96,7 @@ def jobs_for(group: str, args) -> list[dict]:
         subset = [m for m in instances() if m["name"] in args.policy_instances]
         for meta in subset:
             for policy in ("day", "week"):
-                for method in ("greedy", "cp_sat", "ils", "sa", "hybrid"):
+                for method in METHODS:
                     for seed in range(3 if method in STOCHASTIC else 1):
                         jobs.append(dict(group=group, file=meta["file"], instance=meta["name"], method=method,
                                          seed=seed, budget=5.0, policy=policy))

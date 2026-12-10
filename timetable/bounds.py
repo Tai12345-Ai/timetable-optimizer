@@ -11,12 +11,12 @@ one qualified teacher, no class/teacher overlap, maximize scheduled requests):
                            (or 5 days) of the week. Any real timetable induces a
                            feasible point of this relaxation, so its proven CP-SAT
                            bound is a valid upper bound on K*.
-* ``exact_uniform``      - when every schedulable request has duration 1, or
-                           every one fills a whole policy block (6 under
-                           "session", 12 under "day"), the problem is a
-                           max-flow/b-matching problem. König's edge-colouring
-                           theorem turns the flow into a timetable, so the
-                           returned schedule is provably optimal.
+* ``exact_uniform``      - when every schedulable request has the same duration
+                           ``d`` (under "session", "day", or "week"), every class
+                           and teacher fits at most ``(60 // span) * (span // d)``
+                           blocks. Max-flow finds the optimal cardinality and
+                           König's edge-colouring theorem maps colours to disjoint
+                           valid slots, returning a provably optimal timetable.
 
 The relaxation is the project's own derivation (configuration model of bin
 packing, Peeters & Degraeve 2006, applied per resource). It is not a published
@@ -63,7 +63,7 @@ def _maximal_patterns(durations: tuple[int, ...], span: int) -> tuple[tuple[tupl
 
 
 def relaxation_bound(instance: Instance, policy: str = "session", time_limit: float = 10.0,
-                     workers: int = 8, seed: int = 0) -> dict:
+                     workers: int = 8, seed: int = 0, max_vars: int = 250_000) -> dict:
     """Return {"bound", "status", "wall_time", "capacity_bound", "patterns"}.
 
     ``bound`` is min(capacity bound, floor(proven CP-SAT bound)). When CP-SAT
@@ -78,6 +78,10 @@ def relaxation_bound(instance: Instance, policy: str = "session", time_limit: fl
     requests = [r for r in instance.requests if r.eligible_teachers and valid_starts(r.duration, policy)]
     if not requests:
         return {"bound": 0, "status": "TRIVIAL", "wall_time": 0.0, "capacity_bound": capacity, "patterns": 0}
+    n_vars = sum(len(r.eligible_teachers) for r in requests)
+    if n_vars > max_vars:
+        return {"bound": capacity, "status": "SKIPPED_MODEL_LIMIT",
+                "wall_time": time.perf_counter() - began, "capacity_bound": capacity, "patterns": 0}
     model = cp_model.CpModel()
     y = {}
     per_request = defaultdict(list)
@@ -107,8 +111,9 @@ def relaxation_bound(instance: Instance, policy: str = "session", time_limit: fl
         # Implied per-resource cardinality cut (cheap, helps the LP).
         model.add(sum(v for _, v in items) <= blocks * max(sum(c for _, c in p) for p in patterns))
     for c in range(instance.n_classes):
-        model.add(sum(v for (rid, t), v in y.items() if instance.requests[rid].class_id == c)
-                  <= _class_fit(instance, c, policy))
+        class_items = groups.get(("class", c))
+        if class_items:
+            model.add(sum(v for _, v in class_items) <= _class_fit(instance, c, policy))
     model.add(sum(y.values()) <= capacity)
     model.maximize(sum(y.values()))
     solver = cp_model.CpSolver()
@@ -144,18 +149,21 @@ def _class_fit(instance: Instance, class_id: int, policy: str) -> int:
 # --------------------------------------------------------------------------
 
 def uniform_slot_length(instance: Instance, policy: str = "session") -> int | None:
-    """Slot length L if every schedulable request is 1 period or a whole policy block."""
-    span = POLICIES[policy]
+    """Common duration ``d`` if all schedulable requests share one duration, else None.
+
+    Under any policy with block size ``span`` dividing ``HORIZON = 60``, every
+    class and teacher can fit at most ``(HORIZON // span) * (span // d)`` blocks
+    of duration ``d``, and König's theorem constructs a matching optimal schedule
+    using disjoint canonical slots inside each span block.
+    """
+    if policy not in POLICIES:
+        raise ValueError(f"Unknown policy {policy!r}")
     lengths = {r.duration for r in instance.requests
                if r.eligible_teachers and valid_starts(r.duration, policy)}
     if not lengths:
         return 1
-    if lengths == {1}:
-        return 1
-    if len(lengths) == 1 and lengths == {span} and span < HORIZON:
-        return span
-    if len(lengths) == 1 and span == HORIZON and lengths == {HORIZON}:
-        return HORIZON
+    if len(lengths) == 1:
+        return next(iter(lengths))
     return None
 
 
@@ -203,13 +211,15 @@ def _edge_colour(edges: list[tuple[int, int]], n_left: int, n_right: int, colour
 
 def exact_uniform(instance: Instance, policy: str = "session") -> Solution | None:
     """Optimal solution for uniform-length instances, else None."""
-    from ortools.graph.python import max_flow
-
     slot = uniform_slot_length(instance, policy)
     if slot is None:
         return None
+    from ortools.graph.python import max_flow
+
     began = time.perf_counter()
-    capacity = HORIZON // slot
+    span = POLICIES[policy]
+    per_span = span // slot
+    capacity = (HORIZON // span) * per_span
     requests = [r for r in instance.requests if r.eligible_teachers and valid_starts(r.duration, policy)]
     flow = max_flow.SimpleMaxFlow()
     source, sink = 0, 1
@@ -230,9 +240,12 @@ def exact_uniform(instance: Instance, policy: str = "session") -> Solution | Non
     chosen = [(r, t) for arc, r, t in arcs if flow.flow(arc) > 0]
     colours = _edge_colour([(r.class_id, t) for r, t in chosen], instance.n_classes,
                            instance.n_teachers, capacity)
-    assignments = {r.id: Assignment(t, colour * slot) for (r, t), colour in zip(chosen, colours)}
+    assignments = {
+        r.id: Assignment(t, (colour // per_span) * span + (colour % per_span) * slot)
+        for (r, t), colour in zip(chosen, colours)
+    }
     return Solution(assignments, "exact_flow", "OPTIMAL", time.perf_counter() - began,
-                    len(assignments), 0, [], {"slot_length": slot,
+                    len(assignments), 0, [], {"slot_length": slot, "capacity": capacity,
                                               "proof": "max-flow value with Konig edge colouring"})
 
 

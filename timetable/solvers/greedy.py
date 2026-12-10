@@ -6,14 +6,15 @@ The small private helpers are also used by ILS and simulated annealing.
 """
 from __future__ import annotations
 
+from collections import deque
 from dataclasses import dataclass
 import random
 import time
 from typing import Callable, Iterable
 
 from timetable.core import (
-    HORIZON, POLICIES, Instance, Schedule, Solution,
-    cardinality_upper_bound, valid_starts,
+    HORIZON, POLICIES, Assignment, Instance, Schedule, Solution,
+    cardinality_upper_bound, mask_for, valid_starts,
 )
 
 _FULL = (1 << HORIZON) - 1
@@ -31,6 +32,9 @@ class _Context:
     subject_count: list[int]
     teacher_pressure: list[float]
     upper_bound: int
+    valid_set: frozenset[int]
+    by_class: tuple[tuple[int, ...], ...]
+    by_subject: tuple[tuple[int, ...], ...]
 
 
 def _prepare(instance: Instance, policy: str) -> _Context:
@@ -42,12 +46,16 @@ def _prepare(instance: Instance, policy: str) -> _Context:
     boundaries = sum(1 << s for s in range(0, HORIZON, POLICIES[policy]))
     class_load = [0] * instance.n_classes
     subject_count = [0] * instance.n_subjects
+    by_class_lists: list[list[int]] = [[] for _ in range(instance.n_classes)]
+    by_subject_lists: list[list[int]] = [[] for _ in range(instance.n_subjects)]
     valid = []
     for r in instance.requests:
         if r.eligible_teachers and starts[r.duration]:
             valid.append(r.id)
             class_load[r.class_id] += r.duration
             subject_count[r.subject_id] += 1
+            by_class_lists[r.class_id].append(r.id)
+            by_subject_lists[r.subject_id].append(r.id)
     pressure = [0.0] * instance.n_teachers
     for m, count in enumerate(subject_count):
         teachers = instance.eligible_teachers[m]
@@ -57,9 +65,13 @@ def _prepare(instance: Instance, policy: str) -> _Context:
             weight = count * instance.durations[m] / (len(teachers) ** 2)
             for teacher in teachers:
                 pressure[teacher] += weight
-    return _Context(instance, policy, start_masks, starts, boundaries, tuple(valid),
+    valid_tuple = tuple(valid)
+    return _Context(instance, policy, start_masks, starts, boundaries, valid_tuple,
                     class_load, subject_count, pressure,
-                    cardinality_upper_bound(instance, policy))
+                    cardinality_upper_bound(instance, policy),
+                    frozenset(valid_tuple),
+                    tuple(tuple(row) for row in by_class_lists),
+                    tuple(tuple(row) for row in by_subject_lists))
 
 
 def _free_starts(busy: int, duration: int, allowed: int) -> int:
@@ -297,17 +309,326 @@ def _construct(ctx: _Context, deadline: float, started: float, trace: list[dict]
     return best
 
 
+def _dirty_pool(
+    schedule: Schedule,
+    ctx: _Context,
+    dirty_classes: Iterable[int] = (),
+    dirty_teachers: Iterable[int] = (),
+    extra_ids: Iterable[int] = (),
+) -> list[int]:
+    """Return unscheduled valid requests touched by dirty resources or extra_ids."""
+    assigned = schedule.assignments
+    valid_set = ctx.valid_set
+    seen: set[int] = set()
+    pool: list[int] = []
+    for rid in extra_ids:
+        if rid not in seen and rid not in assigned and rid in valid_set:
+            seen.add(rid)
+            pool.append(rid)
+    for c in sorted(set(dirty_classes)):
+        if 0 <= c < len(ctx.by_class):
+            for rid in ctx.by_class[c]:
+                if rid not in seen and rid not in assigned:
+                    seen.add(rid)
+                    pool.append(rid)
+    dirty_subjects: set[int] = set()
+    teacher_subjects = ctx.instance.teacher_subjects
+    for t in dirty_teachers:
+        if 0 <= t < len(teacher_subjects):
+            dirty_subjects.update(teacher_subjects[t])
+    for m in sorted(dirty_subjects):
+        for rid in ctx.by_subject[m]:
+            if rid not in seen and rid not in assigned:
+                seen.add(rid)
+                pool.append(rid)
+    return pool
+
+
+def _build_teacher_owners(schedule: Schedule) -> list[list[int]]:
+    """Build [teacher][period] -> assigned request id (-1 if free)."""
+    inst = schedule.instance
+    owners = [[-1] * HORIZON for _ in range(inst.n_teachers)]
+    requests = inst.requests
+    for rid, assignment in schedule.assignments.items():
+        d = requests[rid].duration
+        row = owners[assignment.teacher]
+        for h in range(assignment.start, assignment.start + d):
+            row[h] = rid
+    return owners
+
+
+def _set_teacher_owner(owners: list[list[int]], teacher: int, start: int, duration: int, value: int) -> None:
+    row = owners[teacher]
+    for h in range(start, start + duration):
+        row[h] = value
+
+
+def _augment_teacher_insert(
+    schedule: Schedule,
+    rid: int,
+    ctx: _Context,
+    max_depth: int = 5,
+    *,
+    deadline: float | None = None,
+    teacher_owners: list[list[int]] | None = None,
+) -> bool:
+    """Insert ``rid`` at a class-free start by augmenting teacher assignments only.
+
+    Displaced blocks keep their exact start times and classes; only their assigned
+    teacher changes along a bipartite augmenting path/tree of depth <= ``max_depth``.
+    Atomic: commits only if the entire augmentation succeeds with 100% feasibility.
+    """
+    if rid in schedule.assignments or rid not in ctx.valid_set:
+        return False
+    if deadline is not None and time.perf_counter() >= deadline:
+        return False
+    requests = ctx.instance.requests
+    req = requests[rid]
+    d = req.duration
+    allowed = ctx.start_masks[d]
+    if not allowed or not req.eligible_teachers:
+        return False
+    class_busy = schedule.class_busy[req.class_id]
+    class_free = _free_starts(class_busy, d, allowed)
+    if not class_free:
+        return False
+
+    # Depth 0: direct feasible placement without moving any existing block.
+    best_direct: tuple[float, int, int] | None = None
+    for t in req.eligible_teachers:
+        bits = class_free & _free_starts(schedule.teacher_busy[t], d, allowed)
+        if bits:
+            bit = bits & -bits
+            start = bit.bit_length() - 1
+            score = ctx.teacher_pressure[t] / max(1, HORIZON - schedule.teacher_busy[t].bit_count())
+            if best_direct is None or score < best_direct[0]:
+                best_direct = (score, t, start)
+    if best_direct is not None:
+        _, t, s = best_direct
+        schedule.place(rid, t, s)
+        if teacher_owners is not None:
+            _set_teacher_owner(teacher_owners, t, s, d, rid)
+        return True
+
+    if max_depth <= 0:
+        return False
+
+    owners = _build_teacher_owners(schedule) if teacher_owners is None else teacher_owners
+
+    # Extract class-free start positions.
+    starts: list[int] = []
+    bits = class_free
+    while bits:
+        bit = bits & -bits
+        bits ^= bit
+        starts.append(bit.bit_length() - 1)
+
+    # Phase 1: Multi-source BFS over single-blocker teacher augmenting chains.
+    # parent[b] = (prev_rid_or_None, target_teacher, root_start_if_root)
+    parent: dict[int, tuple[int | None, int, int]] = {}
+    queue: deque[tuple[int, int]] = deque()
+    multi_roots: list[tuple[int, int, int, int, tuple[int, ...]]] = []
+
+    eligible = req.eligible_teachers
+    teacher_cap = eligible[:24] if len(eligible) > 24 else eligible
+    for s in starts:
+        end = s + d
+        for t in teacher_cap:
+            row = owners[t]
+            blockers = {row[h] for h in range(s, end) if row[h] != -1}
+            n_b = len(blockers)
+            if n_b == 1:
+                b = next(iter(blockers))
+                if b not in parent:
+                    parent[b] = (None, t, s)
+                    queue.append((b, 1))
+            elif 2 <= n_b <= 3 and len(multi_roots) < 24:
+                b_tuple = tuple(sorted(blockers))
+                b_dur = sum(requests[b].duration for b in b_tuple)
+                multi_roots.append((n_b, b_dur, t, s, b_tuple))
+
+    def _try_commit_chain(leaf_b: int, leaf_t: int) -> bool:
+        chain: list[tuple[int, int]] = []
+        cur: int | None = leaf_b
+        next_t = leaf_t
+        root_t = -1
+        root_s = -1
+        while cur is not None:
+            chain.append((cur, next_t))
+            prev_b, prev_t, prev_s = parent[cur]
+            if prev_b is None:
+                root_t, root_s = prev_t, prev_s
+                break
+            next_t = prev_t
+            cur = prev_b
+        old_assigns = [(b, schedule.assignments[b]) for b, _ in chain]
+        for b, _ in old_assigns:
+            schedule.remove(b)
+        placed: list[tuple[int, int, int]] = []
+        ok = schedule.can_place(rid, root_t, root_s)
+        if ok:
+            schedule.place(rid, root_t, root_s)
+            placed.append((rid, root_t, root_s))
+            for (b, new_t), (_, old_a) in zip(chain, old_assigns):
+                if schedule.can_place(b, new_t, old_a.start):
+                    schedule.place(b, new_t, old_a.start)
+                    placed.append((b, new_t, old_a.start))
+                else:
+                    ok = False
+                    break
+        if ok:
+            if teacher_owners is not None:
+                for b, old_a in old_assigns:
+                    _set_teacher_owner(teacher_owners, old_a.teacher, old_a.start,
+                                       requests[b].duration, -1)
+                for p_id, p_t, p_s in placed:
+                    _set_teacher_owner(teacher_owners, p_t, p_s, requests[p_id].duration, p_id)
+            return True
+        # Atomic rollback
+        for p_id, _, _ in placed:
+            schedule.remove(p_id)
+        for b, old_a in old_assigns:
+            schedule.place(b, old_a.teacher, old_a.start)
+        return False
+
+    visited_nodes = 0
+    max_bfs_nodes = 400
+    while queue and visited_nodes < max_bfs_nodes:
+        if deadline is not None and visited_nodes % 32 == 0 and time.perf_counter() >= deadline:
+            return False
+        b, depth = queue.popleft()
+        visited_nodes += 1
+        r_b = requests[b]
+        a_b = schedule.assignments[b]
+        s_b = a_b.start
+        d_b = r_b.duration
+        mask_b = mask_for(s_b, d_b)
+        b_teachers = r_b.eligible_teachers
+        if len(b_teachers) > 24:
+            b_teachers = b_teachers[:24]
+        for t_next in b_teachers:
+            if t_next == a_b.teacher:
+                continue
+            if not (schedule.teacher_busy[t_next] & mask_b):
+                if _try_commit_chain(b, t_next):
+                    return True
+            elif depth < max_depth:
+                row = owners[t_next]
+                blockers = {row[h] for h in range(s_b, s_b + d_b) if row[h] != -1}
+                if len(blockers) == 1:
+                    b_next = next(iter(blockers))
+                    if b_next not in parent:
+                        parent[b_next] = (b, t_next, -1)
+                        queue.append((b_next, depth + 1))
+
+    # Phase 2: Bounded transactional multi-blocker DFS (handles 2-3 blockers on teacher).
+    if not multi_roots or max_depth < 1:
+        return False
+    if deadline is not None and time.perf_counter() >= deadline:
+        return False
+
+    multi_roots.sort(key=lambda item: (item[0], item[1]))
+    undo: list[tuple[str, int, Assignment | None]] = []
+    dfs_nodes = 0
+    max_dfs_nodes = 120
+    dfs_depth_limit = min(max_depth, 3)
+
+    def _tx_place(q_id: int, q_t: int, q_s: int) -> None:
+        schedule.place(q_id, q_t, q_s)
+        _set_teacher_owner(owners, q_t, q_s, requests[q_id].duration, q_id)
+        undo.append(("remove", q_id, None))
+
+    def _tx_remove(q_id: int) -> Assignment:
+        old_a = schedule.remove(q_id)
+        assert old_a is not None
+        _set_teacher_owner(owners, old_a.teacher, old_a.start, requests[q_id].duration, -1)
+        undo.append(("place", q_id, old_a))
+        return old_a
+
+    def _tx_rollback(checkpoint: int) -> None:
+        while len(undo) > checkpoint:
+            action, q_id, old_a = undo.pop()
+            if action == "remove":
+                removed = schedule.remove(q_id)
+                if removed is not None:
+                    _set_teacher_owner(owners, removed.teacher, removed.start,
+                                       requests[q_id].duration, -1)
+            else:
+                assert old_a is not None
+                schedule.place(q_id, old_a.teacher, old_a.start)
+                _set_teacher_owner(owners, old_a.teacher, old_a.start,
+                                   requests[q_id].duration, q_id)
+
+    def _dfs_reassign(q_id: int, old_t: int, old_s: int, depth_left: int,
+                      locked: frozenset[int]) -> bool:
+        nonlocal dfs_nodes
+        dfs_nodes += 1
+        if dfs_nodes > max_dfs_nodes:
+            return False
+        if deadline is not None and dfs_nodes % 16 == 0 and time.perf_counter() >= deadline:
+            return False
+        r_q = requests[q_id]
+        d_q = r_q.duration
+        mask_q = mask_for(old_s, d_q)
+        q_teachers = r_q.eligible_teachers
+        if len(q_teachers) > 20:
+            q_teachers = q_teachers[:20]
+        # Direct free teacher first.
+        for t_new in q_teachers:
+            if t_new == old_t:
+                continue
+            if not (schedule.teacher_busy[t_new] & mask_q):
+                _tx_place(q_id, t_new, old_s)
+                return True
+        if depth_left <= 1:
+            return False
+        # Recursive displacement of 1-2 blockers on another teacher.
+        for t_new in q_teachers:
+            if t_new == old_t:
+                continue
+            row = owners[t_new]
+            b_set = {row[h] for h in range(old_s, old_s + d_q) if row[h] != -1}
+            if not b_set or len(b_set) > 2 or not b_set.isdisjoint(locked):
+                continue
+            cp = len(undo)
+            removed_info = [(b_id, _tx_remove(b_id)) for b_id in sorted(b_set)]
+            _tx_place(q_id, t_new, old_s)
+            next_locked = locked | {q_id} | b_set
+            if all(_dfs_reassign(b_id, oa.teacher, oa.start, depth_left - 1, next_locked)
+                   for b_id, oa in removed_info):
+                return True
+            _tx_rollback(cp)
+        return False
+
+    for _, _, t, s, b_tuple in multi_roots[:12]:
+        if dfs_nodes >= max_dfs_nodes or (deadline is not None and time.perf_counter() >= deadline):
+            break
+        cp = len(undo)
+        removed_info = [(b_id, _tx_remove(b_id)) for b_id in b_tuple]
+        _tx_place(rid, t, s)
+        locked = frozenset({rid, *b_tuple})
+        if all(_dfs_reassign(b_id, oa.teacher, oa.start, dfs_depth_limit, locked)
+               for b_id, oa in removed_info):
+            undo.clear()
+            return True
+        _tx_rollback(cp)
+
+    return False
+
+
 def _result(schedule: Schedule, ctx: _Context, method: str, started: float,
             seed: int, trace: list[dict], info: dict) -> Solution:
     objective = len(schedule.assignments)
     _record(trace, started, objective, "final")
+    merged = {"bound_source": "shared capacity relaxation", **info}
+    merged.setdefault(
+        "optimality_reason",
+        "incumbent meets upper bound" if objective == ctx.upper_bound else None,
+    )
     return Solution(schedule.assignments.copy(), method=method,
                     status="OPTIMAL" if objective == ctx.upper_bound else "FEASIBLE",
                     wall_time=time.perf_counter() - started, bound=float(ctx.upper_bound),
-                    seed=seed, trace=trace,
-                    info={**info, "bound_source": "shared capacity relaxation",
-                          "optimality_reason": "incumbent meets upper bound"
-                          if objective == ctx.upper_bound else None})
+                    seed=seed, trace=trace, info=merged)
 
 
 def solve(instance: Instance, time_limit: float = 2.0, seed: int = 0,

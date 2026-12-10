@@ -47,8 +47,8 @@ class ExactSolverTests(unittest.TestCase):
         # (about 1.4 s measured on Windows), which otherwise eats most of the
         # 2 s budget of whichever test happens to run first and makes it flaky.
         warm = Instance(1, 1, 1, ((0,),), ((0,),), (1,))
-        solve_cp(warm, time_limit=5.0)
-        solve_mip(warm, time_limit=5.0)
+        solve_cp(warm, time_limit=5.0, warm_start=False)
+        solve_mip(warm, time_limit=5.0, warm_start=False)
 
     def assert_valid(self, instance: Instance, solution: Solution, policy: str) -> None:
         self.assertEqual([], validate_solution(instance, solution, policy))

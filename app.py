@@ -14,8 +14,17 @@ st.set_page_config(page_title="Xếp thời khóa biểu", page_icon="📅", lay
 st.title("Phân công giáo viên và xếp thời khóa biểu")
 st.caption("Chủ đề 8 · Tối đa số lớp–môn được xếp · 5 ngày × 12 tiết · Chạy trên CPU")
 
-LABELS = {"Greedy": "greedy", "CP-SAT": "cp_sat", "ILS": "ils", "Simulated Annealing": "sa",
-          "LNS + CP-SAT": "lns", "MILP (SCIP)": "mip"}
+LABELS = {
+    "[Nhóm 1 · Exact IP] MILP (SCIP phân rã biến)": "mip",
+    "[Nhóm 2 · CP & Matheuristic] CP-SAT": "cp_sat",
+    "[Nhóm 2 · CP & Matheuristic] CP-LNS (Conflict-Cluster)": "lns",
+    "[Nhóm 3 · Heuristic & Quỹ đạo] Greedy": "greedy",
+    "[Nhóm 3 · Heuristic & Quỹ đạo] ILS (Dirty + Augment)": "ils",
+    "[Nhóm 3 · Heuristic & Quỹ đạo] Simulated Annealing": "sa",
+    "[Nhóm 4 · Trí nhớ & Quần thể] Tabu-GLS (Strategic Oscillation)": "tabu_gls",
+    "[Nhóm 4 · Trí nhớ & Quần thể] Memetic (Crossover + Path Relinking)": "memetic",
+    "[Nhóm 4 · Lai ghép] HYB v2 (Flow + Tabu-GLS + Dirty-ILS/SA)": "hybrid",
+}
 POLICY_LABELS = {"Trong cùng một buổi (6 tiết)": "session",
                  "Trong cùng một ngày (12 tiết)": "day", "Liên tục trên 60 tiết": "week"}
 with st.sidebar:

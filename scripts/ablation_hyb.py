@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Ablation of the optional HYB operators on large benchmark-v2 instances.
 
-Each variant switches exactly one thing relative to HYB's default (ILS core with
-SA-style acceptance). Writes results/ablation/runs.jsonl and summary.json.
+Each HYB variant switches one setting relative to the default HYB (Tabu-GLS
+and ILS with SA-style acceptance). The ILS solver is a separate baseline.
 
 Usage: python scripts/ablation_hyb.py [--jobs 4] [--seeds 4] [--budget 5]
 """
@@ -23,16 +23,16 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from eval_v2 import code_digest  # noqa: E402
 
 DATA = ROOT / "data/benchmark_v2"
-OUT = ROOT / "results/ablation"
+OUT = ROOT / "results/reproduced/ablation"
 INSTANCES = ("sweep_mixed_large_r100_s0", "sweep_short_large_r100_s0", "sweep_long_large_r120_s0",
              "sweep_teacherbound_large_r120_s0", "tight_n30_g5_x0_s0", "tight_n50_g10_x0_s0")
 VARIANTS = {
     "ILS": None,
     "HYB mặc định (chấp nhận kiểu SA)": {},
     "HYB, chấp nhận kiểu ILS": {"acceptance": "ils"},
-    "HYB + Kempe chain": {"operators": ("ils", "kempe")},
-    "HYB + mirror": {"operators": ("ils", "mirror")},
-    "HYB + sửa cửa sổ CP-SAT": {"operators": ("ils", "window")},
+    "HYB + Kempe chain": {"operators": ("tabu_gls", "ils", "kempe")},
+    "HYB + mirror": {"operators": ("tabu_gls", "ils", "mirror")},
+    "HYB + sửa cửa sổ CP-SAT": {"operators": ("tabu_gls", "ils", "window")},
     "HYB + breakout": {"breakout": True},
     "HYB + 20% thời gian tính cận": {"bound_share": 0.2},
 }
@@ -41,7 +41,6 @@ VARIANTS = {
 def run_one(job: dict) -> dict:
     from timetable.core import load_instance, validate_solution
     from timetable.solvers import solve
-    from timetable.solvers.hybrid import solve as solve_hybrid
 
     inst = load_instance(DATA / f"{job['instance']}.txt")
     options = VARIANTS[job["variant"]]
@@ -50,7 +49,7 @@ def run_one(job: dict) -> dict:
     if options is None:
         sol = solve(inst, "ils", workers=1, **kwargs)
     else:
-        sol = solve_hybrid(inst, **kwargs, **options)
+        sol = solve(inst, "hybrid", **kwargs, **options)
     return {**job, "objective": sol.objective, "wall": time.perf_counter() - began,
             "valid": not validate_solution(inst, sol, "session")}
 
@@ -60,14 +59,18 @@ def main() -> int:
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--seeds", type=int, default=4)
     ap.add_argument("--budget", type=float, default=5.0)
+    ap.add_argument("--output", type=Path, default=OUT)
     args = ap.parse_args()
-    OUT.mkdir(parents=True, exist_ok=True)
+    output = args.output.resolve()
+    output.mkdir(parents=True, exist_ok=True)
+    if any((output / name).exists() for name in ("runs.jsonl", "summary.json")):
+        ap.error("Output already contains ablation results; choose a new --output directory")
     digest = code_digest()
     jobs = [dict(instance=i, variant=v, seed=s, budget=args.budget, code_sha256=digest)
             for i in INSTANCES for v in VARIANTS for s in range(args.seeds)]
     random.Random(20261204).shuffle(jobs)
     records = []
-    with ProcessPoolExecutor(args.jobs) as pool, (OUT / "runs.jsonl").open("w", encoding="utf-8") as fh:
+    with ProcessPoolExecutor(args.jobs) as pool, (output / "runs.jsonl").open("x", encoding="utf-8") as fh:
         for future in as_completed([pool.submit(run_one, j) for j in jobs]):
             record = future.result()
             records.append(record)
@@ -82,7 +85,7 @@ def main() -> int:
                                 "instances_above_default": sum(mean_k[i, v] > mean_k[i, base] for i in INSTANCES),
                                 "instances_below_default": sum(mean_k[i, v] < mean_k[i, base] for i in INSTANCES)}
                             for v in VARIANTS}}
-    (OUT / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
+    (output / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
     for v, row in summary["variants"].items():
         print(f"{row['total_mean_K']:9.2f}  +{row['instances_above_default']} -{row['instances_below_default']}  {v}"
               .encode("ascii", "replace").decode())

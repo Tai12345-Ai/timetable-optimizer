@@ -12,7 +12,7 @@ import time
 
 from timetable.core import Instance, Schedule, Solution
 from timetable.solvers.greedy import (
-    _choose_placement, _fill, _prepare, _record, _result,
+    _choose_placement, _dirty_pool, _fill, _prepare, _record, _result,
 )
 from timetable.solvers.ils import _initial_schedule, _perturb
 
@@ -45,45 +45,76 @@ def solve(instance: Instance, time_limit: float = 5.0, seed: int = 0,
     proposal_counts = {"remove": 0, "relocate": 0, "destroy_repair": 0}
     stagnant = 0
     last_temperature = initial_temperature
+    open_classes: set[int] = set()
+    open_teachers: set[int] = set()
     while time.perf_counter() < deadline and len(best.assignments) < ctx.upper_bound:
         iterations += 1
-        progress = min(1.0, max(0.0, (time.perf_counter() - search_started) / search_seconds))
+        now = time.perf_counter()
+        progress = min(1.0, max(0.0, (now - search_started) / search_seconds))
         last_temperature = initial_temperature * (final_temperature / initial_temperature) ** progress
         candidate = current.copy()
         move = rng.random()
+        move_kind = "destroy_repair"
+        removed_c: int | None = None
+        removed_t: int | None = None
+        step_deadline = min(deadline, now + 0.15)
         if move < 0.15 and candidate.assignments:
             # A genuine downhill move lets the chain leave a maximal partial
             # timetable. Later repair can fill the released capacity differently.
+            move_kind = "remove"
             rid = rng.choice(list(candidate.assignments))
-            candidate.remove(rid)
+            prev = candidate.remove(rid)
+            removed_c = ctx.instance.requests[rid].class_id
+            removed_t = prev.teacher if prev is not None else None
             proposal_counts["remove"] += 1
         elif move < 0.35 and candidate.assignments:
+            move_kind = "relocate"
             rid = rng.choice(list(candidate.assignments))
             previous = candidate.remove(rid)
-            choice = _choose_placement(candidate, rid, ctx, deadline,
+            choice = _choose_placement(candidate, rid, ctx, step_deadline,
                                        rng=rng, randomness=2.2)
+            dirty_c = set(open_classes)
+            dirty_t = set(open_teachers)
+            dirty_c.add(ctx.instance.requests[rid].class_id)
+            if previous is not None:
+                dirty_t.add(previous.teacher)
             if choice is not None:
                 candidate.place(rid, *choice)
+                dirty_t.add(choice[0])
             elif previous is not None:
                 # The original placement remains feasible after removing only
                 # this request. Restore it even if the deadline has expired.
                 candidate.place(rid, previous.teacher, previous.start)
-            _fill(candidate, ctx.valid_ids, ctx, deadline, strategy="randomized",
+            pool = _dirty_pool(candidate, ctx, dirty_c, dirty_t)
+            _fill(candidate, pool, ctx, step_deadline, strategy="randomized",
                   rng=rng, randomness=0.8,
                   on_count=lambda k: _record(trace, started, k, "sa_relocate_repair"))
             proposal_counts["relocate"] += 1
         else:
             size = min(18, max(1, 1 + stagnant // 12 + len(current.assignments) // 160))
-            _, target, _ = _perturb(candidate, ctx, rng, size, iterations)
-            _fill(candidate, ctx.valid_ids, ctx, deadline,
+            dirty_c = set(open_classes)
+            dirty_t = set(open_teachers)
+            _, target, _ = _perturb(candidate, ctx, rng, size, iterations,
+                                    dirty_classes=dirty_c, dirty_teachers=dirty_t)
+            extra = () if target is None else (target,)
+            pool = _dirty_pool(candidate, ctx, dirty_c, dirty_t, extra)
+            _fill(candidate, pool, ctx, step_deadline,
                   strategy="shortest" if iterations % 4 == 0 else "randomized",
                   rng=rng, randomness=0.8,
-                  priority=() if target is None else (target,),
+                  priority=extra,
                   on_count=lambda k: _record(trace, started, k, "sa_destroy_repair"))
             proposal_counts["destroy_repair"] += 1
         delta = len(candidate.assignments) - len(current.assignments)
         if delta >= 0 or rng.random() < math.exp(delta / last_temperature):
             current = candidate
+            if move_kind == "remove":
+                if removed_c is not None:
+                    open_classes.add(removed_c)
+                if removed_t is not None:
+                    open_teachers.add(removed_t)
+            elif time.perf_counter() < step_deadline:
+                open_classes.clear()
+                open_teachers.clear()
             if delta > 0:
                 accepted_better += 1
             elif delta == 0:

@@ -95,7 +95,14 @@ Các solver có cùng giao diện:
 solution = solve(instance, time_limit=10.0, seed=0, policy="session", **options)
 ```
 
-Các tệp `timetable/solvers/greedy.py`, `cp_sat.py`, `ils.py`, `sa.py`, `lns.py`, `mip.py` triển khai sáu phương pháp. `Solution` lưu K, lịch, trạng thái, thời gian thực, cận, seed, trace cải thiện và thông tin thuật toán. Bộ kiểm xác nhận đúng yêu cầu, năng lực giáo viên, độ dài/miền, ranh giới thời gian và mọi va chạm tài nguyên. Việc kiểm bằng một cách biểu diễn khác giúp phát hiện lỗi mà các hàm xây dựng lịch dùng chung có thể cùng mắc.
+Các tệp trong `timetable/solvers/` triển khai **9 phương pháp chia thành 4 nhóm thuật toán tách biệt** cùng dùng chung giao diện và bộ kiểm độc lập `validate_solution()`:
+
+1. **Nhóm 1 — Chính xác IP & Đồ thị:** `mip.py` (0–1 ILP phân rã biến `u[c,m,s]`/`v[t,m,s]` với SCIP/CBC) cùng `timetable/bounds.py` (`exact_uniform` giải đúng bằng luồng cực đại + tô cạnh König cho mọi thời lượng đồng nhất `d`, và cận nới lỏng cấu hình `relaxation_bound`).
+2. **Nhóm 2 — Lập trình Ràng buộc & Matheuristic:** `cp_sat.py` (optional interval + `NoOverlap` + cắt đóng gói buổi/ngày) và `lns.py` (Adaptive Conflict-Cluster CP-LNS với mảng owner `O(d)`, mở rộng vùng kiểu VNS và cache vùng UNSAT).
+3. **Nhóm 3 — Heuristic xây dựng & Tìm kiếm quỹ đạo khả thi:** `greedy.py` (portfolio 5 thứ tự + `_dirty_pool` + `_augment_teacher_insert`), `ils.py` (Dirty-ILS + đường tăng đổi giáo viên + chuỗi đẩy), `sa.py` (Simulated Annealing với dirty repair giới hạn bước).
+4. **Nhóm 4 — Tìm kiếm Có Trí nhớ/Xung đột, Quần thể Tiến hóa Lai & HYB v2:** `tabu_gls.py` (Guided Tabu Search với Strategic Oscillation), `memetic.py` (Memetic Algorithm với 3 phép lai bảo toàn cấu trúc & Path Relinking), `hybrid.py` (HYB v2 kết hợp `exact_uniform` + Tabu-GLS + Dirty-ILS/SA).
+
+`Solution` lưu K, lịch, trạng thái, thời gian thực, cận, seed, trace cải thiện và thông tin thuật toán. Bộ kiểm xác nhận đúng yêu cầu, năng lực giáo viên, độ dài/miền, ranh giới thời gian và mọi va chạm tài nguyên. Việc kiểm bằng một cách biểu diễn khác giúp phát hiện lỗi mà các hàm xây dựng lịch dùng chung có thể cùng mắc.
 
 ## 4. Greedy: nhiều thứ tự và chọn vị trí giữ khả năng xếp tiếp
 
@@ -236,55 +243,61 @@ CP có thể chứng minh tối ưu trong một vùng nhưng vẫn bỏ lỡ cá
 
 Chia vùng theo lớp/giáo viên có liên hệ với fix-and-optimize trong [Dorneles và cộng sự, 2014](https://www.sciencedirect.com/science/article/pii/S0305054814001816). Đó là nguồn ý tưởng phân rã, không phải lý do để thêm mục tiêu giảm ngày làm việc hay khoảng rỗng vào Topic8.
 
-## 9. MILP: mô hình nhị phân theo thời gian
+## 9. MILP: mô hình nhị phân phân rã biến theo thời gian
 
-Triển khai: `timetable/solvers/mip.py`, qua OR-Tools `MPSolver`, ưu tiên SCIP và thử CBC nếu SCIP không có. Vì tất cả biến quyết định đều nhị phân, mô hình này chính xác hơn có thể gọi là 0–1 ILP; nó thuộc họ MILP và được giải bằng backend MIP. Hướng dẫn API: [Solving a MIP Problem](https://developers.google.com/optimization/mip/mip_example).
+Triển khai: `timetable/solvers/mip.py`, qua OR-Tools `MPSolver`, ưu tiên SCIP và thử CBC nếu SCIP không có. Vì thời lượng `d(m)` và tập giáo viên đủ chuyên môn `E(m)` chỉ phụ thuộc vào môn `m` chứ không phụ thuộc vào lớp `c`, bản mặc định (`formulation="decomposed"`) tách thành hai họ biến nhị phân tương đương toán học 100% với mô hình mở rộng `x[r,t,s]`:
 
-Chỉ tạo biến x_rts ∈ {0,1} với t ∈ E_r và s ∈ S_r. Biến bằng 1 khi r được dạy bởi t, bắt đầu ở s.
+- `u[c,m,s] ∈ {0,1}`: lớp `c` học môn `m` bắt đầu ở tiết `s`.
+- `v[t,m,s] ∈ {0,1}`: giáo viên `t` dạy môn `m` bắt đầu ở tiết `s`.
 
-**Tối đa một lựa chọn cho mỗi yêu cầu:**
+Ràng buộc khớp cung–cầu tại từng cặp `(m, s)` là `sum_c u[c,m,s] = sum_t v[t,m,s]`, kết hợp ràng buộc tối đa 1 lần cho mỗi `(c, m)`, không trùng tiết trên từng lớp/giáo viên, và các bất đẳng thức cắt hợp lệ cho khối dài theo buổi/ngày. Từ nghiệm `(u, v)`, ghép từng cặp `(c, t)` tại mỗi `(m, s)` luôn cho lịch hợp lệ có cùng mục tiêu `sum u[c,m,s]`, đồng thời giảm mạnh số biến và phá đối xứng gán lớp–giáo viên. Bản cổ điển `x[r,t,s]` vẫn được giữ qua `formulation="expanded"` để đối chứng.
 
-\[
-\sum_{t\in E_r}\sum_{s\in S_r}x_{rts}\le1\qquad\forall r.
-\]
+Nếu chưa có hint, cấu hình mặc định chạy một lượt greedy trọn vẹn (các thứ tự sau trong `min(1 s, 20% budget)`) và nối trace khởi tạo vào `trace` chung. Mặc định giới hạn 250.000 biến và trả `SKIPPED_MODEL_LIMIT` khi vượt; không dùng backend LP liên tục như GLOP để giả làm solver nhị phân.
 
-**Không trùng lớp tại từng tiết h:**
+## 10. Nhóm 4: Tabu-GLS, Memetic và HYB v2
 
-\[
-\sum_{r:c(r)=c}\sum_{t\in E_r}
-\sum_{s\in S_r:s\le h<s+d_r}x_{rts}\le1
-\qquad\forall c,h.
-\]
+### 10.1. Guided Tabu Search với Strategic Oscillation (`tabu_gls.py`)
 
-**Không trùng giáo viên tại từng tiết h:**
+Khác với ILS/SA chỉ đi trên lịch khả thi, `tabu_gls` duy trì cấu trúc `_ConflictState` cho phép chồng lấn tạm thời với cập nhật `O(d)` cho mảng chiếm dụng `class_occ`/`teacher_occ`, tập yêu cầu xung đột `conflicting_rids` và bitmask `class_busy`/`teacher_busy`. Mỗi pha Strategic Oscillation:
 
-\[
-\sum_{r:t\in E_r}\sum_{s\in S_r:s\le h<s+d_r}x_{rts}\le1
-\qquad\forall t,h.
-\]
+1. Chọn yêu cầu chưa xếp `r_target` (ưu tiên ít giáo viên, ngắn, hoặc trọng số breakout cao) và **ép chèn** vào `(t, s)` ít xung đột nhất (đạt `K + 1` với `clashes > 0`).
+2. Chạy 150–350 bước **Tabu Search + Guided Local Search (GLS)** chỉ trên `conflicting_rids`: di chuyển `(rid -> t', s')` (ưu tiên vị trí 0 xung đột bằng bitmask `_free_starts`), đổi giáo viên hoặc hoán đổi 2 khối; dùng danh sách tabu có nhiệm kỳ ngẫu nhiên 5–12 bước cùng điều kiện aspiration (đưa xung đột về 0 hoặc phá kỷ lục xung đột của phiên).
+3. Khi kẹt cục bộ, GLS (Voudouris & Tsang) tính tiện ích `u_i = clash_i / (1 + penalty_i)` trên các ô tài nguyên–tiết đang xung đột và tăng phạt cho các feature có tiện ích lớn nhất để đẩy tìm kiếm thoát bẫy.
+4. **Đánh đổi rút ngắn thời lượng:** nếu bỏ một yêu cầu `r_other != r_target` có `d(r_other) > d(r_target)` đưa xung đột về 0, lưu lại phương án đánh đổi giữ nguyên `K` nhưng giảm tổng số tiết chiếm dụng để mở chỗ cho các môn ngắn hơn.
+5. Chỉ lưu nghiệm 100% khả thi (`total_clashes == 0`) vào `best`. Khi hết bước mà vẫn còn xung đột, hoàn tác về trạng thái khả thi và áp dụng perturbation theo mức phạt GLS + dirty repair.
 
-**Mục tiêu:**
+### 10.2. Memetic Algorithm với Block-Union Crossover & Path Relinking (`memetic.py`)
 
-\[
-\max\sum_r\sum_{t\in E_r}\sum_{s\in S_r}x_{rts}.
-\]
+Duy trì quần thể tinh hoa đa dạng `pop_size = 6..8` (khởi tạo từ các thứ tự Greedy khác nhau + bản ngẫu nhiên + đánh bóng cục bộ ngắn, luôn bảo đảm tối thiểu 1 lượt Greedy hoàn chỉnh). Mỗi thế hệ:
 
-Khi một yêu cầu không được xếp, mọi x của nó bằng 0. Không cần Big-M trong mô hình này; mọi va chạm được thể hiện bằng các tổng theo tiết. Nếu chưa có hint, cấu hình mặc định chạy một lượt greedy trọn vẹn, các thứ tự sau trong min(1 giây, 20% tổng ngân sách), trước khi dựng mô hình; thời gian này nằm trong ngân sách chung. Có thể tắt bằng `warm_start=False` khi làm ablation. Hint khả thi chỉ hỗ trợ solver và cận incumbent, không ép giữ nguyên gán.
+1. Chọn 2 cá thể cha mẹ khác nhau bằng tournament selection.
+2. Áp dụng luân phiên 3 phép lai ghép bảo toàn cấu trúc (mọi cá thể con đều khả thi ngay khi tạo): *Class-Block Crossover* (chọn theo từng lớp), *Session-Block Crossover* (khi `policy != "week"`, chọn theo từng buổi/ngày — không bao giờ phát sinh trùng lịch nội bộ trong cùng buổi), và *Backbone + Greedy Union Crossover* (giữ phần giao giống nhau rồi hợp phần khác biệt ưu tiên môn ngắn/khan hiếm).
+3. Định kỳ 25–30% số thế hệ chạy **Path Relinking**: đi từng bước từ cá thể `A` về cá thể tinh hoa `B` bằng cách cấy các phép gán trong `B \ A`, gỡ đúng blocker qua mảng owner `O(d)`, dirty-repair từng bước trung gian và giữ nghiệm tốt nhất trên đường đi.
+4. Đánh bóng cá thể con bằng dirty-repair + `_augment_teacher_insert` + chuỗi đẩy ngắn; thay thế cá thể trong quần thể theo khoảng cách Jaccard để bảo toàn đa dạng và tái đa dạng hóa khi quần thể suy biến.
 
-Nhược điểm là số biến bằng tổng |E_r||S_r|: có thể rất lớn khi nhiều giáo viên đều đủ chuyên môn. Mặc định giới hạn 250.000 biến và trả `SKIPPED_MODEL_LIMIT` khi vượt; không so sánh một lượt bị bỏ qua như một nghiệm MILP đã chạy. Không dùng backend LP liên tục như GLOP để giả làm solver nhị phân. Bài giảng C03, trang 70–72, minh họa LP và chỉ là nền cú pháp.
+### 10.3. HYB v2 (`hybrid.py`)
 
-## 10. Thiết kế thực nghiệm công bằng
+Kết hợp 3 pha trên cùng hợp đồng kiểm tra độc lập:
 
-### 10.1. Vai trò của các phương pháp
+- **Pha 0:** Nếu mọi yêu cầu xếp được có chung một thời lượng `d` (dưới `session`, `day` hoặc `week`), giải đúng tức thì bằng `exact_uniform` (luồng cực đại + tô cạnh König) và giữ nguyên `info["bound_source"]`.
+- **Pha 1:** Khởi tạo Greedy portfolio + đường tăng đổi giáo viên `_augment_teacher_insert` + lượt chuỗi đẩy đầu.
+- **Pha 2:** Chọn thích nghi giữa 2 động cơ chính: (a) **Tabu-GLS Strategic Oscillation** (mượn trực tiếp từ `tabu_gls.py` để xuyên chuỗi xung đột dài trên bài chặt) và (b) **Dirty-ILS + chấp nhận kiểu SA** (`p_0 = 0,30 -> p_f = 0,01`) để thoát bẫy đóng gói trên bài quá tải. Các tùy chọn cũ (`operators`, `acceptance`, `breakout`, `bound_share`, `exact_special_cases`) được giữ tương thích ngược cho ablation.
 
-| Phương pháp | Câu hỏi thực nghiệm |
-|---|---|
-| Greedy | Với chi phí xây dựng thấp, xếp được bao nhiêu yêu cầu? |
-| CP-SAT | Mô hình interval có tìm nghiệm tốt và khép cận được trong ngân sách không? |
-| ILS | Chuỗi đẩy và perturbation có khắc phục bẫy greedy không? |
-| SA | Cho phép giảm K có giúp thoát plateau so với tìm kiếm chỉ nhận bước tốt/bằng không? |
-| Adaptive CP-LNS | Giữ cấu trúc tốt và giải chính xác vùng nhỏ có lợi hơn CP toàn cục trong thời gian ngắn không? |
-| MILP | Mô hình nhị phân theo thời gian cho chất lượng/cận khác mô hình interval thế nào? |
+## 11. Thiết kế thực nghiệm công bằng
+
+### 11.1. Vai trò của 9 phương pháp
+
+| Nhóm | Phương pháp | Câu hỏi thực nghiệm |
+|---|---|---|
+| Nhóm 1 | MILP (`mip`) | Phân rã biến `u/v` có thu gọn mô hình và cải thiện khả năng giải/khép cận so với mô hình mở rộng không? |
+| Nhóm 2 | CP-SAT (`cp_sat`) | Mô hình optional interval + cắt buổi/ngày có tìm nghiệm tốt và khép cận được trong ngân sách không? |
+| Nhóm 2 | CP-LNS (`lns`) | Conflict-Cluster + VNS + cache vùng UNSAT có vượt CP toàn cục trong thời gian ngắn không? |
+| Nhóm 3 | Greedy (`greedy`) | Với chi phí xây dựng thấp, portfolio 5 thứ tự xếp được bao nhiêu yêu cầu? |
+| Nhóm 3 | ILS (`ils`) | Dirty-pool + đường tăng đổi giáo viên + chuỗi đẩy khắc phục bẫy greedy đến đâu? |
+| Nhóm 3 | SA (`sa`) | Chấp nhận bước giảm có kiểm soát kết hợp dirty-pool có giúp thoát plateau trên bài quá tải không? |
+| Nhóm 4 | Tabu-GLS (`tabu_gls`) | Strategic Oscillation (cho phép xung đột tạm thời) + GLS có xuyên qua chuỗi đẩy dài trên bài chặt hơn tìm kiếm chỉ đi trên lịch khả thi không? |
+| Nhóm 4 | Memetic (`memetic`) | Lai ghép bảo toàn cấu trúc (Class/Session/Backbone) + Path Relinking có kết hợp được cấu trúc tốt từ nhiều lịch khác nhau không? |
+| Nhóm 4 | HYB v2 (`hybrid`) | Kết hợp giải đúng thời lượng đồng nhất + Tabu-GLS + Dirty-ILS/SA có đạt chất lượng ổn định nhất trên mọi họ dữ liệu không? |
 
 Không suy trước rằng CP luôn tốt nhất hay heuristic luôn nhanh nhất. Một heuristic chạm U nhanh có thể giải xong trước solver chính xác; một mô hình CP nhỏ có thể tìm tối ưu ngay.
 
