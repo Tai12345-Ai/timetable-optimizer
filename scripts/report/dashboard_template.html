@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kết quả benchmark xếp thời khóa biểu</title>
+<style>
+:root{
+  --bg:#f7f7f5;--panel:#fff;--fg:#1c1c1a;--muted:#6b6b66;--line:#e4e3de;--grid:#ecebe6;--axis:#c9c8c2;
+  --ref:#1c1c1a;--weak:#c9c8c2;--accent:#2563eb;--tip:#fff;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#161615;--panel:#1f1f1d;--fg:#ecebe6;--muted:#a3a29c;--line:#34332f;--grid:#2b2a27;--axis:#4a4944;
+    --ref:#ecebe6;--weak:#55544e;--accent:#5b8def;--tip:#262624;}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:14px;line-height:1.45}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 48px;display:flex;flex-direction:column;gap:18px}
+h1{font-size:26px;font-weight:600;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:16px;font-weight:600;margin:0 0 4px}
+.lead{font-size:15px;margin:0;max-width:80ch}
+.lead b{font-variant-numeric:tabular-nums}
+.muted{color:var(--muted);font-size:12.5px;margin:0 0 10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px}
+.ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-bottom:8px}
+.ctl label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted);max-width:100%}
+select{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--axis);border-radius:6px;padding:6px 8px;max-width:100%}
+.chart{position:relative;min-height:60px}
+.chart svg{display:block;max-width:100%;overflow:visible}
+svg text{font-family:var(--font);font-size:12px;fill:var(--muted)}
+svg text.lab{fill:var(--fg)}
+svg text.val{fill:var(--fg);font-variant-numeric:tabular-nums}
+.tip{position:absolute;pointer-events:none;background:var(--tip);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.12);
+  border-radius:8px;padding:8px 10px;font-size:12px;z-index:2;min-width:160px}
+.tip div{display:flex;justify-content:space-between;gap:14px}
+.tip span:last-child{font-variant-numeric:tabular-nums}
+.tip .h{font-weight:600;margin-bottom:3px}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:500;vertical-align:bottom;white-space:normal;min-width:60px}
+tr.top td{font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin-top:8px}
+.sw{display:inline-block;width:16px;height:0;border-top:3px solid;vertical-align:middle;margin-right:4px}
+details summary{cursor:pointer;font-weight:600}
+dl{display:grid;grid-template-columns:minmax(90px,max-content) 1fr;gap:6px 14px;margin:12px 0 0;font-size:12.5px}
+dt{font-weight:600}dd{margin:0;color:var(--muted)}
+footer{color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Kết quả benchmark xếp thời khóa biểu</h1>
+<p class="lead" id="takeaway">—</p>
+<noscript><p class="lead">Trang cần bật JavaScript để vẽ biểu đồ.</p></noscript>
+</header>
+
+<section class="card">
+<div class="ctl">
+<label>Nhóm đo<select id="group" aria-label="Nhóm đo">
+<option value="main|session" selected>main · 5 s · session</option>
+<option value="long|session">long · 30 s · session</option>
+<option value="xlong|session">xlong · 120 s · session</option>
+<option value="policy|day">policy (loại D) · day</option>
+<option value="policy|week">policy (loại D) · week</option>
+<option value="policy_all|day">policy_all (B, C, E, F) · day</option>
+<option value="policy_all|week">policy_all (B, C, E, F) · week</option>
+<option value="sanity|session">sanity · 1 s · session</option>
+<option value="sanity|day">sanity · 1 s · day</option>
+<option value="sanity|week">sanity · 1 s · week</option>
+</select></label>
+</div>
+<p class="muted" data-grp="main">Nhóm chính: mọi loại B–F (tune, test, ood), 5 giây mỗi lượt, policy session. Phương pháp ngẫu nhiên chạy 5 seed; Greedy, CP-SAT, MILP chạy 1 lượt.</p>
+<p class="muted" data-grp="long" hidden>Loại E và bậc 4 của B, D (test), 30 giây mỗi lượt, không có MILP và Greedy.</p>
+<p class="muted" data-grp="xlong" hidden>Loại E và bậc 4 của D (test), 120 giây mỗi lượt, có MILP, 2 seed. Câu hỏi: cho đủ thời gian thì CP-SAT và MILP có bắt kịp không.</p>
+<p class="muted" data-grp="policy" hidden>Loại D (test), 5 giây, policy day và week, 3 seed. day và week nới hơn session, nên K* không nhỏ hơn K* của session.</p>
+<p class="muted" data-grp="policy_all" hidden>Loại B, C, E (test) và F (ood), 5 giây, policy day và week, 3 seed; kiểm tra kết luận về policy có đúng ngoài loại D.</p>
+<p class="muted" data-grp="sanity" hidden>Loại A: instance nhỏ để kiểm tra nhanh, 1 giây, cả ba policy.</p>
+</section>
+
+<section class="card">
+<h2>Gap trung bình tới K* và hạng trung bình</h2>
+<p class="muted">Thấp hơn là tốt hơn. Màu đậm: phương pháp đứng đầu và các phương pháp không khác biệt có ý nghĩa với nó (Wilcoxon, hiệu chỉnh Holm, p ≥ 0,05). Màu nhạt: kém hơn có ý nghĩa. Trỏ vào thanh để xem chi tiết.</p>
+<div class="chart" id="rank"></div>
+</section>
+
+<section class="card">
+<h2>Các chỉ số khác ngoài gap</h2>
+<p class="muted">Tính theo từng lượt chạy, gộp mọi policy của nhóm; instance giải đúng bằng luồng cực đại không tính. Xếp theo gap trung bình.</p>
+<div class="tablewrap"><table><thead><tr><th>Phương pháp</th><th>Số lượt</th><th>Gap TB %</th><th>Gap trung vị %</th><th>Gap xấu nhất %</th><th>Đạt K* %</th><th>Đạt tối ưu chứng minh %</th><th>≤ 1 % sau 1 s, %</th><th>≤ 1 % khi hết giờ, %</th><th>Thời gian tới 1 % (s)</th><th>Vượt giờ tối đa (s)</th></tr></thead><tbody id="metrics"></tbody></table></div>
+</section>
+
+<div class="grid2">
+<section class="card">
+<h2>Gap trung bình theo loại instance</h2>
+<p class="muted">Mỗi ô là gap TB % trên các instance của loại đó. Ô đậm hơn là kém hơn.</p>
+<div class="chart" id="heat"></div>
+</section>
+<section class="card">
+<h2>Gap giảm theo thời gian</h2>
+<p class="muted">Gap TB % tại các mốc thời gian, hai trục thang log. Chỉ có cho main, long và xlong. Trỏ vào biểu đồ để xem giá trị tại từng mốc.</p>
+<div class="chart" id="anytime"></div>
+</section>
+</div>
+
+<section class="card">
+<h2>Từng instance: mỗi phương pháp xếp được bao nhiêu yêu cầu</h2>
+<p class="muted">K là số yêu cầu (lớp × môn) xếp được, càng lớn càng tốt, trung bình theo seed. Đường liền: K*, nghiệm tốt nhất biết được. Đường đứt: cận trên đã chứng minh. Gap = (K* − K) / K*.</p>
+<div class="ctl"><label>Instance<select id="inst" aria-label="Instance"></select></label></div>
+<p class="muted" id="inst-note">—</p>
+<div class="chart" id="inst-chart"></div>
+<div class="tablewrap"><table><thead><tr><th>Phương pháp</th><th>K trung bình</th><th>Thiếu so với K*</th><th>Gap %</th><th>Tỷ lệ lượt đạt K* (0–1)</th><th>Số lượt</th></tr></thead><tbody id="inst-table"></tbody></table></div>
+</section>
+
+<details class="card">
+<summary>Định nghĩa các chỉ số, policy và loại instance</summary>
+<dl>
+<dt>K</dt><dd>Số yêu cầu (lớp × môn) xếp được vào một thời khóa biểu hợp lệ. Càng lớn càng tốt.</dd>
+<dt>K*</dt><dd>Nghiệm tốt nhất biết được của instance: lớn nhất giữa cận tham chiếu lúc dựng bộ và mọi lượt hợp lệ ở mọi nhóm. Với day và week, K* không nhỏ hơn K* của session.</dd>
+<dt>Gap %</dt><dd>100 × (K* − K) / K*: còn thiếu bao nhiêu phần trăm so với K*. Dùng gap thay cho K để so được các instance có cỡ khác nhau.</dd>
+<dt>Hạng TB</dt><dd>Trên mỗi instance, xếp các phương pháp từ 1 (tốt nhất); hòa thì chia đều hạng; rồi lấy trung bình trên mọi instance.</dd>
+<dt>p Holm</dt><dd>Kiểm định Wilcoxon giữa phương pháp đứng đầu và từng phương pháp khác, hiệu chỉnh Holm cho nhiều phép so sánh. p ≥ 0,05: không khẳng định được bên nào hơn.</dd>
+<dt>Hơn/bằng/kém</dt><dd>Số instance mà phương pháp đứng đầu có gap nhỏ hơn / bằng / lớn hơn phương pháp đang xét.</dd>
+<dt>Đạt K* %</dt><dd>Tỷ lệ lượt tìm được đúng K*.</dd>
+<dt>Đạt tối ưu chứng minh %</dt><dd>Tỷ lệ lượt có K bằng cận trên, tức chắc chắn là tối ưu.</dd>
+<dt>≤ 1 %</dt><dd>Tỷ lệ lượt có gap không quá 1 % sau 1 giây, và khi hết ngân sách.</dd>
+<dt>Thời gian tới 1 %</dt><dd>Trung vị của mốc đo sớm nhất mà lượt chạy có gap ≤ 1 %. "Không tới": quá nửa số lượt không tới trong ngân sách.</dd>
+<dt>Vượt giờ</dt><dd>Thời gian chạy quá ngân sách. MILP (SCIP) không dừng đúng giờ trên mô hình lớn.</dd>
+<dt>Policy</dt><dd>session: mỗi môn nằm gọn trong một buổi. day: trong một ngày. week: chỉ cần trong tuần.</dd>
+<dt>Loại instance</dt><dd>A kiểm tra nhanh; B biết tối ưu hoặc cận chặt; C đổi một yếu tố cấu trúc; D trộn nhiều yếu tố; E cực khó; F dẫn xuất từ dữ liệu XHSTT của trường thật, chỉ dùng để kiểm tra tổng quát hóa.</dd>
+<dt>Phương pháp</dt><dd>HYB v3 là bản lai đề xuất (chọn toán tử bằng Thompson sampling); HYB v2 là bản trước, giữ làm mốc. CP-SAT và MILP là phương pháp chính xác chạy có giới hạn thời gian. Greedy là heuristic xây dựng, tất định.</dd>
+</dl>
+</details>
+<footer>Sinh bởi <code>scripts/report/build_dashboard.py</code> từ các bảng trong <code>results/suite</code>.</footer>
+</div>
+
+<script>
+const RAW = /*__DATA__*/null;
+if (!RAW) {
+  document.getElementById('takeaway').textContent = 'Đây là file khung, chưa có dữ liệu. Chạy "python scripts/report/build_dashboard.py" rồi mở report/dashboard.html.';
+  throw new Error('template without data');
+}
+const T = {};
+for (const k in RAW) T[k] = RAW[k].rows.map((r) => Object.fromEntries(RAW[k].cols.map((c, i) => [c, r[i]])));
+
+const LABEL = {greedy: 'Greedy', cp_sat: 'CP-SAT', mip: 'MILP', ils: 'ILS', sa: 'SA', lns: 'CP-LNS', tabu_gls: 'Tabu-GLS', memetic: 'Memetic', hybrid: 'HYB v3', hybrid_v2: 'HYB v2'};
+const ORDER = ['hybrid', 'ils', 'hybrid_v2', 'sa', 'memetic', 'tabu_gls', 'lns', 'cp_sat', 'mip', 'greedy'];
+const COLOR = {hybrid: '#2563eb', ils: '#d97706', hybrid_v2: '#0891b2', sa: '#7c3aed', memetic: '#db2777', tabu_gls: '#65a30d', lns: '#dc2626', cp_sat: '#57534e', mip: '#a8a29e', greedy: '#a8a29e'};
+const CAT = {A_sanity: 'A kiểm tra', B_exact: 'B biết tối ưu', C_structure: 'C cấu trúc', D_mixed: 'D trộn', E_hard: 'E cực khó', F_xhstt: 'F XHSTT'};
+const st = {g: 'main', p: 'session', inst: null};
+
+const name = (m) => LABEL[m] || m;
+const isNum = (v) => v != null && v !== '' && !isNaN(+v);
+const F = (v, d = 2) => isNum(v) ? (+v).toLocaleString('vi-VN', {minimumFractionDigits: d, maximumFractionDigits: d}) : '—';
+const P = (p) => isNum(p) ? (+p < 0.001 ? '< 0,001' : F(p, 3)) : '—';
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const NS = 'http://www.w3.org/2000/svg';
+function S(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function txt(parent, x, y, s, attrs = {}) { const t = S('text', {x, y, dy: '0.35em', ...attrs}, parent); t.textContent = s; return t; }
+const ctx = document.createElement('canvas').getContext('2d');
+function textW(list) { ctx.font = '12px ' + css('--font'); return Math.max(0, ...list.map((s) => ctx.measureText(s).width)); }
+function lin(d0, d1, r0, r1) { return (v) => r0 + (v - d0) / ((d1 - d0) || 1) * (r1 - r0); }
+function logs(d0, d1, r0, r1) { const a = Math.log10(d0), b = Math.log10(d1); return (v) => r0 + (Math.log10(v) - a) / ((b - a) || 1) * (r1 - r0); }
+function ticks(lo, hi, n) {
+  const span = hi - lo || 1;
+  let step = Math.pow(10, Math.floor(Math.log10(span / n)));
+  const e = span / n / step;
+  if (e >= 7.5) step *= 10; else if (e >= 3.5) step *= 5; else if (e >= 1.5) step *= 2;
+  const out = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi + step * 1e-9; v += step) out.push(+v.toFixed(10));
+  return out;
+}
+function niceMax(v) { const t = ticks(0, v, 5); return t[t.length - 1] < v ? t[t.length - 1] + (t[1] - t[0]) : t[t.length - 1]; }
+function msg(el, s) { el.replaceChildren(); const p = document.createElement('p'); p.className = 'muted'; p.textContent = s; el.appendChild(p); }
+function tipOf(el) {
+  let t = el.querySelector(':scope > .tip');
+  if (!t) { t = document.createElement('div'); t.className = 'tip'; t.hidden = true; el.appendChild(t); }
+  return {
+    show(title, lines, ev) {
+      t.replaceChildren();
+      const h = document.createElement('div'); h.className = 'h'; h.textContent = title; t.appendChild(h);
+      lines.forEach(([a, b]) => { const r = document.createElement('div'); const s1 = document.createElement('span'); s1.textContent = a; const s2 = document.createElement('span'); s2.textContent = b; r.append(s1, s2); t.appendChild(r); });
+      t.hidden = false;
+      const R = el.getBoundingClientRect();
+      let x = ev.clientX - R.left + 14, y = ev.clientY - R.top + 14;
+      if (x + t.offsetWidth > R.width) x = Math.max(0, ev.clientX - R.left - t.offsetWidth - 14);
+      if (y + t.offsetHeight > R.height) y = Math.max(0, R.height - t.offsetHeight);
+      t.style.left = x + 'px'; t.style.top = y + 'px';
+    },
+    hide() { t.hidden = true; }
+  };
+}
+function svgIn(el, W, H, label) {
+  el.replaceChildren();
+  return S('svg', {width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': label}, el);
+}
+function vgrid(svg, xs, x, y0, y1, fmt) {
+  xs.forEach((v) => {
+    S('line', {x1: x(v), x2: x(v), y1: y0, y2: y1, stroke: css('--grid')}, svg);
+    txt(svg, x(v), y1 + 12, fmt(v), {'text-anchor': 'middle'});
+  });
+}
+
+function rankRows(g, p, scope) {
+  return T.ranking.filter((r) => r.group === g && r.policy === p && r.scope === scope).sort((a, b) => a.avg_rank - b.avg_rank);
+}
+const strong = (r, i) => i === 0 || (r.p != null && r.p >= 0.05);
+
+function drawLead() {
+  const el = document.getElementById('takeaway');
+  const rows = rankRows(st.g, st.p, 'all');
+  if (!rows.length) { el.textContent = 'Không có dữ liệu xếp hạng cho lựa chọn này.'; return; }
+  const b = rows[0];
+  const tied = rows.slice(1).filter((r) => r.p != null && r.p >= 0.05).map((r) => name(r.method));
+  el.replaceChildren();
+  const add = (s, bold) => { const n = bold ? document.createElement('b') : document.createTextNode(s); if (bold) n.textContent = s; el.appendChild(n); };
+  add('Ở nhóm đang chọn, '); add(name(b.method), 1); add(' đứng đầu với hạng trung bình '); add(F(b.avg_rank, 2), 1);
+  add(' và gap trung bình '); add(F(b.mean_gap, 3) + ' %', 1); add(' tới nghiệm tốt nhất biết được. ');
+  add(tied.length ? 'Không khác biệt có ý nghĩa thống kê với nó: ' + tied.join(', ') + '.' : 'Mọi phương pháp khác kém hơn có ý nghĩa.');
+}
+
+function drawRank() {
+  const el = document.getElementById('rank');
+  const rows = rankRows(st.g, st.p, 'all');
+  if (!rows.length) return msg(el, 'Không có dữ liệu cho lựa chọn này.');
+  const W = Math.max(300, el.clientWidth), rowH = 30;
+  const labels = rows.map((r) => name(r.method) + ' · hạng ' + F(r.avg_rank, 2));
+  const m = {t: 6, r: 70, b: 26, l: textW(labels) + 14};
+  const H = m.t + m.b + rowH * rows.length;
+  const svg = svgIn(el, W, H, `Gap trung bình tới K* theo phương pháp, nhóm ${st.g}, policy ${st.p}`);
+  const xm = niceMax(Math.max(...rows.map((r) => r.mean_gap)) || 1);
+  const x = lin(0, xm, m.l, W - m.r);
+  vgrid(svg, ticks(0, xm, Math.max(2, Math.floor((W - m.l - m.r) / 90))), x, m.t, H - m.b, (v) => F(v, 1) + ' %');
+  const tip = tipOf(el);
+  rows.forEach((r, i) => {
+    const y = m.t + i * rowH, bh = rowH * 0.66, cy = y + rowH / 2;
+    txt(svg, m.l - 8, cy, labels[i], {'text-anchor': 'end', class: 'lab'});
+    S('rect', {x: x(0), y: cy - bh / 2, height: bh, width: Math.max(1, x(r.mean_gap) - x(0)), rx: 2, fill: strong(r, i) ? css('--accent') : css('--weak')}, svg);
+    txt(svg, x(r.mean_gap) + 6, cy, F(r.mean_gap, 3) + ' %', {class: 'val'});
+    const hit = S('rect', {x: 0, y, width: W, height: rowH, fill: 'transparent'}, svg);
+    hit.addEventListener('pointermove', (ev) => tip.show(name(r.method), [
+      ['Hạng TB', F(r.avg_rank, 2)], ['Gap TB', F(r.mean_gap, 3) + ' %'],
+      [name(rows[0].method) + ' hơn/bằng/kém', i === 0 ? 'đứng đầu' : r.wtl],
+      ['p Holm', i === 0 ? '—' : P(r.p)],
+      ['Kết luận', i === 0 ? 'đứng đầu' : (strong(r, i) ? 'không khác biệt có ý nghĩa' : 'kém hơn có ý nghĩa')]], ev));
+    hit.addEventListener('pointerleave', () => tip.hide());
+  });
+}
+
+function drawMetrics() {
+  const el = document.getElementById('metrics');
+  const rows = T.summary.filter((r) => r.group === st.g).sort((a, b) => a.mean_gap - b.mean_gap);
+  el.replaceChildren();
+  rows.forEach((r, i) => {
+    const tr = document.createElement('tr');
+    if (i === 0) tr.className = 'top';
+    const s2 = isNum(r.median_s_to_1pct) ? F(r.median_s_to_1pct, 1) : 'không tới';
+    [name(r.method), F(r.runs, 0), F(r.mean_gap, 3), F(r.median_gap, 3), F(r.worst_gap, 2), F(r.hit_pct, 1), F(r.proven_pct, 1),
+      F(r.within1_1s_pct, 1), F(r.within1_budget_pct, 1), s2, F(r.overrun_max_s, 2)]
+      .forEach((v) => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
+    el.appendChild(tr);
+  });
+}
+
+function drawHeat() {
+  const el = document.getElementById('heat');
+  const order = rankRows(st.g, st.p, 'all').map((r) => r.method);
+  const cells = T.ranking.filter((r) => r.group === st.g && r.policy === st.p && r.scope !== 'all');
+  const cats = [...new Set(cells.map((r) => r.scope))].sort();
+  if (!cats.length || !order.length) return msg(el, 'Không có dữ liệu theo loại cho lựa chọn này.');
+  const val = new Map(cells.map((r) => [r.scope + '|' + r.method, r]));
+  const W = Math.max(300, el.clientWidth);
+  const lw = textW(order.map(name)) + 12;
+  const cw = Math.max(46, (W - lw) / cats.length), ch = 28, top = 26;
+  const W2 = lw + cw * cats.length, H = top + ch * order.length;
+  const svg = svgIn(el, W2, H, 'Gap trung bình theo loại instance và phương pháp');
+  const max = Math.max(...cells.map((r) => r.mean_gap)) || 1;
+  const tip = tipOf(el), acc = css('--accent'), pan = css('--panel');
+  cats.forEach((c, j) => { const t = txt(svg, lw + cw * j + cw / 2, 12, cw >= 100 ? (CAT[c] || c) : c[0], {'text-anchor': 'middle'}); });
+  order.forEach((mth, i) => {
+    txt(svg, lw - 8, top + ch * i + ch / 2, name(mth), {'text-anchor': 'end', class: 'lab'});
+    cats.forEach((c, j) => {
+      const r = val.get(c + '|' + mth);
+      if (!r) return;
+      const t = Math.min(1, r.mean_gap / max);
+      const rc = S('rect', {x: lw + cw * j + 1, y: top + ch * i + 1, width: cw - 2, height: ch - 2, rx: 2, fill: `color-mix(in srgb, ${acc} ${Math.round(6 + 84 * t)}%, ${pan})`}, svg);
+      rc.addEventListener('pointermove', (ev) => tip.show(name(mth) + ' · ' + (CAT[c] || c), [['Gap TB', F(r.mean_gap, 3) + ' %'], ['Hạng TB trong loại', F(r.avg_rank, 2)], ['p Holm so với đứng đầu', r.wtl === 'best' ? 'đứng đầu' : P(r.p)]], ev));
+      rc.addEventListener('pointerleave', () => tip.hide());
+      const tx = txt(svg, lw + cw * j + cw / 2, top + ch * i + ch / 2, F(r.mean_gap, 2), {'text-anchor': 'middle', class: 'val', 'pointer-events': 'none'});
+      if (t > 0.55) tx.style.fill = '#fff';
+    });
+  });
+  if (cw < 100) { const p = document.createElement('p'); p.className = 'muted'; p.textContent = 'Cột: ' + cats.map((c) => c[0] + ' = ' + (CAT[c] || c)).join('; ') + '.'; el.appendChild(p); }
+}
+
+function drawAnytime() {
+  const el = document.getElementById('anytime');
+  const rows = T.anytime.filter((r) => r.group === st.g).map((r) => ({method: r.method, t: r.t, v: Math.max(0.01, r.gap)}));
+  if (!rows.length) return msg(el, 'Nhóm này không có đường gap theo thời gian. Chọn main, long hoặc xlong.');
+  const W = Math.max(300, el.clientWidth), H = 300, m = {t: 10, r: 14, b: 30, l: 50};
+  const svg = svgIn(el, W, H, 'Gap trung bình theo thời gian của từng phương pháp, nhóm ' + st.g);
+  const ts = [...new Set(rows.map((r) => r.t))].sort((a, b) => a - b);
+  const vs = rows.map((r) => r.v);
+  const y0 = Math.min(...vs) * 0.8, y1 = Math.max(...vs) * 1.15;
+  const x = logs(ts[0], ts[ts.length - 1], m.l, W - m.r), y = logs(y0, y1, H - m.b, m.t);
+  const tf = (v) => v < 1 ? F(v, 1) : F(v, 0);
+  const step = Math.max(1, Math.ceil(ts.length / Math.max(2, Math.floor((W - m.l - m.r) / 46))));
+  vgrid(svg, ts.filter((t, i) => i % step === 0 || i === ts.length - 1), x, m.t, H - m.b, (v) => tf(v) + ' s');
+  [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100].filter((v) => v >= y0 && v <= y1).forEach((v) => {
+    S('line', {x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: css('--grid')}, svg);
+    txt(svg, m.l - 6, y(v), (v < 1 ? F(v, 2).replace(/0$/, '') : F(v, 0)) + ' %', {'text-anchor': 'end'});
+  });
+  const methods = ORDER.filter((mm) => rows.some((r) => r.method === mm));
+  methods.forEach((mm) => {
+    const pts = rows.filter((r) => r.method === mm).sort((a, b) => a.t - b.t);
+    S('path', {d: pts.map((p, i) => (i ? 'L' : 'M') + x(p.t) + ',' + y(p.v)).join(''), fill: 'none', stroke: COLOR[mm],
+      'stroke-width': mm === 'hybrid' ? 2.6 : 1.8, 'stroke-dasharray': mm === 'mip' ? '6 4' : (mm === 'greedy' ? '2 3' : null)}, svg);
+    pts.forEach((p) => S('circle', {cx: x(p.t), cy: y(p.v), r: 2.6, fill: COLOR[mm]}, svg));
+  });
+  const rule = S('line', {y1: m.t, y2: H - m.b, stroke: css('--ref'), visibility: 'hidden'}, svg);
+  const tip = tipOf(el);
+  const hit = S('rect', {x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: 'transparent'}, svg);
+  hit.addEventListener('pointermove', (ev) => {
+    const px = ev.clientX - svg.getBoundingClientRect().left;
+    const t = ts.reduce((a, b) => Math.abs(x(b) - px) < Math.abs(x(a) - px) ? b : a);
+    rule.setAttribute('x1', x(t)); rule.setAttribute('x2', x(t)); rule.setAttribute('visibility', 'visible');
+    tip.show('Sau ' + tf(t) + ' s', rows.filter((r) => r.t === t).sort((a, b) => a.v - b.v).map((r) => [name(r.method), F(r.v, 2) + ' %']), ev);
+  });
+  hit.addEventListener('pointerleave', () => { tip.hide(); rule.setAttribute('visibility', 'hidden'); });
+  const lg = document.createElement('div'); lg.className = 'legend';
+  methods.forEach((mm) => {
+    const s = document.createElement('span'), sw = document.createElement('span');
+    sw.className = 'sw'; sw.style.borderTopColor = COLOR[mm];
+    if (mm === 'mip') sw.style.borderTopStyle = 'dashed';
+    if (mm === 'greedy') sw.style.borderTopStyle = 'dotted';
+    s.append(sw, document.createTextNode(name(mm))); lg.appendChild(s);
+  });
+  el.appendChild(lg);
+}
+
+function instData() {
+  const sub = T.instances.filter((r) => r.group === st.g && r.policy === st.p);
+  const by = new Map();
+  sub.forEach((r) => { if (!by.has(r.instance)) by.set(r.instance, []); by.get(r.instance).push(r); });
+  if (!st.inst || !by.has(st.inst)) {
+    let best = [...by.keys()].sort()[0], spread = -1;
+    by.forEach((rs, k) => {
+      if (rs[0].uniform) return;
+      const ks = rs.map((r) => r.K);
+      const s = (Math.max(...ks) - Math.min(...ks)) / Math.max(1, rs[0].best);
+      if (s > spread) { spread = s; best = k; }
+    });
+    st.inst = best;
+  }
+  return {by, rows: (by.get(st.inst) || []).slice().sort((a, b) => b.K - a.K)};
+}
+
+function drawInstSelect() {
+  const el = document.getElementById('inst');
+  const {by} = instData();
+  el.replaceChildren();
+  const groups = new Map();
+  [...by.keys()].sort().forEach((k) => { const c = by.get(k)[0].category; if (!groups.has(c)) groups.set(c, []); groups.get(c).push(k); });
+  [...groups.keys()].sort().forEach((c) => {
+    const og = document.createElement('optgroup'); og.label = CAT[c] || c;
+    groups.get(c).forEach((k) => { const r0 = by.get(k)[0]; og.appendChild(new Option(`${k} (bậc ${r0.level}, ${r0.split})`, k)); });
+    el.appendChild(og);
+  });
+  el.value = st.inst;
+}
+
+function drawInst() {
+  const {rows} = instData();
+  const note = document.getElementById('inst-note'), el = document.getElementById('inst-chart'), tb = document.getElementById('inst-table');
+  tb.replaceChildren();
+  if (!rows.length) { note.textContent = '—'; return msg(el, 'Không có instance cho lựa chọn này.'); }
+  const r0 = rows[0], best = r0.best, bound = r0.bound;
+  note.textContent = `${CAT[r0.category] || r0.category}, bậc ${r0.level}, split ${r0.split}, policy ${st.p}. K* = ${F(best, 0)}, cận trên = ${isNum(bound) ? F(bound, 0) : 'chưa có'}.` +
+    (r0.uniform ? ' Thời lượng đồng nhất: giải đúng bằng luồng cực đại, không tính vào xếp hạng.' : '');
+  const ks = rows.map((r) => r.K);
+  const lo = Math.min(...ks, best), hi = Math.max(...ks, best, bound || 0);
+  const pad = Math.max(1, (hi - lo) * 0.06);
+  const W = Math.max(300, el.clientWidth), rowH = 26;
+  const m = {t: 22, r: 60, b: 26, l: textW(rows.map((r) => name(r.method))) + 14};
+  const H = m.t + m.b + rowH * rows.length;
+  const svg = svgIn(el, W, H, 'Số yêu cầu xếp được của từng phương pháp trên ' + r0.instance);
+  const x = lin(lo - pad, hi + pad * 0.3, m.l, W - m.r);
+  vgrid(svg, ticks(lo - pad, hi + pad * 0.3, Math.max(2, Math.floor((W - m.l - m.r) / 80))).filter((v) => Number.isInteger(v)), x, m.t, H - m.b, (v) => F(v, 0));
+  const refs = [{v: best, label: 'K*'}];
+  if (isNum(bound) && bound !== best) refs.push({v: bound, label: 'cận trên', dash: '5 4'}); else refs[0].label = 'K* = cận trên';
+  refs.forEach((rf, i) => {
+    S('line', {x1: x(rf.v), x2: x(rf.v), y1: m.t - 4, y2: H - m.b, stroke: css('--ref'), 'stroke-width': 1.5, 'stroke-dasharray': rf.dash}, svg);
+    const left = i === 0 && refs.length > 1;
+    txt(svg, x(rf.v) + (left ? -3 : 3), 8, rf.label, {'text-anchor': left ? 'end' : 'start'});
+  });
+  const tip = tipOf(el);
+  rows.forEach((r, i) => {
+    const cy = m.t + i * rowH + rowH / 2;
+    txt(svg, m.l - 8, cy, name(r.method), {'text-anchor': 'end', class: 'lab'});
+    S('line', {x1: x(lo - pad), x2: x(r.K), y1: cy, y2: cy, stroke: css('--grid'), 'stroke-width': 2}, svg);
+    S('circle', {cx: x(r.K), cy, r: 6, fill: COLOR[r.method] || css('--accent')}, svg);
+    txt(svg, x(r.K) + 10, cy, F(r.K, Number.isInteger(r.K) ? 0 : 1), {class: 'val'});
+    const hit = S('rect', {x: 0, y: cy - rowH / 2, width: W, height: rowH, fill: 'transparent'}, svg);
+    hit.addEventListener('pointermove', (ev) => tip.show(name(r.method), [['K trung bình', F(r.K, 1)], ['Thiếu so với K*', F(best - r.K, 1)], ['Gap', F(r.gap, 3) + ' %'], ['Tỷ lệ lượt đạt K*', F(r.hit, 2)], ['Số lượt', String(r.runs)]], ev));
+    hit.addEventListener('pointerleave', () => tip.hide());
+    const tr = document.createElement('tr');
+    if (i === 0) tr.className = 'top';
+    [name(r.method), F(r.K, 2), F(best - r.K, 2), F(r.gap, 3), F(r.hit, 2), String(r.runs)].forEach((v) => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
+    tb.appendChild(tr);
+  });
+}
+
+function drawAll() { drawLead(); drawRank(); drawMetrics(); drawHeat(); drawAnytime(); drawInstSelect(); drawInst(); }
+document.getElementById('group').addEventListener('change', (e) => {
+  [st.g, st.p] = e.target.value.split('|'); st.inst = null;
+  document.querySelectorAll('[data-grp]').forEach((p) => { p.hidden = p.dataset.grp !== st.g; });
+  drawAll();
+});
+document.getElementById('inst').addEventListener('change', (e) => { st.inst = e.target.value; drawInst(); });
+let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { drawRank(); drawHeat(); drawAnytime(); drawInst(); }, 150); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawAll);
+document.getElementById('group').value = 'main|session';
+drawAll();
+</script>
+</body>
+</html>

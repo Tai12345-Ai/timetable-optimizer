@@ -1,0 +1,74 @@
+{
+  "schema_version": 3,
+  "name": "F_finland_high_native",
+  "file": "F_finland_high_native.txt",
+  "sha256": "1f2b2514523dfe45195a5ec3d0d766b798570d6432cb18dc44ce8203c38750c1",
+  "category": "F_xhstt",
+  "subfamily": "real_school",
+  "level": 2,
+  "split": "ood",
+  "uniform": false,
+  "source": {
+    "schema_version": 2,
+    "source": "derived_from_XHSTT-2014",
+    "family": "real_native",
+    "name": "finland_high_native",
+    "T": 18,
+    "N": 10,
+    "M": 84,
+    "L": 172,
+    "features": {
+      "class_load_mean": 0.495,
+      "class_load_max": 0.55,
+      "teacher_demand_ratio": 0.275,
+      "eligible_teachers_mean": 1.0,
+      "single_teacher_subjects": 84,
+      "duration_hist": {
+        "1": 33,
+        "2": 41,
+        "3": 10
+      }
+    },
+    "xhstt_id": "FI-WP-06",
+    "variant": "native",
+    "derived_from_XHSTT_not_official": true,
+    "changes": [
+      "soft constraints, spread rules, unavailability and rooms dropped",
+      "original week replaced by the Topic 8 week of 60 periods",
+      "each event kept as one contiguous block"
+    ],
+    "known_optimum": null,
+    "source_archive": "XHSTT ALL_INSTANCES (version 16 Nov 2022)"
+  },
+  "xhstt_file": "FinlandHighSchool.xml",
+  "features": {
+    "T": 18,
+    "N": 10,
+    "M": 84,
+    "L": 172,
+    "class_load_mean": 0.495,
+    "class_load_cv": 0.10328526363756206,
+    "class_load_max": 0.55,
+    "teacher_load": 0.275,
+    "eligible_teachers_mean": 1,
+    "single_teacher_share": 1.0,
+    "duration_mean": 1.7267441860465116,
+    "duration_cv": 0.34813903041809,
+    "duration_hist": {
+      "1": 61,
+      "2": 97,
+      "3": 14
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 172,
+      "optimum": 172,
+      "status": "BOUND_MET",
+      "best_known": 172,
+      "bound_source": "OPTIMAL",
+      "capacity_bound": 172,
+      "seconds": 0.22
+    }
+  }
+}

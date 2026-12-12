@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "name": "F_finland_secondary2_stretch2_pool3",
+  "file": "F_finland_secondary2_stretch2_pool3.txt",
+  "sha256": "7927612b03a40099c4b15f3407c26b45c00dfc0afa875f8a429ce21edbc46f73",
+  "category": "F_xhstt",
+  "subfamily": "real_school",
+  "level": 3,
+  "split": "ood",
+  "uniform": false,
+  "source": {
+    "schema_version": 2,
+    "source": "derived_from_XHSTT-2014",
+    "family": "real_stretch2_pool3",
+    "name": "finland_secondary2_stretch2_pool3",
+    "T": 22,
+    "N": 36,
+    "M": 65,
+    "L": 469,
+    "features": {
+      "class_load_mean": 0.524074074074074,
+      "class_load_max": 1.1333333333333333,
+      "teacher_demand_ratio": 0.8575757575757575,
+      "eligible_teachers_mean": 2.8461538461538463,
+      "single_teacher_subjects": 5,
+      "duration_hist": {
+        "2": 48,
+        "4": 13,
+        "6": 4
+      }
+    },
+    "xhstt_id": "FinlandSecondarySchool2_XHSTT-v2014",
+    "variant": "stretch2_pool3",
+    "derived_from_XHSTT_not_official": true,
+    "changes": [
+      "soft constraints, spread rules, unavailability and rooms dropped",
+      "original week replaced by the Topic 8 week of 60 periods",
+      "each event kept as one contiguous block",
+      "every duration doubled",
+      "teacher groups of three are INVENTED to create teacher choice"
+    ],
+    "known_optimum": null,
+    "source_archive": "XHSTT ALL_INSTANCES (version 16 Nov 2022)"
+  },
+  "xhstt_file": "FinlandSecondarySchool2.xml",
+  "features": {
+    "T": 22,
+    "N": 36,
+    "M": 65,
+    "L": 469,
+    "class_load_mean": 0.524074074074074,
+    "class_load_cv": 0.5385766453410009,
+    "class_load_max": 1.1333333333333333,
+    "teacher_load": 0.8575757575757575,
+    "eligible_teachers_mean": 2.8461538461538463,
+    "single_teacher_share": 0.07692307692307693,
+    "duration_mean": 2.4136460554371,
+    "duration_cv": 0.4030050439692667,
+    "duration_hist": {
+      "2": 389,
+      "4": 63,
+      "6": 17
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 460,
+      "optimum": null,
+      "status": "BOUND",
+      "best_known": 454,
+      "bound_source": "OPTIMAL",
+      "capacity_bound": 465,
+      "seconds": 2.8
+    }
+  }
+}

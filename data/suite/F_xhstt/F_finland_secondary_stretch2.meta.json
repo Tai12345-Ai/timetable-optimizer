@@ -1,0 +1,73 @@
+{
+  "schema_version": 3,
+  "name": "F_finland_secondary_stretch2",
+  "file": "F_finland_secondary_stretch2.txt",
+  "sha256": "4067b2d57ea176d39dd6a7205ad99f86334a3fb47c02f5fd048a34a41cb104af",
+  "category": "F_xhstt",
+  "subfamily": "real_school",
+  "level": 2,
+  "split": "ood",
+  "uniform": false,
+  "source": {
+    "schema_version": 2,
+    "source": "derived_from_XHSTT-2014",
+    "family": "real_stretch2",
+    "name": "finland_secondary_stretch2",
+    "T": 21,
+    "N": 14,
+    "M": 64,
+    "L": 280,
+    "features": {
+      "class_load_mean": 0.7285714285714285,
+      "class_load_max": 0.8666666666666667,
+      "teacher_demand_ratio": 0.4857142857142857,
+      "eligible_teachers_mean": 1.0,
+      "single_teacher_subjects": 64,
+      "duration_hist": {
+        "2": 56,
+        "4": 8
+      }
+    },
+    "xhstt_id": "FI-MP-06",
+    "variant": "stretch2",
+    "derived_from_XHSTT_not_official": true,
+    "changes": [
+      "soft constraints, spread rules, unavailability and rooms dropped",
+      "original week replaced by the Topic 8 week of 60 periods",
+      "each event kept as one contiguous block",
+      "every duration doubled"
+    ],
+    "known_optimum": null,
+    "source_archive": "XHSTT ALL_INSTANCES (version 16 Nov 2022)"
+  },
+  "xhstt_file": "FinlandSecondarySchool.xml",
+  "features": {
+    "T": 21,
+    "N": 14,
+    "M": 64,
+    "L": 280,
+    "class_load_mean": 0.7285714285714285,
+    "class_load_cv": 0.07307411691175783,
+    "class_load_max": 0.8666666666666667,
+    "teacher_load": 0.4857142857142857,
+    "eligible_teachers_mean": 1,
+    "single_teacher_share": 1.0,
+    "duration_mean": 2.1857142857142855,
+    "duration_cv": 0.2655718909007849,
+    "duration_hist": {
+      "2": 254,
+      "4": 26
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 280,
+      "optimum": 280,
+      "status": "CP_SAT_OPTIMAL",
+      "best_known": 280,
+      "bound_source": "OPTIMAL",
+      "capacity_bound": 280,
+      "seconds": 1.67
+    }
+  }
+}

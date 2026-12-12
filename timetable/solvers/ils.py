@@ -10,6 +10,7 @@ import random
 import time
 
 from timetable.core import Assignment, HORIZON, Instance, Schedule, Solution
+from timetable.solvers import _budget as budget
 from timetable.solvers.greedy import (
     _Context, _augment_teacher_insert, _build_teacher_owners, _choose_placement,
     _construct, _dirty_pool, _fill, _order_ids, _prepare, _record, _result,
@@ -197,6 +198,29 @@ def _perturb(schedule: Schedule, ctx: _Context, rng: random.Random,
     return removed, target, mode
 
 
+def _perturb_size(stagnant: int, scheduled: int, scale: float = 1.0) -> int:
+    """ILS destroy size: grows with stagnation and with the schedule size."""
+    return max(1, round(scale * min(35, max(1, 1 + stagnant // 4 + scheduled // 120))))
+
+
+def _ils_accept(candidate: Schedule, current: Schedule, best: Schedule, stagnant: int,
+                period: int = 24) -> tuple[Schedule, str]:
+    """ILS acceptance on feasible states; ``stagnant`` counts steps since a new best.
+
+    Every ``period``-th (24) stagnant step restarts from ``best``; otherwise an
+    equal or better candidate is accepted, and every half period a worse one is
+    (a restart centre; ``best`` is kept elsewhere). Returns (new current, kind).
+    """
+    k, kc = len(candidate.assignments), len(current.assignments)
+    if stagnant and stagnant % period == 0:
+        return best.copy(), "restart"
+    if k >= kc:
+        return candidate, "equal" if k == kc else "better"
+    if stagnant and stagnant % max(1, period // 2) == 0:
+        return candidate, "worse"
+    return current, "rejected"
+
+
 def _improve(schedule: Schedule, ctx: _Context, deadline: float,
              rng: random.Random, started: float, trace: list[dict],
              *, priority: tuple[int, ...] = (), depth: int = 2,
@@ -278,16 +302,18 @@ def solve(instance: Instance, time_limit: float = 5.0, seed: int = 0,
     rng = random.Random(seed)
     ctx = _prepare(instance, policy)
     trace = [{"time": 0.0, "objective": 0, "phase": "empty"}]
-    initialization_end = min(deadline, started + min(1.0, seconds * 0.25))
+    initialization_end = min(deadline, started + budget.share(seconds, budget.INIT))
     current = _initial_schedule(ctx, initialization_end, started, trace, hard_deadline=deadline)
     best = current.copy()
     depth = max(0, min(4, int(kwargs.get("ejection_depth", 2))))
+    perturb_scale = float(kwargs.get("perturb_scale", 1.0))
+    restart_period = max(2, int(kwargs.get("restart_period", 24)))
     iterations = restarts = ejections = accepted_equal = 0
     stagnant = 0
     if time.perf_counter() < deadline and len(best.assignments) < ctx.upper_bound:
         # Preserve time for perturbations instead of spending the complete
         # allowance on one ejection-tree exploration.
-        local_end = min(deadline, time.perf_counter() + min(0.35, seconds * 0.2))
+        local_end = min(deadline, time.perf_counter() + budget.share(seconds, budget.FIRST_LOCAL))
         ejections += _improve(current, ctx, local_end, rng, started, trace,
                              depth=depth, randomized=False)
         if len(current.assignments) > len(best.assignments):
@@ -295,12 +321,12 @@ def solve(instance: Instance, time_limit: float = 5.0, seed: int = 0,
     while time.perf_counter() < deadline and len(best.assignments) < ctx.upper_bound:
         iterations += 1
         candidate = current.copy()
-        size = min(35, max(1, 1 + stagnant // 4 + len(current.assignments) // 120))
+        size = _perturb_size(stagnant, len(current.assignments), perturb_scale)
         dirty_c: set[int] = set()
         dirty_t: set[int] = set()
         _, target, _ = _perturb(candidate, ctx, rng, size, iterations,
                                 dirty_classes=dirty_c, dirty_teachers=dirty_t)
-        neighborhood_end = min(deadline, time.perf_counter() + min(0.25, max(0.015, seconds * 0.08)))
+        neighborhood_end = min(deadline, time.perf_counter() + budget.share(seconds, budget.STEP))
         ejections += _improve(candidate, ctx, neighborhood_end, rng, started, trace,
                              priority=() if target is None else (target,), depth=depth,
                              randomized=iterations % 3 != 0, attempts=16,
@@ -312,20 +338,13 @@ def solve(instance: Instance, time_limit: float = 5.0, seed: int = 0,
             _record(trace, started, candidate_k, "ils_incumbent")
         else:
             stagnant += 1
-        if stagnant and stagnant % 24 == 0:
-            current = best.copy()
-        elif candidate_k >= len(current.assignments):
-            if candidate_k == len(current.assignments):
-                accepted_equal += 1
-            current = candidate
-        elif stagnant and stagnant % 12 == 0:
-            # A perturbed feasible state is a restart center, while ``best``
-            # remains intact. This permits escaping a cardinality plateau.
-            current = candidate
-            restarts += 1
+        current, kind = _ils_accept(candidate, current, best, stagnant, restart_period)
+        accepted_equal += kind == "equal"
+        restarts += kind == "worse"  # a perturbed feasible state becomes the restart centre
     return _result(best, ctx, "ils", started, seed, trace,
                    {"iterations": iterations, "successful_ejection_chains": ejections,
                     "equal_moves_accepted": accepted_equal, "restarts": restarts,
                     "ejection_depth": depth, "max_blockers_per_step": 2,
+                    "perturb_scale": perturb_scale, "restart_period": restart_period,
                     "feasible_states_only": True,
                     "initialization_included_in_budget": True})

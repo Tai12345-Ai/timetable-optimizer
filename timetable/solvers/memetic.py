@@ -1,6 +1,7 @@
 """Memetic Algorithm with Structure-Preserving Crossovers & Path Relinking.
 
-Maintains a diverse elite population (``pop_size = 6..8``) of feasible partial
+Maintains a diverse elite population (``pop_size = 4..8``, as many greedy
+constructions as the initialization share affords) of feasible partial
 timetables evolved via:
   1. Binary tournament selection of distinct parents.
   2. Three structure-preserving, feasible-by-construction crossovers:
@@ -26,6 +27,7 @@ from timetable.solvers.greedy import (
     _Context, _augment_teacher_insert, _build_teacher_owners, _dirty_pool,
     _fill, _order_ids, _prepare, _record, _result,
 )
+from timetable.solvers import _budget as budget
 from timetable.solvers.ils import _EjectionEngine, _perturb
 
 
@@ -440,23 +442,35 @@ def solve(instance: Instance, time_limit: float = 5.0, seed: int = 0,
     ctx = _prepare(instance, policy)
     trace = [{"time": 0.0, "objective": 0, "phase": "empty"}]
 
-    default_pop = 8 if len(ctx.valid_ids) <= 800 else 6
-    pop_size = max(4, min(12, int(kwargs.get("pop_size", default_pop))))
+    use_crossover = bool(kwargs.get("crossover", True))
+    relink_every = max(2, int(kwargs.get("relink_every", 4)))  # path relinking every n-th generation
 
     # 1) Diverse elite population initialization (first Greedy order always completes).
-    init_soft = min(deadline, started + min(1.5, seconds * 0.30))
+    init_soft = min(deadline, started + budget.share(seconds, budget.POP_INIT))
     population: list[_Individual] = []
     det_orders = ("scarcity", "longest", "shortest", "demand")
+    first_cost = None
     for idx, strat in enumerate(det_orders):
         limit = deadline if idx == 0 else init_soft
         if time.perf_counter() >= limit:
             break
         sched = Schedule(instance, policy)
+        built = time.perf_counter()
         _fill(sched, ctx.valid_ids, ctx, limit, strategy=strat,
               on_count=lambda k, s=strat: _record(trace, started, k, f"init_{s}"))
+        if first_cost is None:
+            first_cost = time.perf_counter() - built
         population.append(_Individual(sched, len(sched.assignments)))
         if len(sched.assignments) == ctx.upper_bound:
             break
+    # Population size: as many constructions as the initialization share
+    # affords (4..8), measured on this instance and machine; this replaces the
+    # former fixed rule "8 if at most 800 requests else 6".
+    if "pop_size" in kwargs:
+        pop_size = max(4, min(12, int(kwargs["pop_size"])))
+    else:
+        affordable = budget.share(seconds, budget.POP_INIT) / max(first_cost or 0.0, 1e-6)
+        pop_size = max(4, min(8, int(affordable)))
 
     # Add randomized Greedy members while init budget allows.
     while (len(population) < pop_size and time.perf_counter() < init_soft
@@ -478,7 +492,7 @@ def solve(instance: Instance, time_limit: float = 5.0, seed: int = 0,
         dt: set[int] = set()
         size = min(30, max(3, len(cand.assignments) // 50))
         _, target, _ = _perturb(cand, ctx, rng, size, topup_iter, dirty_classes=dc, dirty_teachers=dt)
-        rep_end = min(deadline, time.perf_counter() + min(0.10, seconds * 0.04))
+        rep_end = min(deadline, time.perf_counter() + budget.share(seconds, budget.REFILL))
         extra = () if target is None else (target,)
         _fill(cand, _dirty_pool(cand, ctx, dc, dt, extra), ctx, rep_end,
               strategy="randomized", rng=rng, randomness=0.5, priority=extra,
@@ -498,7 +512,7 @@ def solve(instance: Instance, time_limit: float = 5.0, seed: int = 0,
         for ind in population[:2]:
             if time.perf_counter() >= deadline or len(best_sched.assignments) == ctx.upper_bound:
                 break
-            polish_end = min(deadline, time.perf_counter() + min(0.20, seconds * 0.08))
+            polish_end = min(deadline, time.perf_counter() + budget.share(seconds, budget.POLISH))
             _local_intensify(ind.schedule, ctx, polish_end, rng, started, trace,
                              ejection_attempts=12, phase="init_polish")
             ind.k = len(ind.schedule.assignments)
@@ -519,10 +533,17 @@ def solve(instance: Instance, time_limit: float = 5.0, seed: int = 0,
         generations += 1
         p1, p2 = _tournament_select(population, rng)
         now = time.perf_counter()
-        gen_deadline = min(deadline, now + min(0.24, max(0.02, seconds * 0.07)))
+        gen_deadline = min(deadline, now + budget.share(seconds, budget.STEP))
 
+        if not use_crossover:
+            # Ablation: mutation only (ILS-style destroy of one parent), no recombination.
+            child_sched = p1.schedule.copy()
+            dirty_c, dirty_t = set(), set()
+            m_size = min(20, max(2, 2 + stagnant_gens // 2 + len(child_sched.assignments) // 150))
+            _perturb(child_sched, ctx, rng, m_size, generations,
+                     dirty_classes=dirty_c, dirty_teachers=dirty_t)
         # Periodically run Path Relinking (25-30% of generations) toward an elite guide.
-        if generations % 4 == 0 and len(population) >= 2:
+        elif generations % relink_every == 0 and len(population) >= 2:
             path_relinkings += 1
             population.sort(key=lambda ind: -ind.k)
             guide = population[0].schedule
@@ -583,7 +604,7 @@ def solve(instance: Instance, time_limit: float = 5.0, seed: int = 0,
                 p_size = min(40, max(4, 6 + idx * 3 + len(mut.assignments) // 80))
                 _, target, _ = _perturb(mut, ctx, rng, p_size, generations + idx,
                                         dirty_classes=dc, dirty_teachers=dt)
-                rep_end = min(deadline, time.perf_counter() + min(0.10, seconds * 0.04))
+                rep_end = min(deadline, time.perf_counter() + budget.share(seconds, budget.REFILL))
                 extra = () if target is None else (target,)
                 _fill(mut, _dirty_pool(mut, ctx, dc, dt, extra), ctx, rep_end,
                       strategy="randomized", rng=rng, randomness=0.65, priority=extra,
@@ -595,6 +616,8 @@ def solve(instance: Instance, time_limit: float = 5.0, seed: int = 0,
 
     return _result(best_sched, ctx, "memetic", started, seed, trace, {
         "pop_size": len(population),
+        "pop_size_target": pop_size,
+        "crossover": use_crossover,
         "generations": generations,
         "crossovers": dict(crossover_counts),
         "path_relinkings": path_relinkings,

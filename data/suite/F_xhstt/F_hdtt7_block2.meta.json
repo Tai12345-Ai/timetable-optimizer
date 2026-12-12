@@ -1,0 +1,77 @@
+{
+  "schema_version": 3,
+  "name": "F_hdtt7_block2",
+  "file": "F_hdtt7_block2.txt",
+  "sha256": "0abe644faa41abc3b2a1150e454f0e8ea016ab4ee4b8e666e738ef3a2d1a2e12",
+  "category": "F_xhstt",
+  "subfamily": "hdtt_block2",
+  "level": 3,
+  "split": "ood",
+  "uniform": false,
+  "source": {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "hdtt_block2",
+    "name": "hdtt7_block2",
+    "T": 7,
+    "N": 7,
+    "M": 98,
+    "L": 308,
+    "features": {
+      "class_load_mean": 1.0,
+      "class_load_max": 1.0,
+      "teacher_demand_ratio": 1.0,
+      "eligible_teachers_mean": 1.0,
+      "single_teacher_subjects": 98,
+      "duration_hist": {
+        "1": 56,
+        "2": 26,
+        "3": 8,
+        "4": 8
+      }
+    },
+    "xhstt_id": "Artificialhdtt7_XHSTT2014A",
+    "derived_from_XHSTT_not_official": true,
+    "changes": [
+      "rooms dropped",
+      "30-period horizon mapped to Topic 8 60-period week",
+      "every event duplicated to fill 60 periods",
+      "block2: event duration kept as one contiguous block"
+    ],
+    "known_optimum": null,
+    "optimum_proof": null,
+    "source_archive": "XHSTT ALL_INSTANCES (version 16 Nov 2022)"
+  },
+  "xhstt_file": "ArtificialORLibrary-hdtt7.xml",
+  "features": {
+    "T": 7,
+    "N": 7,
+    "M": 98,
+    "L": 308,
+    "class_load_mean": 1.0,
+    "class_load_cv": 0.0,
+    "class_load_max": 1.0,
+    "teacher_load": 1.0,
+    "eligible_teachers_mean": 1,
+    "single_teacher_share": 1.0,
+    "duration_mean": 1.3636363636363635,
+    "duration_cv": 0.4931273701333188,
+    "duration_hist": {
+      "1": 222,
+      "2": 68,
+      "3": 10,
+      "4": 8
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 308,
+      "optimum": 308,
+      "status": "CP_SAT_OPTIMAL",
+      "best_known": 308,
+      "bound_source": "OPTIMAL",
+      "capacity_bound": 308,
+      "seconds": 0.35
+    }
+  }
+}

@@ -1,0 +1,555 @@
+[
+  {
+    "schema_version": 3,
+    "name": "A_single",
+    "file": "A_single.txt",
+    "sha256": "73730058a5ba8d4d5af3092aaa98ae4b72f9df6f60b2729aefb4268d8d6de3ee",
+    "category": "A_sanity",
+    "subfamily": "edge",
+    "level": 1,
+    "split": "sanity",
+    "uniform": false,
+    "note": "one request",
+    "features": {
+      "T": 1,
+      "N": 1,
+      "M": 1,
+      "L": 1,
+      "class_load_mean": 0.016666666666666666,
+      "class_load_cv": 0.0,
+      "class_load_max": 0.016666666666666666,
+      "teacher_load": 0.016666666666666666,
+      "eligible_teachers_mean": 1,
+      "single_teacher_share": 1.0,
+      "duration_mean": 1,
+      "duration_cv": 0.0,
+      "duration_hist": {
+        "1": 1
+      }
+    },
+    "reference": {
+      "session": {
+        "bound": 1,
+        "optimum": 1,
+        "status": "EXACT_FLOW",
+        "best_known": 1,
+        "capacity_bound": 1,
+        "seconds": 0.06
+      },
+      "day": {
+        "bound": 1,
+        "optimum": 1,
+        "status": "EXACT_FLOW",
+        "best_known": 1,
+        "capacity_bound": 1,
+        "seconds": 0.0
+      },
+      "week": {
+        "bound": 1,
+        "optimum": 1,
+        "status": "EXACT_FLOW",
+        "best_known": 1,
+        "capacity_bound": 1,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "A_long_block",
+    "file": "A_long_block.txt",
+    "sha256": "8128d4097b9d42b8dccc2ab4076fd3c957f219720fa286db9aac4f648c4fedbd",
+    "category": "A_sanity",
+    "subfamily": "edge",
+    "level": 1,
+    "split": "sanity",
+    "uniform": false,
+    "note": "d=8 impossible under session, ok under day",
+    "features": {
+      "T": 1,
+      "N": 1,
+      "M": 2,
+      "L": 2,
+      "class_load_mean": 0.18333333333333332,
+      "class_load_cv": 0.0,
+      "class_load_max": 0.18333333333333332,
+      "teacher_load": 0.18333333333333332,
+      "eligible_teachers_mean": 1,
+      "single_teacher_share": 1.0,
+      "duration_mean": 5.5,
+      "duration_cv": 0.45454545454545453,
+      "duration_hist": {
+        "3": 1,
+        "8": 1
+      }
+    },
+    "reference": {
+      "session": {
+        "bound": 1,
+        "optimum": 1,
+        "status": "EXACT_FLOW",
+        "best_known": 1,
+        "capacity_bound": 1,
+        "seconds": 0.0
+      },
+      "day": {
+        "bound": 2,
+        "optimum": 2,
+        "status": "BOUND_MET",
+        "best_known": 2,
+        "bound_source": "OPTIMAL",
+        "capacity_bound": 2,
+        "seconds": 0.9
+      },
+      "week": {
+        "bound": 2,
+        "optimum": 2,
+        "status": "BOUND_MET",
+        "best_known": 2,
+        "bound_source": "OPTIMAL",
+        "capacity_bound": 2,
+        "seconds": 0.01
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "A_full_week",
+    "file": "A_full_week.txt",
+    "sha256": "2819a9db7065684c19359f14ae820a4c23f346b27c1abb909cc8dfafaee024fd",
+    "category": "A_sanity",
+    "subfamily": "edge",
+    "level": 1,
+    "split": "sanity",
+    "uniform": false,
+    "note": "d=60 only under week",
+    "features": {
+      "T": 1,
+      "N": 1,
+      "M": 1,
+      "L": 1,
+      "class_load_mean": 1.0,
+      "class_load_cv": 0.0,
+      "class_load_max": 1.0,
+      "teacher_load": 1.0,
+      "eligible_teachers_mean": 1,
+      "single_teacher_share": 1.0,
+      "duration_mean": 60,
+      "duration_cv": 0.0,
+      "duration_hist": {
+        "60": 1
+      }
+    },
+    "reference": {
+      "session": {
+        "bound": 0,
+        "optimum": 0,
+        "status": "EXACT_FLOW",
+        "best_known": 0,
+        "capacity_bound": 0,
+        "seconds": 0.0
+      },
+      "day": {
+        "bound": 0,
+        "optimum": 0,
+        "status": "EXACT_FLOW",
+        "best_known": 0,
+        "capacity_bound": 0,
+        "seconds": 0.0
+      },
+      "week": {
+        "bound": 1,
+        "optimum": 1,
+        "status": "EXACT_FLOW",
+        "best_known": 1,
+        "capacity_bound": 1,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "A_too_long",
+    "file": "A_too_long.txt",
+    "sha256": "5cfc40ce941b93942685531a300406f5184b3feee25d2f5b5b717a3475889cfb",
+    "category": "A_sanity",
+    "subfamily": "edge",
+    "level": 1,
+    "split": "sanity",
+    "uniform": false,
+    "note": "d=61 never schedulable",
+    "features": {
+      "T": 1,
+      "N": 1,
+      "M": 1,
+      "L": 1,
+      "class_load_mean": 1.0166666666666666,
+      "class_load_cv": 0.0,
+      "class_load_max": 1.0166666666666666,
+      "teacher_load": 1.0166666666666666,
+      "eligible_teachers_mean": 1,
+      "single_teacher_share": 1.0,
+      "duration_mean": 61,
+      "duration_cv": 0.0,
+      "duration_hist": {
+        "61": 1
+      }
+    },
+    "reference": {
+      "session": {
+        "bound": 0,
+        "optimum": 0,
+        "status": "EXACT_FLOW",
+        "best_known": 0,
+        "capacity_bound": 0,
+        "seconds": 0.0
+      },
+      "day": {
+        "bound": 0,
+        "optimum": 0,
+        "status": "EXACT_FLOW",
+        "best_known": 0,
+        "capacity_bound": 0,
+        "seconds": 0.0
+      },
+      "week": {
+        "bound": 0,
+        "optimum": 0,
+        "status": "EXACT_FLOW",
+        "best_known": 0,
+        "capacity_bound": 0,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "A_unqualified",
+    "file": "A_unqualified.txt",
+    "sha256": "98b4f5a048dd14c198203b32a9c8dda003ecdeb18b8377cf53bd36f44591939b",
+    "category": "A_sanity",
+    "subfamily": "edge",
+    "level": 1,
+    "split": "sanity",
+    "uniform": false,
+    "note": "subject 3 has no teacher",
+    "features": {
+      "T": 2,
+      "N": 2,
+      "M": 3,
+      "L": 4,
+      "class_load_mean": 0.06666666666666667,
+      "class_load_cv": 0.0,
+      "class_load_max": 0.06666666666666667,
+      "teacher_load": 0.06666666666666667,
+      "eligible_teachers_mean": 1,
+      "single_teacher_share": 0.3333333333333333,
+      "duration_mean": 2,
+      "duration_cv": 0.0,
+      "duration_hist": {
+        "2": 4
+      }
+    },
+    "reference": {
+      "session": {
+        "bound": 3,
+        "optimum": 3,
+        "status": "EXACT_FLOW",
+        "best_known": 3,
+        "capacity_bound": 3,
+        "seconds": 0.0
+      },
+      "day": {
+        "bound": 3,
+        "optimum": 3,
+        "status": "EXACT_FLOW",
+        "best_known": 3,
+        "capacity_bound": 3,
+        "seconds": 0.0
+      },
+      "week": {
+        "bound": 3,
+        "optimum": 3,
+        "status": "EXACT_FLOW",
+        "best_known": 3,
+        "capacity_bound": 3,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "A_idle_teacher",
+    "file": "A_idle_teacher.txt",
+    "sha256": "dec84b2b077610aa9ee0f4837eb9273f363421f7992026763267c5679beb5183",
+    "category": "A_sanity",
+    "subfamily": "edge",
+    "level": 1,
+    "split": "sanity",
+    "uniform": false,
+    "note": "teacher 1 teaches nothing",
+    "features": {
+      "T": 3,
+      "N": 1,
+      "M": 2,
+      "L": 2,
+      "class_load_mean": 0.13333333333333333,
+      "class_load_cv": 0.0,
+      "class_load_max": 0.13333333333333333,
+      "teacher_load": 0.044444444444444446,
+      "eligible_teachers_mean": 1,
+      "single_teacher_share": 1.0,
+      "duration_mean": 4,
+      "duration_cv": 0.0,
+      "duration_hist": {
+        "4": 2
+      }
+    },
+    "reference": {
+      "session": {
+        "bound": 2,
+        "optimum": 2,
+        "status": "EXACT_FLOW",
+        "best_known": 2,
+        "capacity_bound": 2,
+        "seconds": 0.0
+      },
+      "day": {
+        "bound": 2,
+        "optimum": 2,
+        "status": "EXACT_FLOW",
+        "best_known": 2,
+        "capacity_bound": 2,
+        "seconds": 0.0
+      },
+      "week": {
+        "bound": 2,
+        "optimum": 2,
+        "status": "EXACT_FLOW",
+        "best_known": 2,
+        "capacity_bound": 2,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "A_empty_class",
+    "file": "A_empty_class.txt",
+    "sha256": "c0c1da0c8e77894afff85bd597a5cdf1b41de2fdeb6c78cf3793fc39848ee679",
+    "category": "A_sanity",
+    "subfamily": "edge",
+    "level": 1,
+    "split": "sanity",
+    "uniform": false,
+    "note": "classes 1 and 3 study nothing",
+    "features": {
+      "T": 1,
+      "N": 3,
+      "M": 1,
+      "L": 1,
+      "class_load_mean": 0.02777777777777778,
+      "class_load_cv": 1.4142135623730951,
+      "class_load_max": 0.08333333333333333,
+      "teacher_load": 0.08333333333333333,
+      "eligible_teachers_mean": 1,
+      "single_teacher_share": 1.0,
+      "duration_mean": 5,
+      "duration_cv": 0.0,
+      "duration_hist": {
+        "5": 1
+      }
+    },
+    "reference": {
+      "session": {
+        "bound": 1,
+        "optimum": 1,
+        "status": "EXACT_FLOW",
+        "best_known": 1,
+        "capacity_bound": 1,
+        "seconds": 0.0
+      },
+      "day": {
+        "bound": 1,
+        "optimum": 1,
+        "status": "EXACT_FLOW",
+        "best_known": 1,
+        "capacity_bound": 1,
+        "seconds": 0.0
+      },
+      "week": {
+        "bound": 1,
+        "optimum": 1,
+        "status": "EXACT_FLOW",
+        "best_known": 1,
+        "capacity_bound": 1,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "A_teacher_bottleneck",
+    "file": "A_teacher_bottleneck.txt",
+    "sha256": "9994aa12eecca15e284e6b7e12625e417b8c6f6e25da585457d2e3daeb4bfcb0",
+    "category": "A_sanity",
+    "subfamily": "edge",
+    "level": 1,
+    "split": "sanity",
+    "uniform": false,
+    "note": "12 classes share one teacher: at most 10 blocks of 6",
+    "features": {
+      "T": 1,
+      "N": 12,
+      "M": 1,
+      "L": 12,
+      "class_load_mean": 0.1,
+      "class_load_cv": 0.0,
+      "class_load_max": 0.1,
+      "teacher_load": 1.2,
+      "eligible_teachers_mean": 1,
+      "single_teacher_share": 1.0,
+      "duration_mean": 6,
+      "duration_cv": 0.0,
+      "duration_hist": {
+        "6": 12
+      }
+    },
+    "reference": {
+      "session": {
+        "bound": 10,
+        "optimum": 10,
+        "status": "EXACT_FLOW",
+        "best_known": 10,
+        "capacity_bound": 10,
+        "seconds": 0.0
+      },
+      "day": {
+        "bound": 10,
+        "optimum": 10,
+        "status": "EXACT_FLOW",
+        "best_known": 10,
+        "capacity_bound": 10,
+        "seconds": 0.0
+      },
+      "week": {
+        "bound": 10,
+        "optimum": 10,
+        "status": "EXACT_FLOW",
+        "best_known": 10,
+        "capacity_bound": 10,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "A_class_overload",
+    "file": "A_class_overload.txt",
+    "sha256": "a4ef7767d6b4caa41834691338839edfee1ef4694d58b3d9dc6273b12c3a3274",
+    "category": "A_sanity",
+    "subfamily": "edge",
+    "level": 1,
+    "split": "sanity",
+    "uniform": false,
+    "note": "one class wants 72 periods",
+    "features": {
+      "T": 3,
+      "N": 1,
+      "M": 12,
+      "L": 12,
+      "class_load_mean": 1.2,
+      "class_load_cv": 0.0,
+      "class_load_max": 1.2,
+      "teacher_load": 0.4,
+      "eligible_teachers_mean": 1,
+      "single_teacher_share": 1.0,
+      "duration_mean": 6,
+      "duration_cv": 0.0,
+      "duration_hist": {
+        "6": 12
+      }
+    },
+    "reference": {
+      "session": {
+        "bound": 10,
+        "optimum": 10,
+        "status": "EXACT_FLOW",
+        "best_known": 10,
+        "capacity_bound": 10,
+        "seconds": 0.0
+      },
+      "day": {
+        "bound": 10,
+        "optimum": 10,
+        "status": "EXACT_FLOW",
+        "best_known": 10,
+        "capacity_bound": 10,
+        "seconds": 0.0
+      },
+      "week": {
+        "bound": 10,
+        "optimum": 10,
+        "status": "EXACT_FLOW",
+        "best_known": 10,
+        "capacity_bound": 10,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "A_max_size",
+    "file": "A_max_size.txt",
+    "sha256": "52bc4cc287ddd62e2c0a0f0c1896f928441ca97cd3c95a0c0428906d81819160",
+    "category": "A_sanity",
+    "subfamily": "scale",
+    "level": 1,
+    "split": "sanity",
+    "uniform": false,
+    "note": "T=N=M=100, unit durations",
+    "features": {
+      "T": 100,
+      "N": 100,
+      "M": 100,
+      "L": 10000,
+      "class_load_mean": 1.6666666666666667,
+      "class_load_cv": 0.0,
+      "class_load_max": 1.6666666666666667,
+      "teacher_load": 1.6666666666666667,
+      "eligible_teachers_mean": 1,
+      "single_teacher_share": 1.0,
+      "duration_mean": 1,
+      "duration_cv": 0.0,
+      "duration_hist": {
+        "1": 10000
+      }
+    },
+    "reference": {
+      "session": {
+        "bound": 6000,
+        "optimum": 6000,
+        "status": "EXACT_FLOW",
+        "best_known": 6000,
+        "capacity_bound": 6000,
+        "seconds": 0.1
+      },
+      "day": {
+        "bound": 6000,
+        "optimum": 6000,
+        "status": "EXACT_FLOW",
+        "best_known": 6000,
+        "capacity_bound": 6000,
+        "seconds": 0.12
+      },
+      "week": {
+        "bound": 6000,
+        "optimum": 6000,
+        "status": "EXACT_FLOW",
+        "best_known": 6000,
+        "capacity_bound": 6000,
+        "seconds": 0.1
+      }
+    }
+  }
+]

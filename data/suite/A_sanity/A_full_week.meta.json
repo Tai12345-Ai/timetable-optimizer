@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "name": "A_full_week",
+  "file": "A_full_week.txt",
+  "sha256": "2819a9db7065684c19359f14ae820a4c23f346b27c1abb909cc8dfafaee024fd",
+  "category": "A_sanity",
+  "subfamily": "edge",
+  "level": 1,
+  "split": "sanity",
+  "uniform": false,
+  "note": "d=60 only under week",
+  "features": {
+    "T": 1,
+    "N": 1,
+    "M": 1,
+    "L": 1,
+    "class_load_mean": 1.0,
+    "class_load_cv": 0.0,
+    "class_load_max": 1.0,
+    "teacher_load": 1.0,
+    "eligible_teachers_mean": 1,
+    "single_teacher_share": 1.0,
+    "duration_mean": 60,
+    "duration_cv": 0.0,
+    "duration_hist": {
+      "60": 1
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 0,
+      "optimum": 0,
+      "status": "EXACT_FLOW",
+      "best_known": 0,
+      "capacity_bound": 0,
+      "seconds": 0.0
+    },
+    "day": {
+      "bound": 0,
+      "optimum": 0,
+      "status": "EXACT_FLOW",
+      "best_known": 0,
+      "capacity_bound": 0,
+      "seconds": 0.0
+    },
+    "week": {
+      "bound": 1,
+      "optimum": 1,
+      "status": "EXACT_FLOW",
+      "best_known": 1,
+      "capacity_bound": 1,
+      "seconds": 0.0
+    }
+  }
+}

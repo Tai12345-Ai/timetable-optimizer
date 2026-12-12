@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "name": "C_spread-hetero_s0",
+  "file": "C_spread-hetero_s0.txt",
+  "sha256": "03230afeca06a052522aaf0f12367f6e4890d0aeeebbfeafa8030eb6fe00892d",
+  "category": "C_structure",
+  "subfamily": "ladder_spread",
+  "level": 2,
+  "split": "tune",
+  "uniform": false,
+  "config": {
+    "size": "M",
+    "rho": 1.0,
+    "tau": 1.0,
+    "eligibility": "normal",
+    "durations": "mixed",
+    "spread": "hetero",
+    "replicate": 0
+  },
+  "ladder": "spread",
+  "features": {
+    "T": 25,
+    "N": 25,
+    "M": 100,
+    "L": 438,
+    "class_load_mean": 1.0086666666666668,
+    "class_load_cv": 0.2883662017547433,
+    "class_load_max": 1.4833333333333334,
+    "teacher_load": 1.0086666666666666,
+    "eligible_teachers_mean": 2.2371134020618557,
+    "single_teacher_share": 0.1958762886597938,
+    "duration_mean": 3.454337899543379,
+    "duration_cv": 0.4228710351616485,
+    "duration_hist": {
+      "1": 37,
+      "2": 93,
+      "3": 110,
+      "4": 71,
+      "5": 86,
+      "6": 41
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 392,
+      "optimum": null,
+      "status": "BOUND",
+      "best_known": 366,
+      "bound_source": "OPTIMAL",
+      "capacity_bound": 397,
+      "seconds": 4.36
+    }
+  }
+}

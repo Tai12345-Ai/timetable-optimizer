@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "name": "F_abramson15_stretch2_pool3",
+  "file": "F_abramson15_stretch2_pool3.txt",
+  "sha256": "10e1403a8a8b7d9d9f81b7d39e9cd046b2ad364c57b193eb1c21520090103594",
+  "category": "F_xhstt",
+  "subfamily": "artificial",
+  "level": 3,
+  "split": "ood",
+  "uniform": true,
+  "source": {
+    "schema_version": 2,
+    "source": "derived_from_XHSTT-2014",
+    "family": "real_stretch2_pool3",
+    "name": "abramson15_stretch2_pool3",
+    "T": 15,
+    "N": 15,
+    "M": 51,
+    "L": 450,
+    "features": {
+      "class_load_mean": 1.0,
+      "class_load_max": 1.0,
+      "teacher_demand_ratio": 1.0,
+      "eligible_teachers_mean": 3.0,
+      "single_teacher_subjects": 0,
+      "duration_hist": {
+        "2": 51
+      }
+    },
+    "xhstt_id": "ArtificialAbramson15_XHSTT2014A",
+    "variant": "stretch2_pool3",
+    "derived_from_XHSTT_not_official": true,
+    "changes": [
+      "soft constraints, spread rules, unavailability and rooms dropped",
+      "original week replaced by the Topic 8 week of 60 periods",
+      "each event kept as one contiguous block",
+      "every duration doubled",
+      "teacher groups of three are INVENTED to create teacher choice"
+    ],
+    "known_optimum": null,
+    "source_archive": "XHSTT ALL_INSTANCES (version 16 Nov 2022)"
+  },
+  "xhstt_file": "ArtificialAbramson15.xml",
+  "features": {
+    "T": 15,
+    "N": 15,
+    "M": 51,
+    "L": 450,
+    "class_load_mean": 1.0,
+    "class_load_cv": 0.0,
+    "class_load_max": 1.0,
+    "teacher_load": 1.0,
+    "eligible_teachers_mean": 3,
+    "single_teacher_share": 0.0,
+    "duration_mean": 2,
+    "duration_cv": 0.0,
+    "duration_hist": {
+      "2": 450
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 450,
+      "optimum": 450,
+      "status": "EXACT_FLOW",
+      "best_known": 450,
+      "capacity_bound": 450,
+      "seconds": 0.01
+    }
+  }
+}

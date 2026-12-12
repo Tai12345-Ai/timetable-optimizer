@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "name": "B_packed_M_bimodal_s1",
+  "file": "B_packed_M_bimodal_s1.txt",
+  "sha256": "6f2d14ab8742afabedb7147eb2a62ebffbc435380a592ea5cac324b44344b94f",
+  "category": "B_exact",
+  "subfamily": "planted_packed",
+  "level": 1,
+  "split": "test",
+  "uniform": false,
+  "features": {
+    "T": 24,
+    "N": 25,
+    "M": 100,
+    "L": 436,
+    "class_load_mean": 0.7633333333333333,
+    "class_load_cv": 0.16742610928105514,
+    "class_load_max": 0.9833333333333333,
+    "teacher_load": 0.7951388888888888,
+    "eligible_teachers_mean": 1.9896907216494846,
+    "single_teacher_share": 0.36082474226804123,
+    "duration_mean": 2.626146788990826,
+    "duration_cv": 0.7932415076101992,
+    "duration_hist": {
+      "1": 217,
+      "2": 87,
+      "5": 38,
+      "6": 94
+    }
+  },
+  "witness": "B_packed_M_bimodal_s1.solution.txt",
+  "reference": {
+    "session": {
+      "bound": 436,
+      "optimum": 436,
+      "status": "PLANTED_WITNESS",
+      "best_known": 436,
+      "capacity_bound": 436,
+      "seconds": 0.0
+    }
+  }
+}

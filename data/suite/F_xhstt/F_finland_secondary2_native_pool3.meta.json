@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "name": "F_finland_secondary2_native_pool3",
+  "file": "F_finland_secondary2_native_pool3.txt",
+  "sha256": "ba7d97859e97507358066165364a7c53ac68bb2dd076a232d8544459ff9a7b60",
+  "category": "F_xhstt",
+  "subfamily": "real_school",
+  "level": 3,
+  "split": "ood",
+  "uniform": false,
+  "source": {
+    "schema_version": 2,
+    "source": "derived_from_XHSTT-2014",
+    "family": "real_native_pool3",
+    "name": "finland_secondary2_native_pool3",
+    "T": 22,
+    "N": 36,
+    "M": 64,
+    "L": 469,
+    "features": {
+      "class_load_mean": 0.262037037037037,
+      "class_load_max": 0.5666666666666667,
+      "teacher_demand_ratio": 0.4287878787878788,
+      "eligible_teachers_mean": 2.8125,
+      "single_teacher_subjects": 6,
+      "duration_hist": {
+        "1": 46,
+        "2": 14,
+        "3": 4
+      }
+    },
+    "xhstt_id": "FinlandSecondarySchool2_XHSTT-v2014",
+    "variant": "native_pool3",
+    "derived_from_XHSTT_not_official": true,
+    "changes": [
+      "soft constraints, spread rules, unavailability and rooms dropped",
+      "original week replaced by the Topic 8 week of 60 periods",
+      "each event kept as one contiguous block",
+      "teacher groups of three are INVENTED to create teacher choice"
+    ],
+    "known_optimum": null,
+    "source_archive": "XHSTT ALL_INSTANCES (version 16 Nov 2022)"
+  },
+  "xhstt_file": "FinlandSecondarySchool2.xml",
+  "features": {
+    "T": 22,
+    "N": 36,
+    "M": 64,
+    "L": 469,
+    "class_load_mean": 0.262037037037037,
+    "class_load_cv": 0.5385766453410009,
+    "class_load_max": 0.5666666666666667,
+    "teacher_load": 0.4287878787878788,
+    "eligible_teachers_mean": 2.8125,
+    "single_teacher_share": 0.09375,
+    "duration_mean": 1.20682302771855,
+    "duration_cv": 0.4030050439692667,
+    "duration_hist": {
+      "1": 389,
+      "2": 63,
+      "3": 17
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 469,
+      "optimum": 469,
+      "status": "BOUND_MET",
+      "best_known": 469,
+      "bound_source": "OPTIMAL",
+      "capacity_bound": 469,
+      "seconds": 0.89
+    }
+  }
+}

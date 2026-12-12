@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "name": "A_too_long",
+  "file": "A_too_long.txt",
+  "sha256": "5cfc40ce941b93942685531a300406f5184b3feee25d2f5b5b717a3475889cfb",
+  "category": "A_sanity",
+  "subfamily": "edge",
+  "level": 1,
+  "split": "sanity",
+  "uniform": false,
+  "note": "d=61 never schedulable",
+  "features": {
+    "T": 1,
+    "N": 1,
+    "M": 1,
+    "L": 1,
+    "class_load_mean": 1.0166666666666666,
+    "class_load_cv": 0.0,
+    "class_load_max": 1.0166666666666666,
+    "teacher_load": 1.0166666666666666,
+    "eligible_teachers_mean": 1,
+    "single_teacher_share": 1.0,
+    "duration_mean": 61,
+    "duration_cv": 0.0,
+    "duration_hist": {
+      "61": 1
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 0,
+      "optimum": 0,
+      "status": "EXACT_FLOW",
+      "best_known": 0,
+      "capacity_bound": 0,
+      "seconds": 0.0
+    },
+    "day": {
+      "bound": 0,
+      "optimum": 0,
+      "status": "EXACT_FLOW",
+      "best_known": 0,
+      "capacity_bound": 0,
+      "seconds": 0.0
+    },
+    "week": {
+      "bound": 0,
+      "optimum": 0,
+      "status": "EXACT_FLOW",
+      "best_known": 0,
+      "capacity_bound": 0,
+      "seconds": 0.0
+    }
+  }
+}

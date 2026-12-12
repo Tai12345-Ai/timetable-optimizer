@@ -1,0 +1,8 @@
+method,mean seed sd of gap,max
+ils,0.305,3.49
+sa,0.331,4.67
+lns,0.463,2.34
+tabu_gls,0.355,3.77
+memetic,0.361,2.27
+hybrid,0.321,1.84
+hybrid_v2,0.344,3.30

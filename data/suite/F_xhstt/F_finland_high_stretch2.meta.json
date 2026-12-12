@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "name": "F_finland_high_stretch2",
+  "file": "F_finland_high_stretch2.txt",
+  "sha256": "3bd872d9d75d2dc6f6e2dd61b242c650ac17f8cd934b47fd392cf98dfe5c6694",
+  "category": "F_xhstt",
+  "subfamily": "real_school",
+  "level": 2,
+  "split": "ood",
+  "uniform": false,
+  "source": {
+    "schema_version": 2,
+    "source": "derived_from_XHSTT-2014",
+    "family": "real_stretch2",
+    "name": "finland_high_stretch2",
+    "T": 18,
+    "N": 10,
+    "M": 84,
+    "L": 172,
+    "features": {
+      "class_load_mean": 0.99,
+      "class_load_max": 1.1,
+      "teacher_demand_ratio": 0.55,
+      "eligible_teachers_mean": 1.0,
+      "single_teacher_subjects": 84,
+      "duration_hist": {
+        "2": 33,
+        "4": 41,
+        "6": 10
+      }
+    },
+    "xhstt_id": "FI-WP-06",
+    "variant": "stretch2",
+    "derived_from_XHSTT_not_official": true,
+    "changes": [
+      "soft constraints, spread rules, unavailability and rooms dropped",
+      "original week replaced by the Topic 8 week of 60 periods",
+      "each event kept as one contiguous block",
+      "every duration doubled"
+    ],
+    "known_optimum": null,
+    "source_archive": "XHSTT ALL_INSTANCES (version 16 Nov 2022)"
+  },
+  "xhstt_file": "FinlandHighSchool.xml",
+  "features": {
+    "T": 18,
+    "N": 10,
+    "M": 84,
+    "L": 172,
+    "class_load_mean": 0.99,
+    "class_load_cv": 0.10328526363756206,
+    "class_load_max": 1.1,
+    "teacher_load": 0.55,
+    "eligible_teachers_mean": 1,
+    "single_teacher_share": 1.0,
+    "duration_mean": 3.453488372093023,
+    "duration_cv": 0.34813903041809,
+    "duration_hist": {
+      "2": 61,
+      "4": 97,
+      "6": 14
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 159,
+      "optimum": 159,
+      "status": "CP_SAT_OPTIMAL",
+      "best_known": 159,
+      "bound_source": "OPTIMAL",
+      "capacity_bound": 168,
+      "seconds": 0.84
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "name": "F_brazil7_native",
+  "file": "F_brazil7_native.txt",
+  "sha256": "9e287c817472cf8d3feb29869a76f3f767e8da8430a0b4c11bb01407ce83a350",
+  "category": "F_xhstt",
+  "subfamily": "real_school",
+  "level": 2,
+  "split": "ood",
+  "uniform": false,
+  "source": {
+    "schema_version": 2,
+    "source": "derived_from_XHSTT-2014",
+    "family": "real_native",
+    "name": "brazil7_native",
+    "T": 33,
+    "N": 20,
+    "M": 47,
+    "L": 205,
+    "features": {
+      "class_load_mean": 0.4166666666666667,
+      "class_load_max": 0.4166666666666667,
+      "teacher_demand_ratio": 0.25252525252525254,
+      "eligible_teachers_mean": 1.0,
+      "single_teacher_subjects": 47,
+      "duration_hist": {
+        "1": 7,
+        "2": 18,
+        "3": 13,
+        "4": 9
+      }
+    },
+    "xhstt_id": "BrazilInstance7_XHSTT-v2014",
+    "variant": "native",
+    "derived_from_XHSTT_not_official": true,
+    "changes": [
+      "soft constraints, spread rules, unavailability and rooms dropped",
+      "original week replaced by the Topic 8 week of 60 periods",
+      "each event kept as one contiguous block"
+    ],
+    "known_optimum": null,
+    "source_archive": "XHSTT ALL_INSTANCES (version 16 Nov 2022)"
+  },
+  "xhstt_file": "BrazilInstance7.xml",
+  "features": {
+    "T": 33,
+    "N": 20,
+    "M": 47,
+    "L": 205,
+    "class_load_mean": 0.4166666666666667,
+    "class_load_cv": 0.0,
+    "class_load_max": 0.4166666666666667,
+    "teacher_load": 0.25252525252525254,
+    "eligible_teachers_mean": 1,
+    "single_teacher_share": 1.0,
+    "duration_mean": 2.4390243902439024,
+    "duration_cv": 0.3650205473668572,
+    "duration_hist": {
+      "1": 25,
+      "2": 96,
+      "3": 53,
+      "4": 31
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 205,
+      "optimum": 205,
+      "status": "BOUND_MET",
+      "best_known": 205,
+      "bound_source": "OPTIMAL",
+      "capacity_bound": 205,
+      "seconds": 0.26
+    }
+  }
+}

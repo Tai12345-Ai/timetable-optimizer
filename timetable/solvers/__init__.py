@@ -1,7 +1,7 @@
 """Solvers share the same objective, validator, and time-boundary policy."""
 from importlib import import_module
 
-METHODS = ("greedy", "cp_sat", "mip", "ils", "sa", "lns", "tabu_gls", "memetic", "hybrid")
+METHODS = ("greedy", "cp_sat", "mip", "ils", "sa", "lns", "tabu_gls", "memetic", "hybrid", "hybrid_v2")
 
 
 def solve(instance, method="greedy", **kwargs):

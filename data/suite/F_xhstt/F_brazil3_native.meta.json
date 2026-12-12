@@ -1,0 +1,78 @@
+{
+  "schema_version": 3,
+  "name": "F_brazil3_native",
+  "file": "F_brazil3_native.txt",
+  "sha256": "4d22bd585de00400bdc060edbf30f42459273322e59f3737fafe57a933b64044",
+  "category": "F_xhstt",
+  "subfamily": "real_school",
+  "level": 1,
+  "split": "ood",
+  "uniform": false,
+  "source": {
+    "schema_version": 2,
+    "source": "derived_from_XHSTT-2014",
+    "family": "real_native",
+    "name": "brazil3_native",
+    "T": 16,
+    "N": 8,
+    "M": 20,
+    "L": 69,
+    "features": {
+      "class_load_mean": 0.4166666666666667,
+      "class_load_max": 0.4166666666666667,
+      "teacher_demand_ratio": 0.20833333333333334,
+      "eligible_teachers_mean": 1.0,
+      "single_teacher_subjects": 20,
+      "duration_hist": {
+        "1": 2,
+        "2": 5,
+        "3": 6,
+        "4": 1,
+        "5": 6
+      }
+    },
+    "xhstt_id": "BrazilInstance3_XHSTT-v2014",
+    "variant": "native",
+    "derived_from_XHSTT_not_official": true,
+    "changes": [
+      "soft constraints, spread rules, unavailability and rooms dropped",
+      "original week replaced by the Topic 8 week of 60 periods",
+      "each event kept as one contiguous block"
+    ],
+    "known_optimum": null,
+    "source_archive": "XHSTT ALL_INSTANCES (version 16 Nov 2022)"
+  },
+  "xhstt_file": "BrazilInstance3.xml",
+  "features": {
+    "T": 16,
+    "N": 8,
+    "M": 20,
+    "L": 69,
+    "class_load_mean": 0.4166666666666667,
+    "class_load_cv": 0.0,
+    "class_load_max": 0.4166666666666667,
+    "teacher_load": 0.20833333333333334,
+    "eligible_teachers_mean": 1,
+    "single_teacher_share": 1.0,
+    "duration_mean": 2.898550724637681,
+    "duration_cv": 0.48130032204435513,
+    "duration_hist": {
+      "1": 13,
+      "2": 16,
+      "3": 21,
+      "4": 3,
+      "5": 16
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 69,
+      "optimum": 69,
+      "status": "BOUND_MET",
+      "best_known": 69,
+      "bound_source": "OPTIMAL",
+      "capacity_bound": 69,
+      "seconds": 0.04
+    }
+  }
+}

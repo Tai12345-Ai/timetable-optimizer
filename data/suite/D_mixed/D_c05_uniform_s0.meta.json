@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "name": "D_c05_uniform_s0",
+  "file": "D_c05_uniform_s0.txt",
+  "sha256": "8bbf5383fa5e22878cb40d03727d18ac9c78018bee44265a884c654c8aeb611e",
+  "category": "D_mixed",
+  "subfamily": "graeco_latin",
+  "level": 2,
+  "split": "tune",
+  "uniform": false,
+  "config": {
+    "size": "M",
+    "eligibility": "normal",
+    "rho": 0.8,
+    "tau": 2.5,
+    "durations": "long",
+    "spread": "uniform",
+    "replicate": 0
+  },
+  "cell": 5,
+  "features": {
+    "T": 8,
+    "N": 25,
+    "M": 100,
+    "L": 282,
+    "class_load_mean": 0.8153333333333334,
+    "class_load_cv": 0.09357134587682726,
+    "class_load_max": 0.9333333333333333,
+    "teacher_load": 2.5479166666666666,
+    "eligible_teachers_mean": 2.021505376344086,
+    "single_teacher_share": 0.3225806451612903,
+    "duration_mean": 4.336879432624113,
+    "duration_cv": 0.3650956973929955,
+    "duration_hist": {
+      "1": 18,
+      "2": 38,
+      "3": 16,
+      "4": 53,
+      "5": 73,
+      "6": 84
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 144,
+      "optimum": null,
+      "status": "BOUND",
+      "best_known": 141,
+      "bound_source": "OPTIMAL",
+      "capacity_bound": 150,
+      "seconds": 21.05
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "passed": 194,
+  "failed": 0,
+  "skipped": 0,
+  "subtests_passed": 59,
+  "exit_code": 0,
+  "command": "python -m pytest -q",
+  "summary_line": "194 passed, 3 warnings, 59 subtests passed in 146.54s (0:02:26)",
+  "code_sha256": "fc0ef71e9a210e39b9b042d4a5371fec3e704e73042ddf6dc3d88a29f902ad05",
+  "python": "3.13.1",
+  "completed_at_utc": "2026-12-12T15:32:00+00:00",
+  "test_log": "results/test_log.txt"
+}

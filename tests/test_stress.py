@@ -11,7 +11,7 @@ from timetable.core import load_instance, parse_solution, validate_solution
 
 class MaximalStressWitnessTests(unittest.TestCase):
     def test_persisted_input_witness_and_checksums(self) -> None:
-        directory = Path(__file__).resolve().parents[1] / "data" / "stress"
+        directory = Path(__file__).resolve().parents[1] / "data" / "legacy" / "set1_stress"
         input_path = directory / "max_size_sparse.txt"
         metadata = json.loads(input_path.with_suffix(".meta.json").read_text(encoding="utf-8"))
         instance = load_instance(input_path)

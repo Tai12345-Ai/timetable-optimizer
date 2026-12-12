@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "name": "C_tau-25_s1",
+  "file": "C_tau-25_s1.txt",
+  "sha256": "f81494eacf575ade56061b8a9d012c6f5cfbcdd7f6d8aef5892a5fa5fb9e5172",
+  "category": "C_structure",
+  "subfamily": "ladder_tau",
+  "level": 4,
+  "split": "test",
+  "uniform": false,
+  "config": {
+    "size": "M",
+    "rho": 1.0,
+    "tau": 2.5,
+    "eligibility": "normal",
+    "durations": "mixed",
+    "spread": "uniform",
+    "replicate": 1
+  },
+  "ladder": "tau",
+  "features": {
+    "T": 10,
+    "N": 25,
+    "M": 100,
+    "L": 417,
+    "class_load_mean": 1.0093333333333334,
+    "class_load_cv": 0.08825552242014843,
+    "class_load_max": 1.15,
+    "teacher_load": 2.5233333333333334,
+    "eligible_teachers_mean": 1.9494949494949494,
+    "single_teacher_share": 0.3838383838383838,
+    "duration_mean": 3.630695443645084,
+    "duration_cv": 0.39210570929844907,
+    "duration_hist": {
+      "1": 30,
+      "2": 63,
+      "3": 107,
+      "4": 100,
+      "5": 65,
+      "6": 52
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 230,
+      "optimum": null,
+      "status": "BOUND",
+      "best_known": 211,
+      "bound_source": "OPTIMAL",
+      "capacity_bound": 230,
+      "seconds": 3.0
+    }
+  }
+}

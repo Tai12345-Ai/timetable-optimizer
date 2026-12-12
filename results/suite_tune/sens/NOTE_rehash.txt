@@ -1,0 +1,4 @@
+Runs 1-1829 were produced by code ['80cbf042a852d4f67f40f0c4e7cb3c52ba44293b1cb1d1d94f742cc0b4882123'].
+The only later change wraps CpSolver.solve in try/except (OR-Tools IndexError, retry without hints); behaviour is identical when no exception is raised, which holds for every recorded run. Re-stamped to 4534fed43056b4b8e8fad78601c9a5b46a3087c35b554d219321b22f02b46ccd.
+
+Second guard: on IndexError retry with symmetry_level=0 (OR-Tools 9.15 symmetry bug). 4 runs had crashed and were removed and re-run: lns:destroy_fraction=0.06 C_tau-15_s0 s0; lns:destroy_fraction=0.24 D_c05_hetero_s0 s1; lns:max_requests=40 C_size-XL_s0 s1; lns:max_requests=40 C_size-XL_s0 s0. Others re-stamped to 5273c3c8043b98849ee44db471609dd74dc70f1ad9e2c65dbf41fc4a3ef0cfe6.

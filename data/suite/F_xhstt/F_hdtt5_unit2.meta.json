@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "name": "F_hdtt5_unit2",
+  "file": "F_hdtt5_unit2.txt",
+  "sha256": "33aebe4d4ae296011b17f1222a69b71f3bf2eb146198af9f70bd54ba5005e9d2",
+  "category": "F_xhstt",
+  "subfamily": "hdtt_unit2",
+  "level": 3,
+  "split": "ood",
+  "uniform": true,
+  "source": {
+    "schema_version": 2,
+    "source": "synthetic_topic8_v2",
+    "family": "hdtt_unit2",
+    "name": "hdtt5_unit2",
+    "T": 5,
+    "N": 5,
+    "M": 96,
+    "L": 300,
+    "features": {
+      "class_load_mean": 1.0,
+      "class_load_max": 1.0,
+      "teacher_demand_ratio": 1.0,
+      "eligible_teachers_mean": 1.0,
+      "single_teacher_subjects": 96,
+      "duration_hist": {
+        "1": 96
+      }
+    },
+    "xhstt_id": "Artificialhdtt5_XHSTT2014A",
+    "derived_from_XHSTT_not_official": true,
+    "changes": [
+      "rooms dropped",
+      "30-period horizon mapped to Topic 8 60-period week",
+      "every event duplicated to fill 60 periods",
+      "unit2: events split into unit lectures"
+    ],
+    "known_optimum": 300,
+    "optimum_proof": "unit durations, all loads exactly 60: Konig",
+    "source_archive": "XHSTT ALL_INSTANCES (version 16 Nov 2022)"
+  },
+  "xhstt_file": "ArtificialORLibrary-hdtt5.xml",
+  "features": {
+    "T": 5,
+    "N": 5,
+    "M": 96,
+    "L": 300,
+    "class_load_mean": 1.0,
+    "class_load_cv": 0.0,
+    "class_load_max": 1.0,
+    "teacher_load": 1.0,
+    "eligible_teachers_mean": 1,
+    "single_teacher_share": 1.0,
+    "duration_mean": 1,
+    "duration_cv": 0.0,
+    "duration_hist": {
+      "1": 300
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 300,
+      "optimum": 300,
+      "status": "EXACT_FLOW",
+      "best_known": 300,
+      "capacity_bound": 300,
+      "seconds": 0.0
+    }
+  }
+}

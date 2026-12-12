@@ -31,7 +31,7 @@ with st.sidebar:
     st.header("Dữ liệu và phương pháp")
     uploaded = st.file_uploader("Tải input theo định dạng đề", type=["txt"])
     examples = [ROOT / "data/examples/sample.txt"] + sorted(
-        p for p in (ROOT / "data/generated").glob("*.txt") if not p.name.endswith(".solution.txt"))
+        p for p in (ROOT / "data/legacy/set1_synthetic").glob("*.txt") if not p.name.endswith(".solution.txt"))
     selected = st.selectbox("Hoặc chọn bộ dữ liệu đi kèm", examples, format_func=lambda p: p.stem)
     method_label = st.selectbox("Thuật toán", list(LABELS), index=1)
     policy_label = st.selectbox("Quy ước giới hạn block", list(POLICY_LABELS))

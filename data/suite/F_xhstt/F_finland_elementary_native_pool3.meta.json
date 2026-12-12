@@ -1,0 +1,73 @@
+{
+  "schema_version": 3,
+  "name": "F_finland_elementary_native_pool3",
+  "file": "F_finland_elementary_native_pool3.txt",
+  "sha256": "2ed09b7d297ec6904a4389984116b8c1ae011a93bea9b04c8ecf9a5796b76098",
+  "category": "F_xhstt",
+  "subfamily": "real_school",
+  "level": 2,
+  "split": "ood",
+  "uniform": false,
+  "source": {
+    "schema_version": 2,
+    "source": "derived_from_XHSTT-2014",
+    "family": "real_native_pool3",
+    "name": "finland_elementary_native_pool3",
+    "T": 21,
+    "N": 60,
+    "M": 70,
+    "L": 291,
+    "features": {
+      "class_load_mean": 0.12361111111111112,
+      "class_load_max": 0.3333333333333333,
+      "teacher_demand_ratio": 0.35317460317460314,
+      "eligible_teachers_mean": 3.0,
+      "single_teacher_subjects": 0,
+      "duration_hist": {
+        "1": 22,
+        "2": 48
+      }
+    },
+    "xhstt_id": "FinlandElementarySchool_XHSTT-v2014",
+    "variant": "native_pool3",
+    "derived_from_XHSTT_not_official": true,
+    "changes": [
+      "soft constraints, spread rules, unavailability and rooms dropped",
+      "original week replaced by the Topic 8 week of 60 periods",
+      "each event kept as one contiguous block",
+      "teacher groups of three are INVENTED to create teacher choice"
+    ],
+    "known_optimum": null,
+    "source_archive": "XHSTT ALL_INSTANCES (version 16 Nov 2022)"
+  },
+  "xhstt_file": "FinlandElementarySchool.xml",
+  "features": {
+    "T": 21,
+    "N": 60,
+    "M": 70,
+    "L": 291,
+    "class_load_mean": 0.12361111111111112,
+    "class_load_cv": 0.84068674171912,
+    "class_load_max": 0.3333333333333333,
+    "teacher_load": 0.3531746031746032,
+    "eligible_teachers_mean": 3,
+    "single_teacher_share": 0.0,
+    "duration_mean": 1.529209621993127,
+    "duration_cv": 0.3264078786882896,
+    "duration_hist": {
+      "1": 137,
+      "2": 154
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 291,
+      "optimum": 291,
+      "status": "BOUND_MET",
+      "best_known": 291,
+      "bound_source": "OPTIMAL",
+      "capacity_bound": 291,
+      "seconds": 0.83
+    }
+  }
+}

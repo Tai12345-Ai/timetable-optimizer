@@ -1,0 +1,47 @@
+{
+  "schema_version": 3,
+  "name": "B_tight_n20_short_s0",
+  "file": "B_tight_n20_short_s0.txt",
+  "sha256": "645b0a8775e90e2be0ffdc29203412020186df2282389b288b511e9b7aa1aac7",
+  "category": "B_exact",
+  "subfamily": "planted_tight",
+  "level": 3,
+  "split": "tune",
+  "uniform": false,
+  "config": {
+    "n": 20,
+    "group": 4,
+    "durations": "short",
+    "replicate": 0
+  },
+  "features": {
+    "T": 20,
+    "N": 20,
+    "M": 60,
+    "L": 600,
+    "class_load_mean": 1.0,
+    "class_load_cv": 0.0,
+    "class_load_max": 1.0,
+    "teacher_load": 1.0,
+    "eligible_teachers_mean": 4,
+    "single_teacher_share": 0.0,
+    "duration_mean": 2,
+    "duration_cv": 0.3651483716701107,
+    "duration_hist": {
+      "1": 160,
+      "2": 280,
+      "3": 160
+    }
+  },
+  "witness": "B_tight_n20_short_s0.solution.txt",
+  "reference": {
+    "session": {
+      "bound": 600,
+      "optimum": 600,
+      "status": "PLANTED_WITNESS",
+      "best_known": 600,
+      "capacity_bound": 600,
+      "seconds": 0.0
+    }
+  }
+}

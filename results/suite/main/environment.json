@@ -1,0 +1,19 @@
+{
+  "group": "main",
+  "python": "3.13.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "logical_cpus": 8,
+  "parallel_runs": 4,
+  "workers_per_solver": 1,
+  "seeds": 5,
+  "code_sha256": "fc0ef71e9a210e39b9b042d4a5371fec3e704e73042ddf6dc3d88a29f902ad05",
+  "hybrid_is": "HYB v3 (hybrid); HYB v2 kept as hybrid_v2",
+  "started": "2026-12-11 16:48:22",
+  "n_jobs_total": 8246,
+  "n_jobs_reused": 0,
+  "execution_order": "shuffled, random.Random(20261211)",
+  "ortools": "9.15.6755",
+  "finished": "2026-12-11 19:00:41",
+  "invalid_runs": 0
+}

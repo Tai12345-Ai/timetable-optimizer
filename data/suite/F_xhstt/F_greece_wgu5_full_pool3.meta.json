@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "name": "F_greece_wgu5_full_pool3",
+  "file": "F_greece_wgu5_full_pool3.txt",
+  "sha256": "93d34911297526544643c051b4874f74b6215dff001b6e362f000c8cdf32d381",
+  "category": "F_xhstt",
+  "subfamily": "real_school",
+  "level": 3,
+  "split": "ood",
+  "uniform": true,
+  "source": {
+    "schema_version": 2,
+    "source": "derived_from_XHSTT-2014",
+    "family": "real_full_pool3",
+    "name": "greece_wgu5_full_pool3",
+    "T": 18,
+    "N": 6,
+    "M": 84,
+    "L": 360,
+    "features": {
+      "class_load_mean": 1.0,
+      "class_load_max": 1.0,
+      "teacher_demand_ratio": 0.3333333333333333,
+      "eligible_teachers_mean": 3.0,
+      "single_teacher_subjects": 0,
+      "duration_hist": {
+        "1": 84
+      }
+    },
+    "xhstt_id": "WesternGreeceUniversityInstance5_XHSTT-v2014",
+    "variant": "full_pool3",
+    "derived_from_XHSTT_not_official": true,
+    "changes": [
+      "soft constraints, spread rules, unavailability and rooms dropped",
+      "original week replaced by the Topic 8 week of 60 periods",
+      "each event kept as one contiguous block",
+      "lessons repeated until class or teacher reaches 60 periods",
+      "teacher groups of three are INVENTED to create teacher choice"
+    ],
+    "known_optimum": null,
+    "source_archive": "XHSTT ALL_INSTANCES (version 16 Nov 2022)"
+  },
+  "xhstt_file": "GreeceWesternGreeceUniversityInstance5.xml",
+  "features": {
+    "T": 18,
+    "N": 6,
+    "M": 84,
+    "L": 360,
+    "class_load_mean": 1.0,
+    "class_load_cv": 0.0,
+    "class_load_max": 1.0,
+    "teacher_load": 0.3333333333333333,
+    "eligible_teachers_mean": 3,
+    "single_teacher_share": 0.0,
+    "duration_mean": 1,
+    "duration_cv": 0.0,
+    "duration_hist": {
+      "1": 360
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 360,
+      "optimum": 360,
+      "status": "EXACT_FLOW",
+      "best_known": 360,
+      "capacity_bound": 360,
+      "seconds": 0.01
+    }
+  }
+}

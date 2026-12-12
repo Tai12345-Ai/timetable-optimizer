@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "name": "E_h3_L_flex_short_s0",
+  "file": "E_h3_L_flex_short_s0.txt",
+  "sha256": "7557ee60f630ec2141b9a6d59c2bc80d98c5ef53e5c55324399aad87f25ccac4",
+  "category": "E_hard",
+  "subfamily": "extreme_factor",
+  "level": 4,
+  "split": "test",
+  "uniform": false,
+  "config": {
+    "size": "L",
+    "rho": 1.6,
+    "tau": 1.5,
+    "eligibility": "flex",
+    "durations": "short",
+    "spread": "hetero",
+    "replicate": 0
+  },
+  "features": {
+    "T": 43,
+    "N": 40,
+    "M": 100,
+    "L": 2561,
+    "class_load_mean": 1.6016666666666666,
+    "class_load_cv": 0.2875738427369789,
+    "class_load_max": 2.3833333333333333,
+    "teacher_load": 1.489922480620155,
+    "eligible_teachers_mean": 4.54,
+    "single_teacher_share": 0.0,
+    "duration_mean": 1.5009761811792268,
+    "duration_cv": 0.41218225900877015,
+    "duration_hist": {
+      "1": 1448,
+      "2": 943,
+      "3": 170
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 1894,
+      "optimum": null,
+      "status": "BOUND",
+      "best_known": 1843,
+      "bound_source": "FEASIBLE",
+      "capacity_bound": 1894,
+      "seconds": 11.55
+    }
+  }
+}

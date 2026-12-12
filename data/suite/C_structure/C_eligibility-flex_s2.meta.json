@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "name": "C_eligibility-flex_s2",
+  "file": "C_eligibility-flex_s2.txt",
+  "sha256": "fa3ce268922ae7b181df26e7202d7fe2c1d010c78a9a203e77f44f4fb0993745",
+  "category": "C_structure",
+  "subfamily": "ladder_eligibility",
+  "level": 1,
+  "split": "test",
+  "uniform": false,
+  "config": {
+    "size": "M",
+    "rho": 1.0,
+    "tau": 1.0,
+    "eligibility": "flex",
+    "durations": "mixed",
+    "spread": "uniform",
+    "replicate": 2
+  },
+  "ladder": "eligibility",
+  "features": {
+    "T": 25,
+    "N": 25,
+    "M": 100,
+    "L": 424,
+    "class_load_mean": 1.0126666666666666,
+    "class_load_cv": 0.08304852108333431,
+    "class_load_max": 1.15,
+    "teacher_load": 1.0126666666666666,
+    "eligible_teachers_mean": 4.2727272727272725,
+    "single_teacher_share": 0.0,
+    "duration_mean": 3.582547169811321,
+    "duration_cv": 0.3630097592627262,
+    "duration_hist": {
+      "1": 12,
+      "2": 93,
+      "3": 95,
+      "4": 122,
+      "5": 64,
+      "6": 38
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 391,
+      "optimum": null,
+      "status": "BOUND",
+      "best_known": 374,
+      "bound_source": "OPTIMAL",
+      "capacity_bound": 406,
+      "seconds": 7.96
+    }
+  }
+}

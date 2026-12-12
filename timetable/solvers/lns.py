@@ -170,9 +170,10 @@ def solve(instance: Instance, time_limit: float = 10.0, seed: int = 0,
     if initial is None and budget > 0:
         seed_began = perf_counter()
         from timetable.solvers.greedy import solve as greedy_solve
-        seed_budget = min(max(0.03, budget * 0.15), max(0.0, deadline - perf_counter()))
+        # Whole Greedy portfolio by default (see cp_sat.py).
         initial = greedy_solve(instance, time_limit=max(0.0, deadline - perf_counter()),
-                               seed=seed, policy=policy, portfolio_time=seed_budget)
+                               seed=seed, policy=policy,
+                               portfolio_time=kwargs.get("seed_portfolio_time"))
         _merge_seed_trace(trace, initial, seed_began - began)
     initial_assignments = dict(initial.assignments if isinstance(initial, Solution) else initial or {})
     current = Schedule(instance, policy, initial_assignments)
@@ -189,14 +190,18 @@ def solve(instance: Instance, time_limit: float = 10.0, seed: int = 0,
     max_cap = max(2, int(kwargs.get("max_requests", 80)))
     max_iterations = int(kwargs.get("max_iterations", 10_000))
     base_fraction = min(0.8, max(0.01, float(kwargs.get("destroy_fraction", 0.12))))
-    repair_budget = max(0.01, float(kwargs.get("repair_time", 0.45)))
+    # CP repair time limit: 9 % of the budget (0.45 s at 5 s) unless given.
+    repair_budget = max(0.01, float(kwargs.get("repair_time", 0.09 * budget)))
     exhausted_cache: set[tuple] = set()
     owners = _OwnerIndex(current)
     termination = "time_limit"
+    # Largest seen excess of a repair's wall time over its CP time limit (model
+    # building is outside that limit); no repair starts unless it fits.
+    overhead = 0.0
 
     while iterations < max_iterations and len(best) < upper:
         remaining = deadline - perf_counter()
-        if remaining < 0.02:
+        if remaining < 0.02 + overhead:
             break
         unscheduled = [rid for rid in viable if rid not in current.assignments]
         if not unscheduled:
@@ -217,10 +222,11 @@ def solve(instance: Instance, time_limit: float = 10.0, seed: int = 0,
             cache_skips += 1
             stalled += 1
             continue
-        remaining = deadline - perf_counter()
+        remaining = deadline - perf_counter() - overhead
         if remaining <= 0:
             break
         allowance = min(repair_budget * (0.55 if cur_max < max_cap * 0.6 else 1.0), remaining)
+        repair_began = perf_counter()
         use_diversify = (iterations % 4 == 3)
         candidate = cp_repair(
             instance, time_limit=allowance, seed=rng.randrange(2_147_483_647),
@@ -229,6 +235,7 @@ def solve(instance: Instance, time_limit: float = 10.0, seed: int = 0,
             require_improvement=not use_diversify and len(movable) < len(viable),
             max_intervals=int(kwargs.get("max_intervals", 200_000)),
         )
+        overhead = max(overhead, perf_counter() - repair_began - allowance)
         iterations += 1
         attempts[operator] += 1
         statuses[candidate.status] += 1

@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "name": "E_h1_XL_scarce_bimodal_s0",
+  "file": "E_h1_XL_scarce_bimodal_s0.txt",
+  "sha256": "0bf62398d9bb69be30c69b20aa59afa45956fbfbc2e1f31a8d8dfe42ee039ede",
+  "category": "E_hard",
+  "subfamily": "extreme_factor",
+  "level": 4,
+  "split": "test",
+  "uniform": false,
+  "config": {
+    "size": "XL",
+    "rho": 1.6,
+    "tau": 2.5,
+    "eligibility": "scarce",
+    "durations": "bimodal",
+    "spread": "hetero",
+    "replicate": 0
+  },
+  "features": {
+    "T": 35,
+    "N": 55,
+    "M": 100,
+    "L": 1353,
+    "class_load_mean": 1.6121212121212123,
+    "class_load_cv": 0.284902512205131,
+    "class_load_max": 2.4,
+    "teacher_load": 2.533333333333333,
+    "eligible_teachers_mean": 1.76,
+    "single_teacher_share": 0.51,
+    "duration_mean": 3.9320029563932004,
+    "duration_cv": 0.5871613024099679,
+    "duration_hist": {
+      "1": 429,
+      "2": 135,
+      "5": 113,
+      "6": 676
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 685,
+      "optimum": null,
+      "status": "BOUND",
+      "best_known": 626,
+      "bound_source": "FEASIBLE",
+      "capacity_bound": 816,
+      "seconds": 11.63
+    }
+  }
+}

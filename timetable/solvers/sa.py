@@ -11,6 +11,7 @@ import random
 import time
 
 from timetable.core import Instance, Schedule, Solution
+from timetable.solvers import _budget as budget
 from timetable.solvers.greedy import (
     _choose_placement, _dirty_pool, _fill, _prepare, _record, _result,
 )
@@ -32,11 +33,13 @@ def solve(instance: Instance, time_limit: float = 5.0, seed: int = 0,
     rng = random.Random(seed)
     ctx = _prepare(instance, policy)
     trace = [{"time": 0.0, "objective": 0, "phase": "empty"}]
-    initialization_end = min(deadline, started + min(1.0, seconds * 0.25))
+    initialization_end = min(deadline, started + budget.share(seconds, budget.INIT))
     current = _initial_schedule(ctx, initialization_end, started, trace, hard_deadline=deadline)
     best = current.copy()
     initial_probability = min(0.99, max(0.02, float(kwargs.get("initial_acceptance", 0.70))))
     final_probability = min(initial_probability, max(0.0001, float(kwargs.get("final_acceptance", 0.01))))
+    # Move mix: ``remove_share`` pure removals, 20 % relocations, rest destroy/repair.
+    remove_share = min(0.6, max(0.0, float(kwargs.get("remove_share", 0.15))))
     initial_temperature = -1.0 / math.log(initial_probability)
     final_temperature = -1.0 / math.log(final_probability)
     search_started = time.perf_counter()
@@ -57,8 +60,8 @@ def solve(instance: Instance, time_limit: float = 5.0, seed: int = 0,
         move_kind = "destroy_repair"
         removed_c: int | None = None
         removed_t: int | None = None
-        step_deadline = min(deadline, now + 0.15)
-        if move < 0.15 and candidate.assignments:
+        step_deadline = min(deadline, now + budget.share(seconds, budget.MOVE))
+        if move < remove_share and candidate.assignments:
             # A genuine downhill move lets the chain leave a maximal partial
             # timetable. Later repair can fill the released capacity differently.
             move_kind = "remove"
@@ -67,7 +70,7 @@ def solve(instance: Instance, time_limit: float = 5.0, seed: int = 0,
             removed_c = ctx.instance.requests[rid].class_id
             removed_t = prev.teacher if prev is not None else None
             proposal_counts["remove"] += 1
-        elif move < 0.35 and candidate.assignments:
+        elif move < remove_share + 0.20 and candidate.assignments:
             move_kind = "relocate"
             rid = rng.choice(list(candidate.assignments))
             previous = candidate.remove(rid)
@@ -140,6 +143,7 @@ def solve(instance: Instance, time_limit: float = 5.0, seed: int = 0,
                     "last_temperature": last_temperature,
                     "temperature_calibration_loss": 1,
                     "initial_acceptance_probability": initial_probability,
+                    "remove_share": remove_share,
                     "final_acceptance_probability": final_probability,
                     "feasible_states_only": True,
                     "initialization_included_in_budget": True})

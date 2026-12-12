@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "name": "C_eligibility-single_s1",
+  "file": "C_eligibility-single_s1.txt",
+  "sha256": "0cb7d48415148b010353d22e74c8dad6e3d21acd70030fcede34c18383a7c605",
+  "category": "C_structure",
+  "subfamily": "ladder_eligibility",
+  "level": 4,
+  "split": "test",
+  "uniform": false,
+  "config": {
+    "size": "M",
+    "rho": 1.0,
+    "tau": 1.0,
+    "eligibility": "single",
+    "durations": "mixed",
+    "spread": "uniform",
+    "replicate": 1
+  },
+  "ladder": "eligibility",
+  "features": {
+    "T": 25,
+    "N": 25,
+    "M": 100,
+    "L": 469,
+    "class_load_mean": 1.0093333333333334,
+    "class_load_cv": 0.09117320153828788,
+    "class_load_max": 1.1833333333333333,
+    "teacher_load": 1.0093333333333334,
+    "eligible_teachers_mean": 1,
+    "single_teacher_share": 1.0,
+    "duration_mean": 3.228144989339019,
+    "duration_cv": 0.441018513442151,
+    "duration_hist": {
+      "1": 48,
+      "2": 111,
+      "3": 132,
+      "4": 85,
+      "5": 50,
+      "6": 43
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 392,
+      "optimum": null,
+      "status": "BOUND",
+      "best_known": 366,
+      "bound_source": "OPTIMAL",
+      "capacity_bound": 453,
+      "seconds": 0.36
+    }
+  }
+}

@@ -39,6 +39,13 @@ CATALOG = {
         "description": "Official high-school timetabling archive without solutions",
         "expected_instance_count_from_landing_page": 25,
     },
+    "ALL_INSTANCES": {
+        "url": f"{BASE}/ALL_INSTANCES.zip",
+        "landing_page": f"{BASE}/",
+        "description": "Official archive of the latest version of every contributed instance "
+                       "(version 16 Nov 2022, 12 countries, 48 datasets per the archives table)",
+        "expected_instance_count_from_landing_page": 48,
+    },
 }
 MAX_ARCHIVE_BYTES = 64 * 1024 * 1024
 MAX_MEMBER_BYTES = 64 * 1024 * 1024

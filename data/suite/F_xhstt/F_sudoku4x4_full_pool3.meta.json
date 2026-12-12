@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "name": "F_sudoku4x4_full_pool3",
+  "file": "F_sudoku4x4_full_pool3.txt",
+  "sha256": "d9468550bed44020e246f51283cbbf851a164889c441dc3b053c32cd6e894cd1",
+  "category": "F_xhstt",
+  "subfamily": "artificial",
+  "level": 2,
+  "split": "ood",
+  "uniform": true,
+  "source": {
+    "schema_version": 2,
+    "source": "derived_from_XHSTT-2014",
+    "family": "real_full_pool3",
+    "name": "sudoku4x4_full_pool3",
+    "T": 4,
+    "N": 4,
+    "M": 60,
+    "L": 240,
+    "features": {
+      "class_load_mean": 1.0,
+      "class_load_max": 1.0,
+      "teacher_demand_ratio": 1.0,
+      "eligible_teachers_mean": 2.5,
+      "single_teacher_subjects": 15,
+      "duration_hist": {
+        "1": 60
+      }
+    },
+    "xhstt_id": "ArtificialSudoku4x4_XHSTT2014A",
+    "variant": "full_pool3",
+    "derived_from_XHSTT_not_official": true,
+    "changes": [
+      "soft constraints, spread rules, unavailability and rooms dropped",
+      "original week replaced by the Topic 8 week of 60 periods",
+      "each event kept as one contiguous block",
+      "lessons repeated until class or teacher reaches 60 periods",
+      "teacher groups of three are INVENTED to create teacher choice"
+    ],
+    "known_optimum": null,
+    "source_archive": "XHSTT ALL_INSTANCES (version 16 Nov 2022)"
+  },
+  "xhstt_file": "ArtificialSudoku4x4.xml",
+  "features": {
+    "T": 4,
+    "N": 4,
+    "M": 60,
+    "L": 240,
+    "class_load_mean": 1.0,
+    "class_load_cv": 0.0,
+    "class_load_max": 1.0,
+    "teacher_load": 1.0,
+    "eligible_teachers_mean": 2.5,
+    "single_teacher_share": 0.25,
+    "duration_mean": 1,
+    "duration_cv": 0.0,
+    "duration_hist": {
+      "1": 240
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 240,
+      "optimum": 240,
+      "status": "EXACT_FLOW",
+      "best_known": 240,
+      "capacity_bound": 240,
+      "seconds": 0.0
+    }
+  }
+}

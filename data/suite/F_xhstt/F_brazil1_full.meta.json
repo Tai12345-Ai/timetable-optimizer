@@ -1,0 +1,77 @@
+{
+  "schema_version": 3,
+  "name": "F_brazil1_full",
+  "file": "F_brazil1_full.txt",
+  "sha256": "cf2d47be72042d2690add2fec20c94ad39e0576478586354147eb344d6a0cd36",
+  "category": "F_xhstt",
+  "subfamily": "real_school",
+  "level": 1,
+  "split": "ood",
+  "uniform": false,
+  "source": {
+    "schema_version": 2,
+    "source": "derived_from_XHSTT-2014",
+    "family": "real_full",
+    "name": "brazil1_full",
+    "T": 8,
+    "N": 3,
+    "M": 21,
+    "L": 51,
+    "features": {
+      "class_load_mean": 0.9944444444444444,
+      "class_load_max": 1.0,
+      "teacher_demand_ratio": 0.3729166666666667,
+      "eligible_teachers_mean": 1.0,
+      "single_teacher_subjects": 21,
+      "duration_hist": {
+        "2": 3,
+        "3": 9,
+        "4": 2,
+        "5": 7
+      }
+    },
+    "xhstt_id": "BrazilInstance1_XHSTT-v2014",
+    "variant": "full",
+    "derived_from_XHSTT_not_official": true,
+    "changes": [
+      "soft constraints, spread rules, unavailability and rooms dropped",
+      "original week replaced by the Topic 8 week of 60 periods",
+      "each event kept as one contiguous block",
+      "lessons repeated until class or teacher reaches 60 periods"
+    ],
+    "known_optimum": null,
+    "source_archive": "XHSTT ALL_INSTANCES (version 16 Nov 2022)"
+  },
+  "xhstt_file": "BrazilInstance1.xml",
+  "features": {
+    "T": 8,
+    "N": 3,
+    "M": 21,
+    "L": 51,
+    "class_load_mean": 0.9944444444444444,
+    "class_load_cv": 0.007900634426665335,
+    "class_load_max": 1.0,
+    "teacher_load": 0.3729166666666667,
+    "eligible_teachers_mean": 1,
+    "single_teacher_share": 1.0,
+    "duration_mean": 3.5098039215686274,
+    "duration_cv": 0.30053581354888864,
+    "duration_hist": {
+      "2": 8,
+      "3": 23,
+      "4": 6,
+      "5": 14
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 48,
+      "optimum": 48,
+      "status": "CP_SAT_OPTIMAL",
+      "best_known": 48,
+      "bound_source": "OPTIMAL",
+      "capacity_bound": 51,
+      "seconds": 0.11
+    }
+  }
+}

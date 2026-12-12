@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "name": "C_rho-16_s1",
+  "file": "C_rho-16_s1.txt",
+  "sha256": "546510a240bb67805023bf6d7d41fb289dda44c2ff8ea52326b84c09910f421b",
+  "category": "C_structure",
+  "subfamily": "ladder_rho",
+  "level": 4,
+  "split": "test",
+  "uniform": false,
+  "config": {
+    "size": "M",
+    "rho": 1.6,
+    "tau": 1.0,
+    "eligibility": "normal",
+    "durations": "mixed",
+    "spread": "uniform",
+    "replicate": 1
+  },
+  "ladder": "rho",
+  "features": {
+    "T": 40,
+    "N": 25,
+    "M": 100,
+    "L": 701,
+    "class_load_mean": 1.6099999999999999,
+    "class_load_cv": 0.08546487553022897,
+    "class_load_max": 1.8333333333333333,
+    "teacher_load": 1.00625,
+    "eligible_teachers_mean": 2.07,
+    "single_teacher_share": 0.28,
+    "duration_mean": 3.4450784593437946,
+    "duration_cv": 0.4320624759250724,
+    "duration_hist": {
+      "1": 92,
+      "2": 90,
+      "3": 181,
+      "4": 166,
+      "5": 96,
+      "6": 76
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 507,
+      "optimum": null,
+      "status": "BOUND",
+      "best_known": 484,
+      "bound_source": "OPTIMAL",
+      "capacity_bound": 519,
+      "seconds": 10.52
+    }
+  }
+}

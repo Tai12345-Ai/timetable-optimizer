@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "name": "F_finland_college_native_pool3",
+  "file": "F_finland_college_native_pool3.txt",
+  "sha256": "c2923d9dc110a33b7fd432a03ad92dcc6397982e1d02c74fba3db46345f3d6e4",
+  "category": "F_xhstt",
+  "subfamily": "real_school",
+  "level": 3,
+  "split": "ood",
+  "uniform": false,
+  "source": {
+    "schema_version": 2,
+    "source": "derived_from_XHSTT-2014",
+    "family": "real_native_pool3",
+    "name": "finland_college_native_pool3",
+    "T": 44,
+    "N": 31,
+    "M": 75,
+    "L": 354,
+    "features": {
+      "class_load_mean": 0.4220430107526882,
+      "class_load_max": 0.6666666666666666,
+      "teacher_demand_ratio": 0.2973484848484848,
+      "eligible_teachers_mean": 2.9466666666666668,
+      "single_teacher_subjects": 0,
+      "duration_hist": {
+        "1": 5,
+        "2": 44,
+        "3": 26
+      }
+    },
+    "xhstt_id": "FI-PB-98",
+    "variant": "native_pool3",
+    "derived_from_XHSTT_not_official": true,
+    "changes": [
+      "soft constraints, spread rules, unavailability and rooms dropped",
+      "original week replaced by the Topic 8 week of 60 periods",
+      "each event kept as one contiguous block",
+      "teacher groups of three are INVENTED to create teacher choice",
+      "events with joint classes, several teachers or no class dropped: kept 354 of 387"
+    ],
+    "known_optimum": null,
+    "source_archive": "XHSTT ALL_INSTANCES (version 16 Nov 2022)"
+  },
+  "xhstt_file": "FinlandCollege.xml",
+  "features": {
+    "T": 44,
+    "N": 31,
+    "M": 75,
+    "L": 354,
+    "class_load_mean": 0.4220430107526882,
+    "class_load_cv": 0.316780223384258,
+    "class_load_max": 0.6666666666666666,
+    "teacher_load": 0.29734848484848486,
+    "eligible_teachers_mean": 2.9466666666666668,
+    "single_teacher_share": 0.0,
+    "duration_mean": 2.2175141242937855,
+    "duration_cv": 0.21999893043529353,
+    "duration_hist": {
+      "1": 12,
+      "2": 253,
+      "3": 89
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 354,
+      "optimum": 354,
+      "status": "BOUND_MET",
+      "best_known": 354,
+      "bound_source": "OPTIMAL",
+      "capacity_bound": 354,
+      "seconds": 1.03
+    }
+  }
+}
