@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "name": "C_eligibility-scarce_s0",
+  "file": "C_eligibility-scarce_s0.txt",
+  "sha256": "aa2137f370b63d043e638681f607d061b439f3921826b580b06cc4ef47f429c2",
+  "category": "C_structure",
+  "subfamily": "ladder_eligibility",
+  "level": 3,
+  "split": "tune",
+  "uniform": false,
+  "config": {
+    "size": "M",
+    "rho": 1.0,
+    "tau": 1.0,
+    "eligibility": "scarce",
+    "durations": "mixed",
+    "spread": "uniform",
+    "replicate": 0
+  },
+  "ladder": "eligibility",
+  "features": {
+    "T": 25,
+    "N": 25,
+    "M": 100,
+    "L": 455,
+    "class_load_mean": 1.006,
+    "class_load_cv": 0.08510866050017322,
+    "class_load_max": 1.15,
+    "teacher_load": 1.006,
+    "eligible_teachers_mean": 1.5257731958762886,
+    "single_teacher_share": 0.6288659793814433,
+    "duration_mean": 3.3164835164835167,
+    "duration_cv": 0.4515515068881204,
+    "duration_hist": {
+      "1": 59,
+      "2": 98,
+      "3": 77,
+      "4": 129,
+      "5": 45,
+      "6": 47
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 298,
+      "optimum": null,
+      "status": "BOUND",
+      "best_known": 290,
+      "bound_source": "OPTIMAL",
+      "capacity_bound": 440,
+      "seconds": 1.86
+    }
+  }
+}

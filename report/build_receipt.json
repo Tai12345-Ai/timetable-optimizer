@@ -1,16 +1,17 @@
 {
-  "report": "report/bao_cao_chu_de_8.docx",
+  "report": "report/topic8_timetabling_report.docx",
   "total_solver_runs": {
     "v1": 462,
     "v2": 3110,
     "real": 810,
     "ablation": 192,
-    "all": 4574
+    "all": 20676,
+    "suite": 16102
   },
-  "experiment": "results/main",
+  "experiment": "results/legacy/set1/main",
   "n_runs": 360,
   "n_instances": 60,
-  "test_count": 120,
+  "test_count": 194,
   "aggregation": "mean seeds per instance/method then equal-weight mean instances",
   "csv_sha256": "2e8a135d807728c4bd115a1d38fb40d593388bd71c06a321974a36b58e023291",
   "code_sha256": "05424da9fbb20c911d3d899fa58eba18f08a3a59902d65e258ec1d64464e0041",
@@ -113,5 +114,5 @@
       }
     }
   },
-  "build_source": "scripts/build_report.py"
+  "build_source": "scripts/report/build_report.py"
 }

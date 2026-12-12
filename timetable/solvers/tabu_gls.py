@@ -27,6 +27,7 @@ from timetable.solvers.greedy import (
     _Context, _augment_teacher_insert, _build_teacher_owners, _dirty_pool,
     _fill, _free_starts, _order_ids, _prepare, _record, _result,
 )
+from timetable.solvers import _budget as budget
 from timetable.solvers.ils import _initial_schedule
 
 
@@ -296,6 +297,9 @@ def _oscillation_episode(
     max_steps: int = 240,
     req_pen: list[int] | None = None,
     lam: float = 0.35,
+    tenure: tuple[int, int] = (5, 12),
+    gls: bool = True,
+    trades: bool = True,
 ) -> tuple[str, int | None, set[int], set[int]]:
     """Run one Strategic Oscillation + Tabu-GLS episode attempting to insert ``r_target``.
 
@@ -363,7 +367,7 @@ def _oscillation_episode(
             break
         # If a strong duration-shrinking trade was already found and clashes are
         # stalled, commit the trade early rather than burning remaining steps.
-        if best_trade is not None and (
+        if trades and best_trade is not None and (
             (best_trade[0] >= 2 and steps_since_best >= 22)
             or steps_since_best >= 36
         ):
@@ -371,7 +375,7 @@ def _oscillation_episode(
 
         # 1) Check for duration-shrinking trade without prematurely abandoning K+1.
         cur_clashes = state.total_clashes
-        for r_other in list(state.conflicting_rids):
+        for r_other in (list(state.conflicting_rids) if trades else ()):
             if r_other == r_target:
                 continue
             saving = requests[r_other].duration - target_dur
@@ -556,7 +560,8 @@ def _oscillation_episode(
                     break
 
         if best_move is None:
-            _gls_update(state, class_pen, teacher_pen, req_pen)
+            if gls:
+                _gls_update(state, class_pen, teacher_pen, req_pen)
             no_improve = 0
             continue
 
@@ -567,7 +572,7 @@ def _oscillation_episode(
             record_orig(rid)
             state.remove(rid)
             state.place(rid, t_new, s_new)
-            tabu_until[(rid, old_a.teacher, old_a.start)] = step + rng.randint(5, 12)
+            tabu_until[(rid, old_a.teacher, old_a.start)] = step + rng.randint(*tenure)
         else:
             rid1, t1n, s1n, a1, rid2, t2n, s2n, a2 = payload
             record_orig(rid1)
@@ -576,9 +581,9 @@ def _oscillation_episode(
             state.remove(rid2)
             state.place(rid1, t1n, s1n)
             state.place(rid2, t2n, s2n)
-            tenure = rng.randint(5, 12)
-            tabu_until[(rid1, a1.teacher, a1.start)] = step + tenure
-            tabu_until[(rid2, a2.teacher, a2.start)] = step + tenure
+            held = rng.randint(*tenure)
+            tabu_until[(rid1, a1.teacher, a1.start)] = step + held
+            tabu_until[(rid2, a2.teacher, a2.start)] = step + held
 
         if state.total_clashes < best_ep_clashes:
             best_ep_clashes = state.total_clashes
@@ -591,7 +596,8 @@ def _oscillation_episode(
             no_improve += 1
             steps_since_best += 1
             if no_improve >= 3:
-                _gls_update(state, class_pen, teacher_pen, req_pen)
+                if gls:
+                    _gls_update(state, class_pen, teacher_pen, req_pen)
                 no_improve = 0
 
     if state.total_clashes == 0:
@@ -627,6 +633,53 @@ def _sync_state_to_schedule(state: _ConflictState, sched: Schedule) -> None:
     for rid, a in sched.assignments.items():
         if rid not in state.assignments:
             state.place(rid, a.teacher, a.start)
+
+
+def _pick_target(missing: list[int], ctx: _Context, rng: random.Random, fails) -> int:
+    """Unscheduled request to force in next.
+
+    Candidates: the 10 shortest and 10 scarcest plus 8 random others (all of
+    them when at most 24 are missing). Weight ``(1 + fails/2) / (d^1.5 sqrt|E|)``
+    favours short requests with few teachers and ones that failed before.
+    """
+    requests = ctx.instance.requests
+    if len(missing) <= 24:
+        cand = missing
+    else:
+        by_scarcity = _order_ids(missing, ctx, "scarcity")[:10]
+        by_short = _order_ids(missing, ctx, "shortest")[:10]
+        top = list(dict.fromkeys([*by_short, *by_scarcity]))
+        top_set = set(top)
+        rest = [rid for rid in missing if rid not in top_set]
+        cand = top + rng.sample(rest, min(8, len(rest)))
+    weights = [
+        (1.0 + 0.5 * fails[rid]) / ((requests[rid].duration ** 1.5) * (len(requests[rid].eligible_teachers) ** 0.5))
+        for rid in cand
+    ]
+    return rng.choices(cand, weights=weights, k=1)[0]
+
+
+def _trade_repair(state: _ConflictState, ctx: _Context, dirty_c: set[int], dirty_t: set[int],
+                  deadline: float, on_count=None) -> int:
+    """After a duration trade, refill the freed room; returns the number of requests added."""
+    if deadline <= time.perf_counter():
+        return 0
+    sched = state.to_schedule()
+    pool = _dirty_pool(sched, ctx, dirty_c, dirty_t)
+    added = _fill(sched, pool, ctx, deadline, strategy="shortest", on_count=on_count)
+    if time.perf_counter() < deadline and len(sched.assignments) < ctx.upper_bound:
+        left = _order_ids(_dirty_pool(sched, ctx, dirty_c, dirty_t), ctx, "shortest")[:6]
+        if left:
+            owners = _build_teacher_owners(sched)
+            for q in left:
+                if time.perf_counter() >= deadline:
+                    break
+                if _augment_teacher_insert(sched, q, ctx, max_depth=5,
+                                           deadline=deadline, teacher_owners=owners):
+                    added += 1
+    if added > 0:
+        _sync_state_to_schedule(state, sched)
+    return added
 
 
 def _penalty_perturb_and_repair(
@@ -713,12 +766,12 @@ def solve(instance: Instance, time_limit: float = 5.0, seed: int = 0,
     ctx = _prepare(instance, policy)
     trace = [{"time": 0.0, "objective": 0, "phase": "empty"}]
 
-    init_end = min(deadline, started + min(1.0, seconds * 0.22))
+    init_end = min(deadline, started + budget.share(seconds, budget.INIT))
     current_sched = _initial_schedule(ctx, init_end, started, trace, hard_deadline=deadline)
 
     # Quick initial bipartite teacher augmentation pass before oscillation.
     if time.perf_counter() < deadline and len(current_sched.assignments) < ctx.upper_bound:
-        aug_end = min(deadline, time.perf_counter() + min(0.30, seconds * 0.12))
+        aug_end = min(deadline, time.perf_counter() + budget.share(seconds, budget.AUGMENT))
         missing = _order_ids(
             [rid for rid in ctx.valid_ids if rid not in current_sched.assignments],
             ctx, "scarcity",
@@ -737,7 +790,12 @@ def solve(instance: Instance, time_limit: float = 5.0, seed: int = 0,
 
     req_pen = [0] * instance.n_requests
     breakout = [0] * instance.n_requests
-    max_steps = max(50, int(kwargs.get("max_steps", 240)))
+    # 120 (was 240): P5 sensitivity on the TUNE split (results/suite_tune/sens), Holm p=1.5e-5,
+    # worst-case instance better in B, C and D. HYB v3 keeps 240 (its operator was not tested).
+    max_steps = max(50, int(kwargs.get("max_steps", 120)))
+    episode_options = {"lam": float(kwargs.get("lam", 0.35)),
+                       "tenure": tuple(kwargs.get("tenure", (5, 12))),
+                       "gls": bool(kwargs.get("gls", True)), "trades": bool(kwargs.get("trades", True))}
     episodes = improvements = trades = perturbations = restarts = 0
     consec_fails = 0
     stagnant_perturbs = 0
@@ -746,30 +804,12 @@ def solve(instance: Instance, time_limit: float = 5.0, seed: int = 0,
         missing = [rid for rid in ctx.valid_ids if rid not in state.assignments]
         if not missing:
             break
-        # Pick r_target prioritizing shortest / scarce / high-breakout requests.
-        requests = instance.requests
-        if len(missing) <= 24:
-            cand = missing
-        else:
-            # Mix shortest-first (strong on overloaded instances) and scarcity-first (tight).
-            by_scarcity = _order_ids(missing, ctx, "scarcity")[:10]
-            by_short = _order_ids(missing, ctx, "shortest")[:10]
-            top = list(dict.fromkeys([*by_short, *by_scarcity]))
-            top_set = set(top)
-            rest = [rid for rid in missing if rid not in top_set]
-            cand = top + rng.sample(rest, min(8, len(rest)))
-        weights = [
-            (1.0 + 0.5 * breakout[rid]) / ((requests[rid].duration ** 1.5) * (len(requests[rid].eligible_teachers) ** 0.5))
-            for rid in cand
-        ]
-        r_target = rng.choices(cand, weights=weights, k=1)[0]
-
-        ep_budget = min(0.25, max(0.02, seconds * 0.08))
-        ep_deadline = min(deadline, time.perf_counter() + ep_budget)
+        r_target = _pick_target(missing, ctx, rng, breakout)
+        ep_deadline = min(deadline, time.perf_counter() + budget.share(seconds, budget.STEP))
         episodes += 1
         outcome, dropped, dirty_c, dirty_t = _oscillation_episode(
             state, ctx, r_target, rng, ep_deadline,
-            max_steps=max_steps, req_pen=req_pen,
+            max_steps=max_steps, req_pen=req_pen, **episode_options,
         )
 
         if outcome == "improved":
@@ -783,24 +823,10 @@ def solve(instance: Instance, time_limit: float = 5.0, seed: int = 0,
             trades += 1
             consec_fails = 0
             # Volume decreased while keeping K; try dirty fill & augment immediately.
-            repair_end = min(deadline, time.perf_counter() + 0.05)
+            repair_end = min(deadline, time.perf_counter() + budget.share(seconds, budget.REPAIR))
             if repair_end > time.perf_counter():
-                sched = state.to_schedule()
-                pool = _dirty_pool(sched, ctx, dirty_c, dirty_t)
-                added = _fill(sched, pool, ctx, repair_end, strategy="shortest",
+                _trade_repair(state, ctx, dirty_c, dirty_t, repair_end,
                               on_count=lambda k: _record(trace, started, k, "tabu_trade_fill"))
-                if time.perf_counter() < repair_end and len(sched.assignments) < ctx.upper_bound:
-                    left = _order_ids(_dirty_pool(sched, ctx, dirty_c, dirty_t), ctx, "shortest")[:6]
-                    if left:
-                        owners = _build_teacher_owners(sched)
-                        for q in left:
-                            if time.perf_counter() >= repair_end:
-                                break
-                            if _augment_teacher_insert(sched, q, ctx, max_depth=5,
-                                                       deadline=repair_end, teacher_owners=owners):
-                                added += 1
-                if added > 0:
-                    _sync_state_to_schedule(state, sched)
                 if len(state.assignments) > len(best_assignments):
                     best_assignments = state.assignments.copy()
                     stagnant_perturbs = 0
@@ -820,7 +846,7 @@ def solve(instance: Instance, time_limit: float = 5.0, seed: int = 0,
                     stagnant_perturbs = 0
                 else:
                     p_size = min(30, max(3, 3 + stagnant_perturbs * 2 + len(state.assignments) // 160))
-                    p_end = min(deadline, time.perf_counter() + min(0.18, max(0.02, seconds * 0.06)))
+                    p_end = min(deadline, time.perf_counter() + budget.share(seconds, budget.PERTURB))
                     _penalty_perturb_and_repair(
                         state, ctx, rng, p_end, req_pen, breakout,
                         p_size, perturbations, started, trace,
@@ -838,8 +864,10 @@ def solve(instance: Instance, time_limit: float = 5.0, seed: int = 0,
         "perturbations": perturbations,
         "restarts": restarts,
         "max_steps_per_episode": max_steps,
-        "tabu_tenure_range": [5, 12],
-        "gls_enabled": True,
+        "tabu_tenure_range": list(episode_options["tenure"]),
+        "lambda": episode_options["lam"],
+        "gls_enabled": episode_options["gls"],
+        "duration_trades_enabled": episode_options["trades"],
         "strategic_oscillation": True,
         "initialization_included_in_budget": True,
     })

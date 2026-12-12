@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "name": "A_idle_teacher",
+  "file": "A_idle_teacher.txt",
+  "sha256": "dec84b2b077610aa9ee0f4837eb9273f363421f7992026763267c5679beb5183",
+  "category": "A_sanity",
+  "subfamily": "edge",
+  "level": 1,
+  "split": "sanity",
+  "uniform": false,
+  "note": "teacher 1 teaches nothing",
+  "features": {
+    "T": 3,
+    "N": 1,
+    "M": 2,
+    "L": 2,
+    "class_load_mean": 0.13333333333333333,
+    "class_load_cv": 0.0,
+    "class_load_max": 0.13333333333333333,
+    "teacher_load": 0.044444444444444446,
+    "eligible_teachers_mean": 1,
+    "single_teacher_share": 1.0,
+    "duration_mean": 4,
+    "duration_cv": 0.0,
+    "duration_hist": {
+      "4": 2
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 2,
+      "optimum": 2,
+      "status": "EXACT_FLOW",
+      "best_known": 2,
+      "capacity_bound": 2,
+      "seconds": 0.0
+    },
+    "day": {
+      "bound": 2,
+      "optimum": 2,
+      "status": "EXACT_FLOW",
+      "best_known": 2,
+      "capacity_bound": 2,
+      "seconds": 0.0
+    },
+    "week": {
+      "bound": 2,
+      "optimum": 2,
+      "status": "EXACT_FLOW",
+      "best_known": 2,
+      "capacity_bound": 2,
+      "seconds": 0.0
+    }
+  }
+}

@@ -1,0 +1,5 @@
+group,n,greedy,cp_sat,mip,ils,sa,lns,tabu_gls,memetic,hybrid
+durations=bimodal,8,3.20,2.87,3.20,0.97,1.60,1.81,1.40,1.39,1.06
+durations=long,8,4.02,3.62,4.02,0.74,1.33,1.99,1.99,1.19,0.87
+durations=mixed,8,3.80,3.19,3.80,1.36,1.29,2.21,2.19,1.65,1.12
+durations=short,8,2.76,2.76,2.76,1.07,0.86,2.22,2.19,1.78,1.15

@@ -1,0 +1,49 @@
+{
+  "schema_version": 3,
+  "name": "E_tight_n100_all_s0",
+  "file": "E_tight_n100_all_s0.txt",
+  "sha256": "ac21974f7fe029e6444a16ed8ee9648c564a645dbcde9d105f781551dfd886b7",
+  "category": "E_hard",
+  "subfamily": "extreme_planted",
+  "level": 4,
+  "split": "test",
+  "uniform": false,
+  "config": {
+    "n": 100,
+    "group": 20,
+    "durations": "all",
+    "replicate": 0
+  },
+  "features": {
+    "T": 100,
+    "N": 100,
+    "M": 80,
+    "L": 3500,
+    "class_load_mean": 1.0,
+    "class_load_cv": 0.0,
+    "class_load_max": 1.0,
+    "teacher_load": 1.0,
+    "eligible_teachers_mean": 20,
+    "single_teacher_share": 0.0,
+    "duration_mean": 1.7142857142857142,
+    "duration_cv": 0.6168918507773916,
+    "duration_hist": {
+      "1": 1900,
+      "2": 1100,
+      "3": 300,
+      "4": 100,
+      "6": 100
+    }
+  },
+  "witness": "E_tight_n100_all_s0.solution.txt",
+  "reference": {
+    "session": {
+      "bound": 3500,
+      "optimum": 3500,
+      "status": "PLANTED_WITNESS",
+      "best_known": 3500,
+      "capacity_bound": 3500,
+      "seconds": 0.01
+    }
+  }
+}

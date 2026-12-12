@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "name": "C_durations-long_s0",
+  "file": "C_durations-long_s0.txt",
+  "sha256": "1593f8bf173c51891d18b1971984cf3327d56486fc238ffb8a4908d2b8b5fc39",
+  "category": "C_structure",
+  "subfamily": "ladder_durations",
+  "level": 3,
+  "split": "tune",
+  "uniform": false,
+  "config": {
+    "size": "M",
+    "rho": 1.0,
+    "tau": 1.0,
+    "eligibility": "normal",
+    "durations": "long",
+    "spread": "uniform",
+    "replicate": 0
+  },
+  "ladder": "durations",
+  "features": {
+    "T": 25,
+    "N": 25,
+    "M": 100,
+    "L": 365,
+    "class_load_mean": 1.0153333333333334,
+    "class_load_cv": 0.0870977775379668,
+    "class_load_max": 1.1666666666666667,
+    "teacher_load": 1.0153333333333334,
+    "eligible_teachers_mean": 2.01010101010101,
+    "single_teacher_share": 0.30303030303030304,
+    "duration_mean": 4.1726027397260275,
+    "duration_cv": 0.40183418517228253,
+    "duration_hist": {
+      "1": 47,
+      "2": 18,
+      "3": 41,
+      "4": 88,
+      "5": 61,
+      "6": 110
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 328,
+      "optimum": null,
+      "status": "BOUND",
+      "best_known": 313,
+      "bound_source": "OPTIMAL",
+      "capacity_bound": 348,
+      "seconds": 22.47
+    }
+  }
+}

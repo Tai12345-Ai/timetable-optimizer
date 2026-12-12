@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "name": "F_brazil3_full",
+  "file": "F_brazil3_full.txt",
+  "sha256": "9fe6666cf6dca1c414f7a361ff22c25e5e2e920fe2fd53a14be4c36000442a31",
+  "category": "F_xhstt",
+  "subfamily": "real_school",
+  "level": 2,
+  "split": "ood",
+  "uniform": false,
+  "source": {
+    "schema_version": 2,
+    "source": "derived_from_XHSTT-2014",
+    "family": "real_full",
+    "name": "brazil3_full",
+    "T": 16,
+    "N": 8,
+    "M": 49,
+    "L": 174,
+    "features": {
+      "class_load_mean": 1.0,
+      "class_load_max": 1.0,
+      "teacher_demand_ratio": 0.5,
+      "eligible_teachers_mean": 1.0,
+      "single_teacher_subjects": 49,
+      "duration_hist": {
+        "1": 7,
+        "2": 13,
+        "3": 13,
+        "4": 2,
+        "5": 14
+      }
+    },
+    "xhstt_id": "BrazilInstance3_XHSTT-v2014",
+    "variant": "full",
+    "derived_from_XHSTT_not_official": true,
+    "changes": [
+      "soft constraints, spread rules, unavailability and rooms dropped",
+      "original week replaced by the Topic 8 week of 60 periods",
+      "each event kept as one contiguous block",
+      "lessons repeated until class or teacher reaches 60 periods"
+    ],
+    "known_optimum": null,
+    "source_archive": "XHSTT ALL_INSTANCES (version 16 Nov 2022)"
+  },
+  "xhstt_file": "BrazilInstance3.xml",
+  "features": {
+    "T": 16,
+    "N": 8,
+    "M": 49,
+    "L": 174,
+    "class_load_mean": 1.0,
+    "class_load_cv": 0.0,
+    "class_load_max": 1.0,
+    "teacher_load": 0.5,
+    "eligible_teachers_mean": 1,
+    "single_teacher_share": 1.0,
+    "duration_mean": 2.7586206896551726,
+    "duration_cv": 0.516952206043589,
+    "duration_hist": {
+      "1": 41,
+      "2": 42,
+      "3": 47,
+      "4": 6,
+      "5": 38
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 171,
+      "optimum": 171,
+      "status": "BOUND_MET",
+      "best_known": 171,
+      "bound_source": "OPTIMAL",
+      "capacity_bound": 174,
+      "seconds": 20.16
+    }
+  }
+}

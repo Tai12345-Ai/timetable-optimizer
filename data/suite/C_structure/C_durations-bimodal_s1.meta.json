@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "name": "C_durations-bimodal_s1",
+  "file": "C_durations-bimodal_s1.txt",
+  "sha256": "8c0f21836b2c3d4c978cd577c79bdbc4b14dfa54b016c97475c311ae1395f953",
+  "category": "C_structure",
+  "subfamily": "ladder_durations",
+  "level": 4,
+  "split": "test",
+  "uniform": false,
+  "config": {
+    "size": "M",
+    "rho": 1.0,
+    "tau": 1.0,
+    "eligibility": "normal",
+    "durations": "bimodal",
+    "spread": "uniform",
+    "replicate": 1
+  },
+  "ladder": "durations",
+  "features": {
+    "T": 25,
+    "N": 25,
+    "M": 100,
+    "L": 425,
+    "class_load_mean": 1.0086666666666668,
+    "class_load_cv": 0.08669639344153582,
+    "class_load_max": 1.15,
+    "teacher_load": 1.0086666666666666,
+    "eligible_teachers_mean": 1.9595959595959596,
+    "single_teacher_share": 0.3434343434343434,
+    "duration_mean": 3.56,
+    "duration_cv": 0.6389111987175695,
+    "duration_hist": {
+      "1": 157,
+      "2": 46,
+      "5": 68,
+      "6": 154
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 405,
+      "optimum": null,
+      "status": "BOUND",
+      "best_known": 362,
+      "bound_source": "OPTIMAL",
+      "capacity_bound": 408,
+      "seconds": 1.73
+    }
+  }
+}

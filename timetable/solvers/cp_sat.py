@@ -41,8 +41,8 @@ def solve(instance: Instance, time_limit: float = 10.0, seed: int = 0,
     Optional arguments:
       hint: a feasible Solution or assignment dictionary (a search hint only).
       warm_start: default True; an unrestricted solve without a provided hint
-        first completes one greedy order (within the total budget) and runs
-        further greedy orders only within min(1 s, 20% of the budget).
+        first runs the whole Greedy portfolio (the standalone Greedy result);
+        ``seed_portfolio_time`` (seconds) caps the orders after the first.
       movable: request IDs allowed to change. All hinted assignments outside
         this set are fixed; unassigned requests outside the set stay unassigned.
       fixed_assignments: additional assignments to keep fixed.
@@ -64,10 +64,13 @@ def solve(instance: Instance, time_limit: float = 10.0, seed: int = 0,
             and not kwargs.get("fixed_assignments") and budget > 0):
         seed_began = perf_counter()
         from timetable.solvers.greedy import solve as greedy_solve
-        seed_budget = min(1.0, 0.2 * budget, max(0.0, deadline - perf_counter()))
-        if seed_budget > 0:
+        # The hint is the standalone Greedy result (whole portfolio) unless
+        # ``seed_portfolio_time`` caps the extra orders, so a warm-started
+        # exact solver never starts below Greedy.
+        if deadline - perf_counter() > 0:
             provided_hint = greedy_solve(instance, time_limit=max(0.0, deadline - perf_counter()),
-                                         seed=seed, policy=policy, portfolio_time=seed_budget)
+                                         seed=seed, policy=policy,
+                                         portfolio_time=kwargs.get("seed_portfolio_time"))
             initialization = "greedy_hint"
             _merge_seed_trace(trace, provided_hint, seed_began - began)
         seed_wall_time = perf_counter() - seed_began
@@ -274,10 +277,27 @@ def solve(instance: Instance, time_limit: float = 10.0, seed: int = 0,
                 trace.append({"time": perf_counter() - began,
                               "objective": objective_value, "phase": "cp_search"})
 
-    status = solver.solve(model, Progress())
-    raw_status = solver.status_name(status)
-    info.update(solver_status=raw_status, branches=solver.num_branches,
-                conflicts=solver.num_conflicts, solver_wall_time=solver.wall_time)
+    solved = True
+    try:
+        status = solver.solve(model, Progress())
+    except IndexError as exc:
+        # OR-Tools 9.15 symmetry detection raises raw_hash_map::at on some LNS
+        # sub-models whose intervals are mostly fixed (reproduced: C_size-XL_s0,
+        # LNS max_requests=40, seed 1). The same model solves with symmetry off.
+        info["solver_exception"] = f"{type(exc).__name__}: {exc}"
+        solver.parameters.symmetry_level = 0
+        solver.parameters.max_time_in_seconds = max(0.01, deadline - perf_counter())
+        try:
+            status = solver.solve(model, Progress())
+        except IndexError:
+            status, solved = cp_model.UNKNOWN, False
+    if solved:
+        raw_status = solver.status_name(status)
+        info.update(solver_status=raw_status, branches=solver.num_branches,
+                    conflicts=solver.num_conflicts, solver_wall_time=solver.wall_time)
+    else:
+        raw_status = "UNKNOWN"
+        info.update(solver_status=raw_status)
     bound = global_upper
     if status in (cp_model.OPTIMAL, cp_model.FEASIBLE):
         candidate = dict(fixed)

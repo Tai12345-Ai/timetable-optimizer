@@ -40,8 +40,8 @@ def solve(instance: Instance, time_limit: float = 10.0, seed: int = 0,
         ``"expanded"`` (classic ``x[r,t,s]``).
       max_variables: safety guard on binary variables (default 250k).
       hint: feasible Solution or assignment dict.
-      warm_start: default True; completes one greedy order within total budget
-        and runs further orders within min(1 s, 20% of budget).
+      warm_start: default True; starts from the whole Greedy portfolio
+        (``seed_portfolio_time`` caps the orders after the first).
       backend: explicit MPSolver backend name (e.g. ``"SCIP"``, ``"CBC"``).
     """
     began = perf_counter()
@@ -57,10 +57,11 @@ def solve(instance: Instance, time_limit: float = 10.0, seed: int = 0,
     if hint is None and kwargs.get("warm_start", True) and budget > 0:
         seed_began = perf_counter()
         from timetable.solvers.greedy import solve as greedy_solve
-        seed_budget = min(1.0, 0.2 * budget, max(0.0, deadline - perf_counter()))
-        if seed_budget > 0:
+        # Whole Greedy portfolio by default (see cp_sat.py).
+        if deadline - perf_counter() > 0:
             hint = greedy_solve(instance, time_limit=max(0.0, deadline - perf_counter()),
-                                seed=seed, policy=policy, portfolio_time=seed_budget)
+                                seed=seed, policy=policy,
+                                portfolio_time=kwargs.get("seed_portfolio_time"))
             initialization = "greedy_hint"
             _merge_seed_trace(trace, hint, seed_began - began)
         seed_wall_time = perf_counter() - seed_began

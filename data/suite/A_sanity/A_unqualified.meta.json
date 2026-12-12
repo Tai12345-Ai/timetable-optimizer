@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "name": "A_unqualified",
+  "file": "A_unqualified.txt",
+  "sha256": "98b4f5a048dd14c198203b32a9c8dda003ecdeb18b8377cf53bd36f44591939b",
+  "category": "A_sanity",
+  "subfamily": "edge",
+  "level": 1,
+  "split": "sanity",
+  "uniform": false,
+  "note": "subject 3 has no teacher",
+  "features": {
+    "T": 2,
+    "N": 2,
+    "M": 3,
+    "L": 4,
+    "class_load_mean": 0.06666666666666667,
+    "class_load_cv": 0.0,
+    "class_load_max": 0.06666666666666667,
+    "teacher_load": 0.06666666666666667,
+    "eligible_teachers_mean": 1,
+    "single_teacher_share": 0.3333333333333333,
+    "duration_mean": 2,
+    "duration_cv": 0.0,
+    "duration_hist": {
+      "2": 4
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 3,
+      "optimum": 3,
+      "status": "EXACT_FLOW",
+      "best_known": 3,
+      "capacity_bound": 3,
+      "seconds": 0.0
+    },
+    "day": {
+      "bound": 3,
+      "optimum": 3,
+      "status": "EXACT_FLOW",
+      "best_known": 3,
+      "capacity_bound": 3,
+      "seconds": 0.0
+    },
+    "week": {
+      "bound": 3,
+      "optimum": 3,
+      "status": "EXACT_FLOW",
+      "best_known": 3,
+      "capacity_bound": 3,
+      "seconds": 0.0
+    }
+  }
+}

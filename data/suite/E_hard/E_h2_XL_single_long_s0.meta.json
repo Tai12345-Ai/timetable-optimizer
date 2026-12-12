@@ -1,0 +1,53 @@
+{
+  "schema_version": 3,
+  "name": "E_h2_XL_single_long_s0",
+  "file": "E_h2_XL_single_long_s0.txt",
+  "sha256": "cedeaaa45ba0ca51871c79e9006a9d199a81a8e8f3d1236c2ab2d01197a9e898",
+  "category": "E_hard",
+  "subfamily": "extreme_factor",
+  "level": 4,
+  "split": "test",
+  "uniform": false,
+  "config": {
+    "size": "XL",
+    "rho": 1.6,
+    "tau": 1.5,
+    "eligibility": "single",
+    "durations": "long",
+    "spread": "hetero",
+    "replicate": 0
+  },
+  "features": {
+    "T": 59,
+    "N": 55,
+    "M": 100,
+    "L": 1269,
+    "class_load_mean": 1.613939393939394,
+    "class_load_cv": 0.28431782295169056,
+    "class_load_max": 2.3833333333333333,
+    "teacher_load": 1.5045197740112994,
+    "eligible_teachers_mean": 1,
+    "single_teacher_share": 1.0,
+    "duration_mean": 4.197005516154452,
+    "duration_cv": 0.3779305608122573,
+    "duration_hist": {
+      "1": 128,
+      "2": 116,
+      "3": 75,
+      "4": 314,
+      "5": 331,
+      "6": 305
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 774,
+      "optimum": null,
+      "status": "BOUND",
+      "best_known": 679,
+      "bound_source": "OPTIMAL",
+      "capacity_bound": 892,
+      "seconds": 0.92
+    }
+  }
+}

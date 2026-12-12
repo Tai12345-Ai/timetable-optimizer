@@ -1,0 +1,1997 @@
+{
+  "dataset": "ALL_INSTANCES",
+  "url": "https://www.utwente.nl/en/eemcs/dmmp/hstt/archives/ALL_INSTANCES.zip",
+  "landing_page": "https://www.utwente.nl/en/eemcs/dmmp/hstt/archives/",
+  "description": "Official archive of the latest version of every contributed instance (version 16 Nov 2022, 12 countries, 48 datasets per the archives table)",
+  "expected_instance_count_from_landing_page": 48,
+  "attempted_at_utc": "2026-12-10T10:07:24.766331+00:00",
+  "archive_path": "archives/ALL_INSTANCES.zip",
+  "origin": "official_original",
+  "topic8_conversion": "NOT_ATTEMPTED",
+  "checksum_note": "SHA-256 is a locally observed receipt, not an upstream signed checksum.",
+  "final_url": "https://www.utwente.nl/en/eemcs/dmmp/hstt/archives/ALL_INSTANCES.zip",
+  "http_status": 200,
+  "content_type": "application/zip",
+  "etag": null,
+  "last_modified": "Tue, 08 Sep 2026 19:41:08 GMT",
+  "bytes": 2035430,
+  "sha256": "1d55957f1bea7f95f5d1aed89b9450b72e21dd2af64e1f718fafc0109b2b6e8e",
+  "status": "DOWNLOADED",
+  "downloaded_at_utc": "2026-12-10T10:07:27.916533+00:00",
+  "extraction_status": "EXTRACTED",
+  "extracted_path": "extracted/ALL_INSTANCES-1d55957f1bea",
+  "extracted_members": [
+    {
+      "path": "ArtificialAbramson15.xml",
+      "bytes": 467772,
+      "sha256": "0be027dd88a28e4334233321ace51b84f5ea5359bfd7adb0a893cf6aea599d3c"
+    },
+    {
+      "path": "ArtificialAll11.xml",
+      "bytes": 995253,
+      "sha256": "69b96976a5f56f1ce85b1ab0df7bf6fbc0cdcfaf977cec7f9fdbf7e90b405fcb"
+    },
+    {
+      "path": "ArtificialAll15.xml",
+      "bytes": 2900940,
+      "sha256": "051c64e6a85852d52fe7a647d83d45d55e895af007c174c4cc419c0da7d22592"
+    },
+    {
+      "path": "ArtificialORLibrary-hdtt4.xml",
+      "bytes": 69869,
+      "sha256": "cbeda11154f1a36e3f92619d0621058c1f97db28dc6f9ba93a5efe8cbf19d6ab"
+    },
+    {
+      "path": "ArtificialORLibrary-hdtt5.xml",
+      "bytes": 95693,
+      "sha256": "7a90274468e0405cb5b41c3a8b402eb25142713fe53ad8631a43277678677b6e"
+    },
+    {
+      "path": "ArtificialORLibrary-hdtt6.xml",
+      "bytes": 127141,
+      "sha256": "0b2c13e2f4346aeceec647005da0b8521f50bd433912bb5b4421df3aca64aa2b"
+    },
+    {
+      "path": "ArtificialORLibrary-hdtt7.xml",
+      "bytes": 152947,
+      "sha256": "ba7cbb1bcb1e8812e6cd682dfc9b32bde8a43c7a29c7aa70a3b25b427c2526c9"
+    },
+    {
+      "path": "ArtificialORLibrary-hdtt8.xml",
+      "bytes": 188624,
+      "sha256": "4057d19c5050dc2fc0aa80fe962605e120405cec7ce3558f2d129d881e22dc46"
+    },
+    {
+      "path": "ArtificialSudoku4x4.xml",
+      "bytes": 25036,
+      "sha256": "95737bce44ec9566611077b91e666e05f7dc0c4abf3f971512d97e82c2f18595"
+    },
+    {
+      "path": "AustraliaBGHS98.xml",
+      "bytes": 3068691,
+      "sha256": "b172c3dbcbede7ec280e520d6e7cd0fc29f067f6755daa395dfa93703ccbb722"
+    },
+    {
+      "path": "AustraliaSAHS96.xml",
+      "bytes": 2575806,
+      "sha256": "7cf3239c51955ed30b4404c81a2f650db10d71382e764f90db98ab0dd0980efe"
+    },
+    {
+      "path": "AustraliaTES99.xml",
+      "bytes": 1027795,
+      "sha256": "0fdfa5e2439ddc5523bb3a605a190d6d0e22f0ad5b303e428d9542e8ebc9c9f2"
+    },
+    {
+      "path": "BrazilInstance1.xml",
+      "bytes": 44307,
+      "sha256": "93c24e86e0103da2a8a313ea5ac3371fecc999de766a0c18f2eae6ba77ae226b"
+    },
+    {
+      "path": "BrazilInstance2.xml",
+      "bytes": 99642,
+      "sha256": "087f97646a3ea6b28c9c4ac342510b87be2e8ba2d3ac5667f316376c94fb5d50"
+    },
+    {
+      "path": "BrazilInstance3.xml",
+      "bytes": 119407,
+      "sha256": "16a4e4690ca93852264517386517bdd95385fcbda392d4be2b5a300a80f07bb0"
+    },
+    {
+      "path": "BrazilInstance4.xml",
+      "bytes": 207743,
+      "sha256": "8c247a90c021531489699819428784550b5cd1c2f966c444446b891a2aa3e8ae"
+    },
+    {
+      "path": "BrazilInstance5.xml",
+      "bytes": 241956,
+      "sha256": "a06e3d80aaea2837a4de7ed256c7084f26e5cc8077e6e29a757c34afa687db01"
+    },
+    {
+      "path": "BrazilInstance6.xml",
+      "bytes": 228165,
+      "sha256": "39132604fc77f7a3e05cacdcb0650dce06bf43e88a64941307e87e2a9520f5d3"
+    },
+    {
+      "path": "BrazilInstance7.xml",
+      "bytes": 407977,
+      "sha256": "46eb4ae42f84c7e6db41133ec40a792b51b822fd6a5ae55daf08d464db994023"
+    },
+    {
+      "path": "CzechVillageSchool.xml",
+      "bytes": 142945,
+      "sha256": "f665466ad965c44c36c833efe97293971e090d1e5ea4508c27f1756e92087f53"
+    },
+    {
+      "path": "DenmarkFalkonergaardensGymnasium2012.xml",
+      "bytes": 2567335,
+      "sha256": "d437956ee7583a94ba72d8c2456292e89aee8587b4f1f772a5fc0a1771e24650"
+    },
+    {
+      "path": "DenmarkHasserisGymnasium2012.xml",
+      "bytes": 3083984,
+      "sha256": "9abb1e9b7d46320036822217d00d25eb44456292774c10128999fe4e5921b746"
+    },
+    {
+      "path": "DenmarkVejenGymnasium2009.xml",
+      "bytes": 2015193,
+      "sha256": "6970f763b3777541c44a61d2c3524e2452f5ca29542c9df6391801faf0143133"
+    },
+    {
+      "path": "EnglandStPaul.xml",
+      "bytes": 2727144,
+      "sha256": "6fdd46da2e53765af74f9f21aaa57b65d573c8bddc7353bc2e86aef8682518c0"
+    },
+    {
+      "path": "FinlandArtificialSchool.xml",
+      "bytes": 200611,
+      "sha256": "9139dc09723c46d4a0e2a7bc92da35cd24cdadfb81ad35008ecd235821174cc5"
+    },
+    {
+      "path": "FinlandCollege.xml",
+      "bytes": 373701,
+      "sha256": "ee09710f78764ccc71f24f00ad3c1a010fd5e2a9b29aa30cddea49f1d8fa0212"
+    },
+    {
+      "path": "FinlandElementarySchool.xml",
+      "bytes": 365391,
+      "sha256": "675a8ff68436deb2cf3fcefb7ef3d124286f605b96f6ef0a89c4ad61a2d50bc1"
+    },
+    {
+      "path": "FinlandHighSchool.xml",
+      "bytes": 174859,
+      "sha256": "d0d882186f8aec2bae6ca6ba23469ad6e49f618695245c189dc5d24e1c1c97c6"
+    },
+    {
+      "path": "FinlandSecondarySchool.xml",
+      "bytes": 428294,
+      "sha256": "a694f3dd1847823ca16b03f44d8dc7bf8e58bc80f1e74b61754f7c2b5bf10a02"
+    },
+    {
+      "path": "FinlandSecondarySchool2.xml",
+      "bytes": 412461,
+      "sha256": "efd339724f4acb29d122645bf67f461bfc9c30c5c89f0aa5fdbe59002543fadc"
+    },
+    {
+      "path": "GreeceFirstHighSchoolAigio2010.xml",
+      "bytes": 418393,
+      "sha256": "eede57f69f416f8fdd1ca61bc808bd854d4889b06c798002f839a24cba67e5d1"
+    },
+    {
+      "path": "GreeceHighSchool1.xml",
+      "bytes": 372117,
+      "sha256": "43380b3fb1052ccca88cb0ba9980b7ba0ee79ed3b55cae9353eafc832bfe371f"
+    },
+    {
+      "path": "GreeceThirdHighSchoolPatras2010.xml",
+      "bytes": 313618,
+      "sha256": "834c2e30e040d83d155e137988fc21ee5241a0750d6d4989124b636a8071cdac"
+    },
+    {
+      "path": "GreeceThirdHighSchoolPreveza2008.xml",
+      "bytes": 298719,
+      "sha256": "0031bfb0b8a4c778c60c968d41c21022fdb73a70b3312bd7e9ffa304062301e0"
+    },
+    {
+      "path": "GreeceWesternGreeceUniversityInstance3.xml",
+      "bytes": 232788,
+      "sha256": "0f174f15134e507dd7f3d7594432d86009488e425fb8db528966600ebba98962"
+    },
+    {
+      "path": "GreeceWesternGreeceUniversityInstance4.xml",
+      "bytes": 330790,
+      "sha256": "dbf49d9af158fc56fe0ed75b6fd92122ddabc445405792fe7feb04a041118d39"
+    },
+    {
+      "path": "GreeceWesternGreeceUniversityInstance5.xml",
+      "bytes": 222080,
+      "sha256": "f3a90d200aef4dde1dad54e2f4085959638e857338a26c9ea3a6face90ab0d57"
+    },
+    {
+      "path": "ItalyInstance1.xml",
+      "bytes": 101976,
+      "sha256": "c712cfa8a78083305eb6f01e2b8dc3924bf3e81f49c1c4712ec630a216d9bbee"
+    },
+    {
+      "path": "ItalyInstance4.xml",
+      "bytes": 1097367,
+      "sha256": "c7ce8a17472f433f9cc0dd6a9ac9a1dfbdcc9c8ee5335cb9a9a62bf3beb220bf"
+    },
+    {
+      "path": "KosovaInstance1.xml",
+      "bytes": 1208183,
+      "sha256": "59aa4358d30fdd1db452ec9e71a6e939614f2c42090bc2e5f11136167377f840"
+    },
+    {
+      "path": "NetherlandsGEPRO.xml",
+      "bytes": 4452574,
+      "sha256": "5976f0fa42e493210ecfc392045bd6571c11f0a2a2b494f18a02b8aad4dc08c6"
+    },
+    {
+      "path": "NetherlandsKottenpark2003.xml",
+      "bytes": 4101402,
+      "sha256": "2c80192fe41ca910a25e1bbdb45eda3b4b2bb87713c39d95c0666285b0a13592"
+    },
+    {
+      "path": "NetherlandsKottenpark2005.xml",
+      "bytes": 3549383,
+      "sha256": "bf271666fc9026d104b717975ab3b102ef7112a98f0070a33978d7430ac0359c"
+    },
+    {
+      "path": "NetherlandsKottenpark2008.xml",
+      "bytes": 1107608,
+      "sha256": "5bd1466cc8b64d59a06b3ca1595661812c901f3b944a1c796e2089d25338cdb5"
+    },
+    {
+      "path": "NetherlandsKottenpark2009.xml",
+      "bytes": 2307414,
+      "sha256": "7200da87661442556b26d22b189c40ee41324fb59e9a337cb824234c084d1aea"
+    },
+    {
+      "path": "SouthAfricaLewitt2009.xml",
+      "bytes": 286248,
+      "sha256": "95c323ecd9bea49a30019a79681429ddfe61b16733e7e7cd10bc5534c8c90fa0"
+    },
+    {
+      "path": "SouthAfricaWoodlands2009.xml",
+      "bytes": 419574,
+      "sha256": "ef3824867d1f352c6779c83d447cdcd7f55806ecd550eff46de53fa6e1a79110"
+    },
+    {
+      "path": "SpainSchool.xml",
+      "bytes": 456911,
+      "sha256": "47a6430c566c15d26366b10bfe0915d4f0b00665a612515e8d58862d848f5ed6"
+    },
+    {
+      "path": "USAWestside2009.xml",
+      "bytes": 4448067,
+      "sha256": "44da4be9eaa4be1dc02ab6232cc5d97b25d31b25d441a0e9d7f3c519f1182fc1"
+    }
+  ],
+  "xml_inspection": [
+    {
+      "file": "ArtificialAbramson15.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "ArtificialAbramson15_XHSTT2014A",
+          "name": "Abramson15",
+          "times": 30,
+          "resources": 45,
+          "resource_types": {
+            "Class": 15,
+            "Room": 15,
+            "Teacher": 15
+          },
+          "events": 450,
+          "total_declared_duration": 450,
+          "events_with_duration_gt_1": 0,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 0,
+          "constraint_types": {
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1
+          },
+          "constraints_required_true": 2,
+          "constraints_other_or_missing_required": 0,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "ArtificialAll11.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "ArtificialAll11_XHSTT2014A",
+          "name": "All11",
+          "times": 121,
+          "resources": 33,
+          "resource_types": {
+            "Class": 11,
+            "Room": 11,
+            "Teacher": 11
+          },
+          "events": 1331,
+          "total_declared_duration": 1331,
+          "events_with_duration_gt_1": 0,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 0,
+          "constraint_types": {
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1
+          },
+          "constraints_required_true": 2,
+          "constraints_other_or_missing_required": 0,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "ArtificialAll15.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "ArtificialAll15_XHSTT2014A",
+          "name": "All15",
+          "times": 225,
+          "resources": 45,
+          "resource_types": {
+            "Class": 15,
+            "Room": 15,
+            "Teacher": 15
+          },
+          "events": 3375,
+          "total_declared_duration": 3375,
+          "events_with_duration_gt_1": 0,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 0,
+          "constraint_types": {
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1
+          },
+          "constraints_required_true": 2,
+          "constraints_other_or_missing_required": 0,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "ArtificialORLibrary-hdtt4.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "Artificialhdtt4_XHSTT2014A",
+          "name": "hdtt4",
+          "times": 30,
+          "resources": 12,
+          "resource_types": {
+            "Class": 4,
+            "Room": 4,
+            "Teacher": 4
+          },
+          "events": 59,
+          "total_declared_duration": 120,
+          "events_with_duration_gt_1": 34,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 0,
+          "constraint_types": {
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1
+          },
+          "constraints_required_true": 2,
+          "constraints_other_or_missing_required": 0,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "ArtificialORLibrary-hdtt5.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "Artificialhdtt5_XHSTT2014A",
+          "name": "hdtt5",
+          "times": 30,
+          "resources": 15,
+          "resource_types": {
+            "Class": 5,
+            "Room": 5,
+            "Teacher": 5
+          },
+          "events": 88,
+          "total_declared_duration": 150,
+          "events_with_duration_gt_1": 41,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 0,
+          "constraint_types": {
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1
+          },
+          "constraints_required_true": 2,
+          "constraints_other_or_missing_required": 0,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "ArtificialORLibrary-hdtt6.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "Artificialhdtt6_XHSTT2014A",
+          "name": "hdtt6",
+          "times": 30,
+          "resources": 18,
+          "resource_types": {
+            "Class": 6,
+            "Room": 6,
+            "Teacher": 6
+          },
+          "events": 125,
+          "total_declared_duration": 180,
+          "events_with_duration_gt_1": 43,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 0,
+          "constraint_types": {
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1
+          },
+          "constraints_required_true": 2,
+          "constraints_other_or_missing_required": 0,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "ArtificialORLibrary-hdtt7.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "Artificialhdtt7_XHSTT2014A",
+          "name": "hdtt7",
+          "times": 30,
+          "resources": 21,
+          "resource_types": {
+            "Class": 7,
+            "Room": 7,
+            "Teacher": 7
+          },
+          "events": 154,
+          "total_declared_duration": 210,
+          "events_with_duration_gt_1": 43,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 0,
+          "constraint_types": {
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1
+          },
+          "constraints_required_true": 2,
+          "constraints_other_or_missing_required": 0,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "ArtificialORLibrary-hdtt8.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "Artificialhdtt8_XHSTT2014A",
+          "name": "hdtt8",
+          "times": 30,
+          "resources": 24,
+          "resource_types": {
+            "Class": 8,
+            "Room": 8,
+            "Teacher": 8
+          },
+          "events": 197,
+          "total_declared_duration": 240,
+          "events_with_duration_gt_1": 39,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 0,
+          "constraint_types": {
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1
+          },
+          "constraints_required_true": 2,
+          "constraints_other_or_missing_required": 0,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "ArtificialSudoku4x4.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "ArtificialSudoku4x4_XHSTT2014A",
+          "name": "Sudoku4x4",
+          "times": 4,
+          "resources": 12,
+          "resource_types": {
+            "Class": 4,
+            "Room": 4,
+            "Teacher": 4
+          },
+          "events": 16,
+          "total_declared_duration": 16,
+          "events_with_duration_gt_1": 0,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 16,
+          "constraint_types": {
+            "AssignResourceConstraint": 4,
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "PreferResourcesConstraint": 4
+          },
+          "constraints_required_true": 10,
+          "constraints_other_or_missing_required": 0,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "AustraliaBGHS98.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "AU-BG-98",
+          "name": "BGHS98",
+          "times": 40,
+          "resources": 131,
+          "resource_types": {
+            "Class": 30,
+            "Room": 45,
+            "Teacher": 56
+          },
+          "events": 387,
+          "total_declared_duration": 1564,
+          "events_with_duration_gt_1": 370,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 666,
+          "constraint_types": {
+            "AssignResourceConstraint": 21,
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "AvoidSplitAssignmentsConstraint": 23,
+            "AvoidUnavailableTimesConstraint": 6,
+            "DistributeSplitEventsConstraint": 8,
+            "LimitBusyTimesConstraint": 3,
+            "LimitWorkloadConstraint": 11,
+            "LinkEventsConstraint": 1,
+            "PreferResourcesConstraint": 87,
+            "PreferTimesConstraint": 2,
+            "SplitEventsConstraint": 7,
+            "SpreadEventsConstraint": 1
+          },
+          "constraints_required_true": 166,
+          "constraints_other_or_missing_required": 6,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "AustraliaSAHS96.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "AU-SA-96",
+          "name": "SAHS96",
+          "times": 60,
+          "resources": 99,
+          "resource_types": {
+            "Class": 20,
+            "Room": 36,
+            "Teacher": 43
+          },
+          "events": 296,
+          "total_declared_duration": 1876,
+          "events_with_duration_gt_1": 286,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 231,
+          "constraint_types": {
+            "AssignResourceConstraint": 7,
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "AvoidSplitAssignmentsConstraint": 5,
+            "AvoidUnavailableTimesConstraint": 1,
+            "DistributeSplitEventsConstraint": 7,
+            "LimitBusyTimesConstraint": 1,
+            "LimitWorkloadConstraint": 7,
+            "LinkEventsConstraint": 1,
+            "PreferResourcesConstraint": 16,
+            "PreferTimesConstraint": 8,
+            "SplitEventsConstraint": 5,
+            "SpreadEventsConstraint": 1
+          },
+          "constraints_required_true": 54,
+          "constraints_other_or_missing_required": 7,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "AustraliaTES99.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "AU-TE-99",
+          "name": "TES99",
+          "times": 30,
+          "resources": 76,
+          "resource_types": {
+            "Class": 13,
+            "Room": 26,
+            "Teacher": 37
+          },
+          "events": 308,
+          "total_declared_duration": 806,
+          "events_with_duration_gt_1": 216,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 142,
+          "constraint_types": {
+            "AssignResourceConstraint": 2,
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "AvoidSplitAssignmentsConstraint": 1,
+            "AvoidUnavailableTimesConstraint": 2,
+            "DistributeSplitEventsConstraint": 3,
+            "LimitBusyTimesConstraint": 1,
+            "LimitWorkloadConstraint": 14,
+            "LinkEventsConstraint": 1,
+            "PreferResourcesConstraint": 20,
+            "SplitEventsConstraint": 3,
+            "SpreadEventsConstraint": 1
+          },
+          "constraints_required_true": 47,
+          "constraints_other_or_missing_required": 3,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "BrazilInstance1.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "BrazilInstance1_XHSTT-v2014",
+          "name": "BrazilInstance1",
+          "times": 25,
+          "resources": 11,
+          "resource_types": {
+            "Class": 3,
+            "Teacher": 8
+          },
+          "events": 21,
+          "total_declared_duration": 75,
+          "events_with_duration_gt_1": 21,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 0,
+          "constraint_types": {
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "AvoidUnavailableTimesConstraint": 8,
+            "ClusterBusyTimesConstraint": 2,
+            "DistributeSplitEventsConstraint": 2,
+            "LimitIdleTimesConstraint": 1,
+            "PreferTimesConstraint": 1,
+            "SplitEventsConstraint": 1,
+            "SpreadEventsConstraint": 1
+          },
+          "constraints_required_true": 13,
+          "constraints_other_or_missing_required": 5,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "BrazilInstance2.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "BR-SA-00",
+          "name": "BrazilInstance2",
+          "times": 25,
+          "resources": 20,
+          "resource_types": {
+            "Class": 6,
+            "Teacher": 14
+          },
+          "events": 63,
+          "total_declared_duration": 150,
+          "events_with_duration_gt_1": 54,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 0,
+          "constraint_types": {
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "AvoidUnavailableTimesConstraint": 3,
+            "ClusterBusyTimesConstraint": 4,
+            "DistributeSplitEventsConstraint": 2,
+            "LimitIdleTimesConstraint": 1,
+            "PreferTimesConstraint": 1,
+            "SplitEventsConstraint": 1,
+            "SpreadEventsConstraint": 1
+          },
+          "constraints_required_true": 8,
+          "constraints_other_or_missing_required": 7,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "BrazilInstance3.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "BrazilInstance3_XHSTT-v2014",
+          "name": "BrazilInstance3",
+          "times": 25,
+          "resources": 24,
+          "resource_types": {
+            "Class": 8,
+            "Teacher": 16
+          },
+          "events": 69,
+          "total_declared_duration": 200,
+          "events_with_duration_gt_1": 56,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 0,
+          "constraint_types": {
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "AvoidUnavailableTimesConstraint": 16,
+            "ClusterBusyTimesConstraint": 2,
+            "DistributeSplitEventsConstraint": 2,
+            "LimitIdleTimesConstraint": 1,
+            "PreferTimesConstraint": 1,
+            "SplitEventsConstraint": 1,
+            "SpreadEventsConstraint": 1
+          },
+          "constraints_required_true": 21,
+          "constraints_other_or_missing_required": 5,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "BrazilInstance4.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "BR-SM-00",
+          "name": "BrazilInstance4",
+          "times": 25,
+          "resources": 35,
+          "resource_types": {
+            "Class": 12,
+            "Teacher": 23
+          },
+          "events": 127,
+          "total_declared_duration": 300,
+          "events_with_duration_gt_1": 108,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 0,
+          "constraint_types": {
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "AvoidUnavailableTimesConstraint": 16,
+            "ClusterBusyTimesConstraint": 4,
+            "DistributeSplitEventsConstraint": 2,
+            "LimitIdleTimesConstraint": 1,
+            "PreferTimesConstraint": 1,
+            "SplitEventsConstraint": 1,
+            "SpreadEventsConstraint": 1
+          },
+          "constraints_required_true": 21,
+          "constraints_other_or_missing_required": 7,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "BrazilInstance5.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "BrazilInstance5_XHSTT-v2014",
+          "name": "BrazilInstance5",
+          "times": 25,
+          "resources": 44,
+          "resource_types": {
+            "Class": 13,
+            "Teacher": 31
+          },
+          "events": 119,
+          "total_declared_duration": 325,
+          "events_with_duration_gt_1": 108,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 0,
+          "constraint_types": {
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "ClusterBusyTimesConstraint": 31,
+            "DistributeSplitEventsConstraint": 4,
+            "LimitIdleTimesConstraint": 1,
+            "PreferTimesConstraint": 1,
+            "SplitEventsConstraint": 1,
+            "SpreadEventsConstraint": 1
+          },
+          "constraints_required_true": 5,
+          "constraints_other_or_missing_required": 36,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "BrazilInstance6.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "BR-SN-00",
+          "name": "BrazilInstance6",
+          "times": 25,
+          "resources": 44,
+          "resource_types": {
+            "Class": 14,
+            "Teacher": 30
+          },
+          "events": 140,
+          "total_declared_duration": 350,
+          "events_with_duration_gt_1": 122,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 0,
+          "constraint_types": {
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "AvoidUnavailableTimesConstraint": 2,
+            "ClusterBusyTimesConstraint": 4,
+            "DistributeSplitEventsConstraint": 2,
+            "LimitIdleTimesConstraint": 1,
+            "PreferTimesConstraint": 1,
+            "SplitEventsConstraint": 1,
+            "SpreadEventsConstraint": 1
+          },
+          "constraints_required_true": 7,
+          "constraints_other_or_missing_required": 7,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "BrazilInstance7.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "BrazilInstance7_XHSTT-v2014",
+          "name": "BrazilInstance7",
+          "times": 25,
+          "resources": 53,
+          "resource_types": {
+            "Class": 20,
+            "Teacher": 33
+          },
+          "events": 205,
+          "total_declared_duration": 500,
+          "events_with_duration_gt_1": 180,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 0,
+          "constraint_types": {
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "ClusterBusyTimesConstraint": 33,
+            "DistributeSplitEventsConstraint": 2,
+            "LimitIdleTimesConstraint": 1,
+            "PreferTimesConstraint": 1,
+            "SplitEventsConstraint": 1,
+            "SpreadEventsConstraint": 1
+          },
+          "constraints_required_true": 5,
+          "constraints_other_or_missing_required": 36,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "CzechVillageSchool.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "CzechVillageSchool",
+          "name": "Czech republic village school",
+          "times": 30,
+          "resources": 14,
+          "resource_types": {
+            "Class": 6,
+            "Teacher": 8
+          },
+          "events": 67,
+          "total_declared_duration": 68,
+          "events_with_duration_gt_1": 1,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 0,
+          "constraint_types": {
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "AvoidUnavailableTimesConstraint": 9,
+            "ClusterBusyTimesConstraint": 7,
+            "LimitBusyTimesConstraint": 14,
+            "LimitIdleTimesConstraint": 2,
+            "PreferTimesConstraint": 4,
+            "SplitEventsConstraint": 1,
+            "SpreadEventsConstraint": 2
+          },
+          "constraints_required_true": 23,
+          "constraints_other_or_missing_required": 18,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "DenmarkFalkonergaardensGymnasium2012.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "DK-FG-12",
+          "name": "FalkonG2012",
+          "times": 50,
+          "resources": 438,
+          "resource_types": {
+            "Room": 69,
+            "Student": 279,
+            "Teacher": 90
+          },
+          "events": 1077,
+          "total_declared_duration": 1077,
+          "events_with_duration_gt_1": 0,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 1077,
+          "constraint_types": {
+            "AssignResourceConstraint": 1,
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "AvoidUnavailableTimesConstraint": 5,
+            "ClusterBusyTimesConstraint": 3,
+            "LimitBusyTimesConstraint": 1,
+            "LimitIdleTimesConstraint": 2,
+            "PreferResourcesConstraint": 8,
+            "SpreadEventsConstraint": 8
+          },
+          "constraints_required_true": 18,
+          "constraints_other_or_missing_required": 12,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "DenmarkHasserisGymnasium2012.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "DK-HG-12",
+          "name": "HasserG2012",
+          "times": 50,
+          "resources": 694,
+          "resource_types": {
+            "Room": 71,
+            "Student": 523,
+            "Teacher": 100
+          },
+          "events": 1235,
+          "total_declared_duration": 1235,
+          "events_with_duration_gt_1": 0,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 1235,
+          "constraint_types": {
+            "AssignResourceConstraint": 1,
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "ClusterBusyTimesConstraint": 6,
+            "LimitBusyTimesConstraint": 1,
+            "LimitIdleTimesConstraint": 2,
+            "PreferResourcesConstraint": 15,
+            "SpreadEventsConstraint": 9
+          },
+          "constraints_required_true": 23,
+          "constraints_other_or_missing_required": 13,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "DenmarkVejenGymnasium2009.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "DK-VG-09",
+          "name": "VejenG2009",
+          "times": 60,
+          "resources": 262,
+          "resource_types": {
+            "Room": 53,
+            "Student": 163,
+            "Teacher": 46
+          },
+          "events": 918,
+          "total_declared_duration": 918,
+          "events_with_duration_gt_1": 0,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 918,
+          "constraint_types": {
+            "AssignResourceConstraint": 1,
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "ClusterBusyTimesConstraint": 2,
+            "LimitBusyTimesConstraint": 1,
+            "LimitIdleTimesConstraint": 2,
+            "PreferResourcesConstraint": 1,
+            "SpreadEventsConstraint": 12
+          },
+          "constraints_required_true": 5,
+          "constraints_other_or_missing_required": 16,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "EnglandStPaul.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "UK-SP-06",
+          "name": "StPaul",
+          "times": 25,
+          "resources": 202,
+          "resource_types": {
+            "Class": 67,
+            "Room": 67,
+            "Teacher": 68
+          },
+          "events": 1227,
+          "total_declared_duration": 1227,
+          "events_with_duration_gt_1": 0,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 1227,
+          "constraint_types": {
+            "AssignResourceConstraint": 1,
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "LimitIdleTimesConstraint": 2,
+            "LinkEventsConstraint": 1,
+            "SpreadEventsConstraint": 2
+          },
+          "constraints_required_true": 6,
+          "constraints_other_or_missing_required": 2,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "FinlandArtificialSchool.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "FinlandArtificialSchool_XHSTT-v2014",
+          "name": "FinlandArtificialSchool",
+          "times": 20,
+          "resources": 47,
+          "resource_types": {
+            "Class": 13,
+            "Room": 12,
+            "Teacher": 22
+          },
+          "events": 169,
+          "total_declared_duration": 200,
+          "events_with_duration_gt_1": 23,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 169,
+          "constraint_types": {
+            "AssignResourceConstraint": 3,
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "AvoidUnavailableTimesConstraint": 11,
+            "LimitBusyTimesConstraint": 20,
+            "LimitIdleTimesConstraint": 2,
+            "PreferResourcesConstraint": 3,
+            "PreferTimesConstraint": 3,
+            "SplitEventsConstraint": 1,
+            "SpreadEventsConstraint": 1
+          },
+          "constraints_required_true": 24,
+          "constraints_other_or_missing_required": 22,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "FinlandCollege.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "FI-PB-98",
+          "name": "FinlandCollege",
+          "times": 40,
+          "resources": 111,
+          "resource_types": {
+            "Class": 31,
+            "Room": 34,
+            "Teacher": 46
+          },
+          "events": 387,
+          "total_declared_duration": 854,
+          "events_with_duration_gt_1": 375,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 0,
+          "constraint_types": {
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "AvoidUnavailableTimesConstraint": 32,
+            "LimitBusyTimesConstraint": 10,
+            "LimitIdleTimesConstraint": 2,
+            "PreferTimesConstraint": 2,
+            "SplitEventsConstraint": 1,
+            "SpreadEventsConstraint": 1
+          },
+          "constraints_required_true": 38,
+          "constraints_other_or_missing_required": 12,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "FinlandElementarySchool.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "FinlandElementarySchool_XHSTT-v2014",
+          "name": "FinlandElementarySchool",
+          "times": 35,
+          "resources": 103,
+          "resource_types": {
+            "Class": 60,
+            "Room": 21,
+            "Teacher": 22
+          },
+          "events": 291,
+          "total_declared_duration": 445,
+          "events_with_duration_gt_1": 154,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 0,
+          "constraint_types": {
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "AvoidUnavailableTimesConstraint": 30,
+            "LimitBusyTimesConstraint": 30,
+            "PreferTimesConstraint": 1,
+            "SplitEventsConstraint": 1,
+            "SpreadEventsConstraint": 1
+          },
+          "constraints_required_true": 34,
+          "constraints_other_or_missing_required": 31,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "FinlandHighSchool.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "FI-WP-06",
+          "name": "FinlandHighSchool",
+          "times": 35,
+          "resources": 41,
+          "resource_types": {
+            "Class": 10,
+            "Room": 13,
+            "Teacher": 18
+          },
+          "events": 172,
+          "total_declared_duration": 297,
+          "events_with_duration_gt_1": 111,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 0,
+          "constraint_types": {
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "LimitBusyTimesConstraint": 23,
+            "LimitIdleTimesConstraint": 2,
+            "PreferTimesConstraint": 2,
+            "SplitEventsConstraint": 1,
+            "SpreadEventsConstraint": 1
+          },
+          "constraints_required_true": 6,
+          "constraints_other_or_missing_required": 25,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "FinlandSecondarySchool.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "FI-MP-06",
+          "name": "FinlandSecondarySchool",
+          "times": 35,
+          "resources": 64,
+          "resource_types": {
+            "Class": 14,
+            "Room": 25,
+            "Teacher": 25
+          },
+          "events": 280,
+          "total_declared_duration": 306,
+          "events_with_duration_gt_1": 26,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 0,
+          "constraint_types": {
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "AvoidUnavailableTimesConstraint": 76,
+            "LimitBusyTimesConstraint": 10,
+            "LimitIdleTimesConstraint": 2,
+            "PreferTimesConstraint": 1,
+            "SplitEventsConstraint": 1,
+            "SpreadEventsConstraint": 1
+          },
+          "constraints_required_true": 56,
+          "constraints_other_or_missing_required": 37,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "FinlandSecondarySchool2.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "FinlandSecondarySchool2_XHSTT-v2014",
+          "name": "FinlandSecondarySchool2",
+          "times": 40,
+          "resources": 79,
+          "resource_types": {
+            "Class": 36,
+            "Room": 21,
+            "Teacher": 22
+          },
+          "events": 469,
+          "total_declared_duration": 566,
+          "events_with_duration_gt_1": 80,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 0,
+          "constraint_types": {
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "LimitBusyTimesConstraint": 10,
+            "LimitIdleTimesConstraint": 2,
+            "PreferTimesConstraint": 2,
+            "SplitEventsConstraint": 1,
+            "SpreadEventsConstraint": 1
+          },
+          "constraints_required_true": 6,
+          "constraints_other_or_missing_required": 12,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "GreeceFirstHighSchoolAigio2010.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "GreeceFirstHighSchoolAigio2010_XHSTT-v2014",
+          "name": "Aigio 1st High School 2010-2011",
+          "times": 35,
+          "resources": 245,
+          "resource_types": {
+            "Class": 208,
+            "Teacher": 37
+          },
+          "events": 283,
+          "total_declared_duration": 532,
+          "events_with_duration_gt_1": 185,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 0,
+          "constraint_types": {
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 2,
+            "AvoidUnavailableTimesConstraint": 4,
+            "LimitBusyTimesConstraint": 37,
+            "LimitIdleTimesConstraint": 5,
+            "LinkEventsConstraint": 42,
+            "PreferTimesConstraint": 36,
+            "SplitEventsConstraint": 1,
+            "SpreadEventsConstraint": 1
+          },
+          "constraints_required_true": 51,
+          "constraints_other_or_missing_required": 78,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "GreeceHighSchool1.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "GR-H1-97",
+          "name": "GreeceHighSchool1",
+          "times": 35,
+          "resources": 95,
+          "resource_types": {
+            "Class": 66,
+            "Teacher": 29
+          },
+          "events": 372,
+          "total_declared_duration": 372,
+          "events_with_duration_gt_1": 0,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 0,
+          "constraint_types": {
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "AvoidUnavailableTimesConstraint": 5,
+            "LinkEventsConstraint": 1,
+            "SpreadEventsConstraint": 1
+          },
+          "constraints_required_true": 9,
+          "constraints_other_or_missing_required": 0,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "GreeceThirdHighSchoolPatras2010.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "GR-P3-10",
+          "name": "GreeceThirdHighSchoolPatras2010",
+          "times": 35,
+          "resources": 113,
+          "resource_types": {
+            "Class": 84,
+            "Teacher": 29
+          },
+          "events": 178,
+          "total_declared_duration": 340,
+          "events_with_duration_gt_1": 118,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 0,
+          "constraint_types": {
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 2,
+            "AvoidUnavailableTimesConstraint": 9,
+            "LimitBusyTimesConstraint": 29,
+            "LimitIdleTimesConstraint": 5,
+            "LinkEventsConstraint": 25,
+            "PreferTimesConstraint": 29,
+            "SplitEventsConstraint": 1,
+            "SpreadEventsConstraint": 1
+          },
+          "constraints_required_true": 39,
+          "constraints_other_or_missing_required": 63,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "GreeceThirdHighSchoolPreveza2008.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "GreeceThirdHighSchoolPreveza2008_XHSTT-v2014",
+          "name": "Preveza 3rd High School 2008-2009",
+          "times": 35,
+          "resources": 97,
+          "resource_types": {
+            "Class": 68,
+            "Teacher": 29
+          },
+          "events": 164,
+          "total_declared_duration": 340,
+          "events_with_duration_gt_1": 101,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 0,
+          "constraint_types": {
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 2,
+            "AvoidUnavailableTimesConstraint": 11,
+            "LimitBusyTimesConstraint": 29,
+            "LimitIdleTimesConstraint": 5,
+            "LinkEventsConstraint": 27,
+            "PreferTimesConstraint": 26,
+            "SplitEventsConstraint": 1,
+            "SpreadEventsConstraint": 1
+          },
+          "constraints_required_true": 43,
+          "constraints_other_or_missing_required": 60,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "GreeceWesternGreeceUniversityInstance3.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "WesternGreeceUniversityInstance3_XHSTT-v2014",
+          "name": "WesternGreeceUniversityInstance3",
+          "times": 35,
+          "resources": 25,
+          "resource_types": {
+            "Class": 6,
+            "Teacher": 19
+          },
+          "events": 210,
+          "total_declared_duration": 210,
+          "events_with_duration_gt_1": 0,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 0,
+          "constraint_types": {
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "AvoidUnavailableTimesConstraint": 8,
+            "LimitBusyTimesConstraint": 1,
+            "LimitIdleTimesConstraint": 2,
+            "SpreadEventsConstraint": 25
+          },
+          "constraints_required_true": 12,
+          "constraints_other_or_missing_required": 26,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "GreeceWesternGreeceUniversityInstance4.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "GR-PA-08",
+          "name": "WesternGreeceUniversityInstance4",
+          "times": 35,
+          "resources": 31,
+          "resource_types": {
+            "Class": 12,
+            "Teacher": 19
+          },
+          "events": 262,
+          "total_declared_duration": 262,
+          "events_with_duration_gt_1": 0,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 0,
+          "constraint_types": {
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "AvoidUnavailableTimesConstraint": 6,
+            "LimitBusyTimesConstraint": 1,
+            "LimitIdleTimesConstraint": 2,
+            "LinkEventsConstraint": 31,
+            "SpreadEventsConstraint": 22
+          },
+          "constraints_required_true": 41,
+          "constraints_other_or_missing_required": 23,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "GreeceWesternGreeceUniversityInstance5.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "WesternGreeceUniversityInstance5_XHSTT-v2014",
+          "name": "WesternGreeceUniversityInstance5",
+          "times": 35,
+          "resources": 24,
+          "resource_types": {
+            "Class": 6,
+            "Teacher": 18
+          },
+          "events": 184,
+          "total_declared_duration": 184,
+          "events_with_duration_gt_1": 0,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 0,
+          "constraint_types": {
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "AvoidUnavailableTimesConstraint": 10,
+            "LimitBusyTimesConstraint": 1,
+            "LimitIdleTimesConstraint": 2,
+            "SpreadEventsConstraint": 26
+          },
+          "constraints_required_true": 14,
+          "constraints_other_or_missing_required": 27,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "ItalyInstance1.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "ItalyInstance1_XHSTT-v2014",
+          "name": "ItalyInstance1",
+          "times": 36,
+          "resources": 16,
+          "resource_types": {
+            "Class": 3,
+            "Teacher": 13
+          },
+          "events": 42,
+          "total_declared_duration": 133,
+          "events_with_duration_gt_1": 38,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 0,
+          "constraint_types": {
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "AvoidUnavailableTimesConstraint": 11,
+            "LimitBusyTimesConstraint": 5,
+            "LimitIdleTimesConstraint": 1,
+            "LinkEventsConstraint": 1,
+            "PreferTimesConstraint": 1,
+            "SplitEventsConstraint": 1,
+            "SpreadEventsConstraint": 4
+          },
+          "constraints_required_true": 16,
+          "constraints_other_or_missing_required": 10,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "ItalyInstance4.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "IT-I4-96",
+          "name": "Italy_Instance4",
+          "times": 36,
+          "resources": 99,
+          "resource_types": {
+            "Class": 38,
+            "Teacher": 61
+          },
+          "events": 748,
+          "total_declared_duration": 1101,
+          "events_with_duration_gt_1": 233,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 0,
+          "constraint_types": {
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "AvoidUnavailableTimesConstraint": 61,
+            "ClusterBusyTimesConstraint": 1,
+            "LimitBusyTimesConstraint": 1,
+            "LimitIdleTimesConstraint": 2,
+            "PreferTimesConstraint": 3,
+            "SplitEventsConstraint": 1,
+            "SpreadEventsConstraint": 2
+          },
+          "constraints_required_true": 67,
+          "constraints_other_or_missing_required": 6,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "KosovaInstance1.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "KS-PR-11",
+          "name": "KosovaInstance1",
+          "times": 62,
+          "resources": 164,
+          "resource_types": {
+            "Class": 63,
+            "Teacher": 101
+          },
+          "events": 809,
+          "total_declared_duration": 1912,
+          "events_with_duration_gt_1": 743,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 0,
+          "constraint_types": {
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "AvoidUnavailableTimesConstraint": 2,
+            "DistributeSplitEventsConstraint": 1,
+            "LimitBusyTimesConstraint": 3,
+            "LimitIdleTimesConstraint": 3,
+            "PreferTimesConstraint": 1,
+            "SplitEventsConstraint": 1,
+            "SpreadEventsConstraint": 2
+          },
+          "constraints_required_true": 11,
+          "constraints_other_or_missing_required": 4,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "NetherlandsGEPRO.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "GEPRO_XHSTT-v2014",
+          "name": "GEPRO",
+          "times": 44,
+          "resources": 1102,
+          "resource_types": {
+            "Class": 44,
+            "Room": 80,
+            "Student": 846,
+            "Teacher": 132
+          },
+          "events": 2675,
+          "total_declared_duration": 2675,
+          "events_with_duration_gt_1": 0,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 0,
+          "constraint_types": {
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "AvoidUnavailableTimesConstraint": 2,
+            "ClusterBusyTimesConstraint": 4,
+            "LimitBusyTimesConstraint": 26,
+            "LimitIdleTimesConstraint": 2,
+            "LinkEventsConstraint": 1,
+            "PreferTimesConstraint": 1,
+            "SplitEventsConstraint": 1,
+            "SpreadEventsConstraint": 2
+          },
+          "constraints_required_true": 7,
+          "constraints_other_or_missing_required": 34,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "NetherlandsKottenpark2003.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "NL-KP-03",
+          "name": "Kottenpark2003",
+          "times": 38,
+          "resources": 587,
+          "resource_types": {
+            "Class": 18,
+            "Room": 41,
+            "Student": 453,
+            "Teacher": 75
+          },
+          "events": 1156,
+          "total_declared_duration": 1203,
+          "events_with_duration_gt_1": 47,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 806,
+          "constraint_types": {
+            "AssignResourceConstraint": 2,
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "AvoidUnavailableTimesConstraint": 3,
+            "ClusterBusyTimesConstraint": 3,
+            "LimitBusyTimesConstraint": 20,
+            "LimitIdleTimesConstraint": 17,
+            "LinkEventsConstraint": 1,
+            "PreferResourcesConstraint": 2,
+            "PreferTimesConstraint": 1,
+            "SplitEventsConstraint": 1,
+            "SpreadEventsConstraint": 1
+          },
+          "constraints_required_true": 12,
+          "constraints_other_or_missing_required": 41,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "NetherlandsKottenpark2005.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "NL-KP-05",
+          "name": "Kottenpark2005",
+          "times": 37,
+          "resources": 644,
+          "resource_types": {
+            "Class": 26,
+            "Room": 42,
+            "Student": 498,
+            "Teacher": 78
+          },
+          "events": 1235,
+          "total_declared_duration": 1272,
+          "events_with_duration_gt_1": 37,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 1224,
+          "constraint_types": {
+            "AssignResourceConstraint": 2,
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "AvoidUnavailableTimesConstraint": 45,
+            "ClusterBusyTimesConstraint": 2,
+            "LimitBusyTimesConstraint": 20,
+            "LimitIdleTimesConstraint": 7,
+            "LinkEventsConstraint": 1,
+            "PreferResourcesConstraint": 2,
+            "PreferTimesConstraint": 1,
+            "SplitEventsConstraint": 1,
+            "SpreadEventsConstraint": 1
+          },
+          "constraints_required_true": 54,
+          "constraints_other_or_missing_required": 30,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "NetherlandsKottenpark2008.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "Kottenpark2008_XHSTT-v2014",
+          "name": "Kottenpark2008",
+          "times": 40,
+          "resources": 126,
+          "resource_types": {
+            "Class": 34,
+            "Room": 11,
+            "Teacher": 81
+          },
+          "events": 1027,
+          "total_declared_duration": 1095,
+          "events_with_duration_gt_1": 68,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 198,
+          "constraint_types": {
+            "AssignResourceConstraint": 8,
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "AvoidUnavailableTimesConstraint": 108,
+            "ClusterBusyTimesConstraint": 3,
+            "LimitIdleTimesConstraint": 21,
+            "LinkEventsConstraint": 1,
+            "OrderEventsConstraint": 1,
+            "PreferResourcesConstraint": 8,
+            "PreferTimesConstraint": 2,
+            "SplitEventsConstraint": 1,
+            "SpreadEventsConstraint": 3
+          },
+          "constraints_required_true": 132,
+          "constraints_other_or_missing_required": 26,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "NetherlandsKottenpark2009.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "NL-KP-09",
+          "name": "Kottenpark2009",
+          "times": 38,
+          "resources": 194,
+          "resource_types": {
+            "Class": 48,
+            "Room": 53,
+            "Teacher": 93
+          },
+          "events": 1148,
+          "total_declared_duration": 1274,
+          "events_with_duration_gt_1": 126,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 1167,
+          "constraint_types": {
+            "AssignResourceConstraint": 7,
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "AvoidUnavailableTimesConstraint": 64,
+            "ClusterBusyTimesConstraint": 3,
+            "LimitIdleTimesConstraint": 7,
+            "LinkEventsConstraint": 1,
+            "PreferResourcesConstraint": 7,
+            "PreferTimesConstraint": 1,
+            "SplitEventsConstraint": 1,
+            "SpreadEventsConstraint": 1
+          },
+          "constraints_required_true": 83,
+          "constraints_other_or_missing_required": 11,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "SouthAfricaLewitt2009.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "ZA-LW-09",
+          "name": "Lewitt2009",
+          "times": 148,
+          "resources": 37,
+          "resource_types": {
+            "Class": 16,
+            "Room": 2,
+            "Teacher": 19
+          },
+          "events": 185,
+          "total_declared_duration": 838,
+          "events_with_duration_gt_1": 175,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 0,
+          "constraint_types": {
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "LinkEventsConstraint": 18,
+            "PreferTimesConstraint": 7,
+            "SplitEventsConstraint": 3
+          },
+          "constraints_required_true": 5,
+          "constraints_other_or_missing_required": 25,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "SouthAfricaWoodlands2009.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "ZA-WD-09",
+          "name": "Woodlands2009",
+          "times": 42,
+          "resources": 70,
+          "resource_types": {
+            "Class": 30,
+            "Teacher": 40
+          },
+          "events": 278,
+          "total_declared_duration": 1353,
+          "events_with_duration_gt_1": 249,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 0,
+          "constraint_types": {
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "AvoidUnavailableTimesConstraint": 1,
+            "LinkEventsConstraint": 19,
+            "PreferTimesConstraint": 2,
+            "SpreadEventsConstraint": 3
+          },
+          "constraints_required_true": 5,
+          "constraints_other_or_missing_required": 22,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "SpainSchool.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "ES-SS-08",
+          "name": "Spanish school",
+          "times": 35,
+          "resources": 91,
+          "resource_types": {
+            "Class": 21,
+            "Room": 4,
+            "Teacher": 66
+          },
+          "events": 225,
+          "total_declared_duration": 439,
+          "events_with_duration_gt_1": 145,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 34,
+          "constraint_types": {
+            "AssignResourceConstraint": 2,
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "AvoidUnavailableTimesConstraint": 55,
+            "ClusterBusyTimesConstraint": 6,
+            "LimitBusyTimesConstraint": 1,
+            "PreferResourcesConstraint": 2,
+            "SplitEventsConstraint": 1,
+            "SpreadEventsConstraint": 10
+          },
+          "constraints_required_true": 62,
+          "constraints_other_or_missing_required": 17,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    },
+    {
+      "file": "USAWestside2009.xml",
+      "status": "INSPECTED",
+      "instances": [
+        {
+          "instance_id": "US-WS-09",
+          "name": "WHS09",
+          "times": 100,
+          "resources": 242,
+          "resource_types": {
+            "Room": 108,
+            "Teacher": 134
+          },
+          "events": 628,
+          "total_declared_duration": 6354,
+          "events_with_duration_gt_1": 623,
+          "events_with_missing_or_invalid_duration": 0,
+          "unresolved_resource_roles": 628,
+          "constraint_types": {
+            "AssignResourceConstraint": 1,
+            "AssignTimeConstraint": 1,
+            "AvoidClashesConstraint": 1,
+            "PreferResourcesConstraint": 28,
+            "PreferTimesConstraint": 45,
+            "SplitEventsConstraint": 22,
+            "SpreadEventsConstraint": 266
+          },
+          "constraints_required_true": 28,
+          "constraints_other_or_missing_required": 336,
+          "topic8_conversion": "NOT_ATTEMPTED",
+          "comparison_label": "original_XHSTT_not_a_Topic8_benchmark"
+        }
+      ]
+    }
+  ],
+  "observed_instance_count": 49,
+  "completed_at_utc": "2026-12-10T10:07:32.638880+00:00"
+}

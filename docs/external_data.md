@@ -97,4 +97,4 @@ Nếu phát triển converter sau này, cần whitelist một tập con thật s
 | [ALNS, repo chính thức](https://github.com/N-Wouda/ALNS) | Framework Python MIT và các ví dụ | Cần tự viết state/objective/destroy/repair theo bài mình |
 | [OR-Tools, ví dụ chính thức](https://github.com/google/or-tools/blob/stable/examples/python/flexible_job_shop_sat.py) | Code optional interval/tài nguyên thay thế | Điều chỉnh thành chọn giáo viên và yêu cầu có thể bỏ |
 
-Các phần mềm trên không được tải rồi chạy tự động bởi `fetch_external_data.py`. Dữ liệu thực nghiệm chính của bản Topic8 hiện tại là bộ tổng hợp có seed/manifest trong `data/generated/`, đúng schema và đúng mục tiêu của đề.
+Các phần mềm trên không được tải rồi chạy tự động bởi `fetch_external_data.py`. Dữ liệu thực nghiệm chính của bản Topic8 hiện tại là bộ tổng hợp có seed/manifest trong `data/legacy/set1_synthetic/`, đúng schema và đúng mục tiêu của đề.

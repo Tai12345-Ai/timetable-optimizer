@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "name": "A_long_block",
+  "file": "A_long_block.txt",
+  "sha256": "8128d4097b9d42b8dccc2ab4076fd3c957f219720fa286db9aac4f648c4fedbd",
+  "category": "A_sanity",
+  "subfamily": "edge",
+  "level": 1,
+  "split": "sanity",
+  "uniform": false,
+  "note": "d=8 impossible under session, ok under day",
+  "features": {
+    "T": 1,
+    "N": 1,
+    "M": 2,
+    "L": 2,
+    "class_load_mean": 0.18333333333333332,
+    "class_load_cv": 0.0,
+    "class_load_max": 0.18333333333333332,
+    "teacher_load": 0.18333333333333332,
+    "eligible_teachers_mean": 1,
+    "single_teacher_share": 1.0,
+    "duration_mean": 5.5,
+    "duration_cv": 0.45454545454545453,
+    "duration_hist": {
+      "3": 1,
+      "8": 1
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 1,
+      "optimum": 1,
+      "status": "EXACT_FLOW",
+      "best_known": 1,
+      "capacity_bound": 1,
+      "seconds": 0.0
+    },
+    "day": {
+      "bound": 2,
+      "optimum": 2,
+      "status": "BOUND_MET",
+      "best_known": 2,
+      "bound_source": "OPTIMAL",
+      "capacity_bound": 2,
+      "seconds": 0.9
+    },
+    "week": {
+      "bound": 2,
+      "optimum": 2,
+      "status": "BOUND_MET",
+      "best_known": 2,
+      "bound_source": "OPTIMAL",
+      "capacity_bound": 2,
+      "seconds": 0.01
+    }
+  }
+}

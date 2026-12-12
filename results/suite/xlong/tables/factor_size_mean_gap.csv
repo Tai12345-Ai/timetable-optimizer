@@ -1,0 +1,2 @@
+group,n,cp_sat,mip,ils,sa,lns,tabu_gls,memetic,hybrid,hybrid_v2
+size=XL,8,3.69,5.18,0.23,0.22,0.84,1.45,0.38,0.28,0.22

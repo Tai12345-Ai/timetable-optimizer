@@ -1,0 +1,3 @@
+group,n,greedy,cp_sat,mip,ils,sa,lns,tabu_gls,memetic,hybrid,hybrid_v2
+B_exact,4,0.90,0.80,0.90,0.50,0.11,0.78,0.66,0.54,0.00,0.00
+F_xhstt,14,1.28,0.85,1.28,0.00,0.00,0.11,0.00,0.00,0.00,0.00

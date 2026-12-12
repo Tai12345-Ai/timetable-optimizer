@@ -1,0 +1,5 @@
+group,n,greedy,cp_sat,mip,ils,sa,lns,tabu_gls,memetic,hybrid
+eligibility=flex,8,2.70,2.70,2.70,0.76,1.13,1.65,0.90,1.16,0.40
+eligibility=normal,8,4.57,3.72,4.57,1.50,2.19,3.14,2.32,2.24,1.50
+eligibility=scarce,8,2.52,2.52,2.52,1.06,0.81,1.72,2.15,1.30,1.41
+eligibility=single,8,3.98,3.50,3.98,0.82,0.96,1.71,2.40,1.32,0.89

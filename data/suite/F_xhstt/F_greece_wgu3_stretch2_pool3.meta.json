@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "name": "F_greece_wgu3_stretch2_pool3",
+  "file": "F_greece_wgu3_stretch2_pool3.txt",
+  "sha256": "15e3b5acc6aa5102fd6c10be3a04bde63866d937f89d9a8183b007007d7e2fea",
+  "category": "F_xhstt",
+  "subfamily": "real_school",
+  "level": 2,
+  "split": "ood",
+  "uniform": true,
+  "source": {
+    "schema_version": 2,
+    "source": "derived_from_XHSTT-2014",
+    "family": "real_stretch2_pool3",
+    "name": "greece_wgu3_stretch2_pool3",
+    "T": 19,
+    "N": 6,
+    "M": 57,
+    "L": 210,
+    "features": {
+      "class_load_mean": 1.1666666666666667,
+      "class_load_max": 1.1666666666666667,
+      "teacher_demand_ratio": 0.3684210526315789,
+      "eligible_teachers_mean": 2.789473684210526,
+      "single_teacher_subjects": 6,
+      "duration_hist": {
+        "2": 57
+      }
+    },
+    "xhstt_id": "WesternGreeceUniversityInstance3_XHSTT-v2014",
+    "variant": "stretch2_pool3",
+    "derived_from_XHSTT_not_official": true,
+    "changes": [
+      "soft constraints, spread rules, unavailability and rooms dropped",
+      "original week replaced by the Topic 8 week of 60 periods",
+      "each event kept as one contiguous block",
+      "every duration doubled",
+      "teacher groups of three are INVENTED to create teacher choice"
+    ],
+    "known_optimum": null,
+    "source_archive": "XHSTT ALL_INSTANCES (version 16 Nov 2022)"
+  },
+  "xhstt_file": "GreeceWesternGreeceUniversityInstance3.xml",
+  "features": {
+    "T": 19,
+    "N": 6,
+    "M": 57,
+    "L": 210,
+    "class_load_mean": 1.1666666666666667,
+    "class_load_cv": 0.0,
+    "class_load_max": 1.1666666666666667,
+    "teacher_load": 0.3684210526315789,
+    "eligible_teachers_mean": 2.789473684210526,
+    "single_teacher_share": 0.10526315789473684,
+    "duration_mean": 2,
+    "duration_cv": 0.0,
+    "duration_hist": {
+      "2": 210
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 180,
+      "optimum": 180,
+      "status": "EXACT_FLOW",
+      "best_known": 180,
+      "capacity_bound": 180,
+      "seconds": 0.01
+    }
+  }
+}

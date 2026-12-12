@@ -1,0 +1,11 @@
+method,avg_rank,instances
+hybrid,3.156,199
+ils,3.251,199
+hybrid_v2,3.437,199
+memetic,4.377,199
+sa,4.503,199
+tabu_gls,4.945,199
+lns,6.188,199
+cp_sat,7.671,199
+mip,8.678,199
+greedy,8.794,199

@@ -1,0 +1,78 @@
+{
+  "schema_version": 3,
+  "name": "F_brazil7_full_pool3",
+  "file": "F_brazil7_full_pool3.txt",
+  "sha256": "b7754e96e131aed82f289660ca560d26a3b9c48bd49177990a8b6950cf1aba3b",
+  "category": "F_xhstt",
+  "subfamily": "real_school",
+  "level": 3,
+  "split": "ood",
+  "uniform": false,
+  "source": {
+    "schema_version": 2,
+    "source": "derived_from_XHSTT-2014",
+    "family": "real_full_pool3",
+    "name": "brazil7_full_pool3",
+    "T": 33,
+    "N": 20,
+    "M": 85,
+    "L": 476,
+    "features": {
+      "class_load_mean": 1.0,
+      "class_load_max": 1.0,
+      "teacher_demand_ratio": 0.6060606060606061,
+      "eligible_teachers_mean": 3.0,
+      "single_teacher_subjects": 0,
+      "duration_hist": {
+        "1": 20,
+        "2": 25,
+        "3": 22,
+        "4": 18
+      }
+    },
+    "xhstt_id": "BrazilInstance7_XHSTT-v2014",
+    "variant": "full_pool3",
+    "derived_from_XHSTT_not_official": true,
+    "changes": [
+      "soft constraints, spread rules, unavailability and rooms dropped",
+      "original week replaced by the Topic 8 week of 60 periods",
+      "each event kept as one contiguous block",
+      "lessons repeated until class or teacher reaches 60 periods",
+      "teacher groups of three are INVENTED to create teacher choice"
+    ],
+    "known_optimum": null,
+    "source_archive": "XHSTT ALL_INSTANCES (version 16 Nov 2022)"
+  },
+  "xhstt_file": "BrazilInstance7.xml",
+  "features": {
+    "T": 33,
+    "N": 20,
+    "M": 85,
+    "L": 476,
+    "class_load_mean": 1.0,
+    "class_load_cv": 0.0,
+    "class_load_max": 1.0,
+    "teacher_load": 0.6060606060606061,
+    "eligible_teachers_mean": 3,
+    "single_teacher_share": 0.0,
+    "duration_mean": 2.5210084033613445,
+    "duration_cv": 0.376482255742404,
+    "duration_hist": {
+      "1": 62,
+      "2": 197,
+      "3": 124,
+      "4": 93
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 475,
+      "optimum": null,
+      "status": "BOUND",
+      "best_known": 462,
+      "bound_source": "OPTIMAL",
+      "capacity_bound": 476,
+      "seconds": 2.25
+    }
+  }
+}

@@ -1,0 +1,1820 @@
+[
+  {
+    "schema_version": 3,
+    "name": "B_packed_S_mixed_s0",
+    "file": "B_packed_S_mixed_s0.txt",
+    "sha256": "a5f9aa26d7773a5318bd372f9fcd4bf7b0a520d0f44e23a1a8eb787889737b1f",
+    "category": "B_exact",
+    "subfamily": "planted_packed",
+    "level": 1,
+    "split": "tune",
+    "uniform": false,
+    "features": {
+      "T": 9,
+      "N": 10,
+      "M": 100,
+      "L": 155,
+      "class_load_mean": 0.7833333333333333,
+      "class_load_cv": 0.09609863651605288,
+      "class_load_max": 0.8833333333333333,
+      "teacher_load": 0.8703703703703703,
+      "eligible_teachers_mean": 2.049382716049383,
+      "single_teacher_share": 0.32098765432098764,
+      "duration_mean": 3.032258064516129,
+      "duration_cv": 0.45329636185440436,
+      "duration_hist": {
+        "1": 24,
+        "2": 32,
+        "3": 45,
+        "4": 32,
+        "5": 13,
+        "6": 9
+      }
+    },
+    "witness": "B_packed_S_mixed_s0.solution.txt",
+    "reference": {
+      "session": {
+        "bound": 155,
+        "optimum": 155,
+        "status": "PLANTED_WITNESS",
+        "best_known": 155,
+        "capacity_bound": 155,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_packed_S_bimodal_s0",
+    "file": "B_packed_S_bimodal_s0.txt",
+    "sha256": "3751d0b8e67c2118ef1ed38e5668aa1781e635cc2a35b2af5148b28a0ec3ed66",
+    "category": "B_exact",
+    "subfamily": "planted_packed",
+    "level": 1,
+    "split": "tune",
+    "uniform": false,
+    "features": {
+      "T": 9,
+      "N": 10,
+      "M": 100,
+      "L": 147,
+      "class_load_mean": 0.7833333333333333,
+      "class_load_cv": 0.15253998577816955,
+      "class_load_max": 0.9166666666666666,
+      "teacher_load": 0.8703703703703703,
+      "eligible_teachers_mean": 2.0126582278481013,
+      "single_teacher_share": 0.2911392405063291,
+      "duration_mean": 3.197278911564626,
+      "duration_cv": 0.7042392490292243,
+      "duration_hist": {
+        "1": 60,
+        "2": 24,
+        "5": 16,
+        "6": 47
+      }
+    },
+    "witness": "B_packed_S_bimodal_s0.solution.txt",
+    "reference": {
+      "session": {
+        "bound": 147,
+        "optimum": 147,
+        "status": "PLANTED_WITNESS",
+        "best_known": 147,
+        "capacity_bound": 147,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_packed_M_mixed_s0",
+    "file": "B_packed_M_mixed_s0.txt",
+    "sha256": "5fdbf886bd509764d901cba0b13c1f72465b211b5b39e8d1d4d0750ce071e441",
+    "category": "B_exact",
+    "subfamily": "planted_packed",
+    "level": 1,
+    "split": "tune",
+    "uniform": false,
+    "features": {
+      "T": 23,
+      "N": 25,
+      "M": 100,
+      "L": 388,
+      "class_load_mean": 0.7653333333333333,
+      "class_load_cv": 0.13771884441792107,
+      "class_load_max": 0.9333333333333333,
+      "teacher_load": 0.8318840579710145,
+      "eligible_teachers_mean": 2.0918367346938775,
+      "single_teacher_share": 0.29591836734693877,
+      "duration_mean": 2.9587628865979383,
+      "duration_cv": 0.476537365506947,
+      "duration_hist": {
+        "1": 57,
+        "2": 117,
+        "3": 81,
+        "4": 75,
+        "5": 34,
+        "6": 24
+      }
+    },
+    "witness": "B_packed_M_mixed_s0.solution.txt",
+    "reference": {
+      "session": {
+        "bound": 388,
+        "optimum": 388,
+        "status": "PLANTED_WITNESS",
+        "best_known": 388,
+        "capacity_bound": 388,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_packed_M_bimodal_s0",
+    "file": "B_packed_M_bimodal_s0.txt",
+    "sha256": "9accadcda88fe969c9bc39849b9eb4c700bb15abbad80dfd16accad01e39ac36",
+    "category": "B_exact",
+    "subfamily": "planted_packed",
+    "level": 1,
+    "split": "tune",
+    "uniform": false,
+    "features": {
+      "T": 23,
+      "N": 25,
+      "M": 100,
+      "L": 490,
+      "class_load_mean": 0.7846666666666666,
+      "class_load_cv": 0.12855925450724037,
+      "class_load_max": 0.9833333333333333,
+      "teacher_load": 0.8528985507246377,
+      "eligible_teachers_mean": 2.08,
+      "single_teacher_share": 0.29,
+      "duration_mean": 2.4020408163265308,
+      "duration_cv": 0.8300295048411325,
+      "duration_hist": {
+        "1": 270,
+        "2": 94,
+        "5": 37,
+        "6": 89
+      }
+    },
+    "witness": "B_packed_M_bimodal_s0.solution.txt",
+    "reference": {
+      "session": {
+        "bound": 490,
+        "optimum": 490,
+        "status": "PLANTED_WITNESS",
+        "best_known": 490,
+        "capacity_bound": 490,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_packed_L_short_s0",
+    "file": "B_packed_L_short_s0.txt",
+    "sha256": "725cff6a6d1061cf6a372c6edf9b5c0ebe51d25be3d6c7e6a2b50ecacb59ae14",
+    "category": "B_exact",
+    "subfamily": "planted_packed",
+    "level": 2,
+    "split": "tune",
+    "uniform": false,
+    "features": {
+      "T": 37,
+      "N": 40,
+      "M": 100,
+      "L": 1296,
+      "class_load_mean": 0.8429166666666668,
+      "class_load_cv": 0.10071304227581296,
+      "class_load_max": 1.0,
+      "teacher_load": 0.9112612612612613,
+      "eligible_teachers_mean": 1.92,
+      "single_teacher_share": 0.39,
+      "duration_mean": 1.560956790123457,
+      "duration_cv": 0.43341255081811103,
+      "duration_hist": {
+        "1": 706,
+        "2": 453,
+        "3": 137
+      }
+    },
+    "witness": "B_packed_L_short_s0.solution.txt",
+    "reference": {
+      "session": {
+        "bound": 1296,
+        "optimum": 1296,
+        "status": "PLANTED_WITNESS",
+        "best_known": 1296,
+        "capacity_bound": 1296,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_packed_L_long_s0",
+    "file": "B_packed_L_long_s0.txt",
+    "sha256": "89710dbbd30711d37d4a69307c10d811f22d7b483192ce78116b0befe4b05642",
+    "category": "B_exact",
+    "subfamily": "planted_packed",
+    "level": 2,
+    "split": "tune",
+    "uniform": false,
+    "features": {
+      "T": 38,
+      "N": 40,
+      "M": 100,
+      "L": 497,
+      "class_load_mean": 0.7558333333333334,
+      "class_load_cv": 0.1474721530259639,
+      "class_load_max": 0.9166666666666666,
+      "teacher_load": 0.7956140350877193,
+      "eligible_teachers_mean": 1.9696969696969697,
+      "single_teacher_share": 0.3333333333333333,
+      "duration_mean": 3.6498993963782698,
+      "duration_cv": 0.48025529415715223,
+      "duration_hist": {
+        "1": 94,
+        "2": 52,
+        "3": 76,
+        "4": 72,
+        "5": 118,
+        "6": 85
+      }
+    },
+    "witness": "B_packed_L_long_s0.solution.txt",
+    "reference": {
+      "session": {
+        "bound": 497,
+        "optimum": 497,
+        "status": "PLANTED_WITNESS",
+        "best_known": 497,
+        "capacity_bound": 497,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_tight_n20_all_s0",
+    "file": "B_tight_n20_all_s0.txt",
+    "sha256": "16ec429a5b6d09b7bf1ed4149c7fb93cadaab116627957ce37bb942578df5505",
+    "category": "B_exact",
+    "subfamily": "planted_tight",
+    "level": 3,
+    "split": "tune",
+    "uniform": false,
+    "config": {
+      "n": 20,
+      "group": 4,
+      "durations": "all",
+      "replicate": 0
+    },
+    "features": {
+      "T": 20,
+      "N": 20,
+      "M": 68,
+      "L": 540,
+      "class_load_mean": 1.0,
+      "class_load_cv": 0.0,
+      "class_load_max": 1.0,
+      "teacher_load": 1.0,
+      "eligible_teachers_mean": 4,
+      "single_teacher_share": 0.0,
+      "duration_mean": 2.2222222222222223,
+      "duration_cv": 0.6519202405202649,
+      "duration_hist": {
+        "1": 240,
+        "2": 120,
+        "3": 80,
+        "4": 40,
+        "5": 40,
+        "6": 20
+      }
+    },
+    "witness": "B_tight_n20_all_s0.solution.txt",
+    "reference": {
+      "session": {
+        "bound": 540,
+        "optimum": 540,
+        "status": "PLANTED_WITNESS",
+        "best_known": 540,
+        "capacity_bound": 540,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_tight_n20_short_s0",
+    "file": "B_tight_n20_short_s0.txt",
+    "sha256": "645b0a8775e90e2be0ffdc29203412020186df2282389b288b511e9b7aa1aac7",
+    "category": "B_exact",
+    "subfamily": "planted_tight",
+    "level": 3,
+    "split": "tune",
+    "uniform": false,
+    "config": {
+      "n": 20,
+      "group": 4,
+      "durations": "short",
+      "replicate": 0
+    },
+    "features": {
+      "T": 20,
+      "N": 20,
+      "M": 60,
+      "L": 600,
+      "class_load_mean": 1.0,
+      "class_load_cv": 0.0,
+      "class_load_max": 1.0,
+      "teacher_load": 1.0,
+      "eligible_teachers_mean": 4,
+      "single_teacher_share": 0.0,
+      "duration_mean": 2,
+      "duration_cv": 0.3651483716701107,
+      "duration_hist": {
+        "1": 160,
+        "2": 280,
+        "3": 160
+      }
+    },
+    "witness": "B_tight_n20_short_s0.solution.txt",
+    "reference": {
+      "session": {
+        "bound": 600,
+        "optimum": 600,
+        "status": "PLANTED_WITNESS",
+        "best_known": 600,
+        "capacity_bound": 600,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_tight_n20_long_s0",
+    "file": "B_tight_n20_long_s0.txt",
+    "sha256": "13921bf5335b0a1af89e0f4a813b4ae61c73028e84ee689d3330391dd64ddb6e",
+    "category": "B_exact",
+    "subfamily": "planted_tight",
+    "level": 3,
+    "split": "tune",
+    "uniform": false,
+    "config": {
+      "n": 20,
+      "group": 4,
+      "durations": "long",
+      "replicate": 0
+    },
+    "features": {
+      "T": 20,
+      "N": 20,
+      "M": 39,
+      "L": 340,
+      "class_load_mean": 1.0,
+      "class_load_cv": 0.0,
+      "class_load_max": 1.0,
+      "teacher_load": 1.0,
+      "eligible_teachers_mean": 4,
+      "single_teacher_share": 0.0,
+      "duration_mean": 3.5294117647058822,
+      "duration_cv": 0.45704364002673625,
+      "duration_hist": {
+        "2": 160,
+        "4": 100,
+        "6": 80
+      }
+    },
+    "witness": "B_tight_n20_long_s0.solution.txt",
+    "reference": {
+      "session": {
+        "bound": 340,
+        "optimum": 340,
+        "status": "PLANTED_WITNESS",
+        "best_known": 340,
+        "capacity_bound": 340,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_tight_n40_all_s0",
+    "file": "B_tight_n40_all_s0.txt",
+    "sha256": "25ec73a5c580539325136f260dde2c607ebc6e354360dcdfba49a4122444599b",
+    "category": "B_exact",
+    "subfamily": "planted_tight",
+    "level": 3,
+    "split": "tune",
+    "uniform": false,
+    "config": {
+      "n": 40,
+      "group": 8,
+      "durations": "all",
+      "replicate": 0
+    },
+    "features": {
+      "T": 40,
+      "N": 40,
+      "M": 71,
+      "L": 1040,
+      "class_load_mean": 1.0,
+      "class_load_cv": 0.0,
+      "class_load_max": 1.0,
+      "teacher_load": 1.0,
+      "eligible_teachers_mean": 8,
+      "single_teacher_share": 0.0,
+      "duration_mean": 2.3076923076923075,
+      "duration_cv": 0.6101001739241042,
+      "duration_hist": {
+        "1": 320,
+        "2": 440,
+        "3": 80,
+        "4": 120,
+        "6": 80
+      }
+    },
+    "witness": "B_tight_n40_all_s0.solution.txt",
+    "reference": {
+      "session": {
+        "bound": 1040,
+        "optimum": 1040,
+        "status": "PLANTED_WITNESS",
+        "best_known": 1040,
+        "capacity_bound": 1040,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_tight_n40_short_s0",
+    "file": "B_tight_n40_short_s0.txt",
+    "sha256": "cf97c3eecd9a00655f159b0b65b95620326ead2b03960f320813ff383833c65d",
+    "category": "B_exact",
+    "subfamily": "planted_tight",
+    "level": 3,
+    "split": "tune",
+    "uniform": false,
+    "config": {
+      "n": 40,
+      "group": 8,
+      "durations": "short",
+      "replicate": 0
+    },
+    "features": {
+      "T": 40,
+      "N": 40,
+      "M": 74,
+      "L": 1320,
+      "class_load_mean": 1.0,
+      "class_load_cv": 0.0,
+      "class_load_max": 1.0,
+      "teacher_load": 1.0,
+      "eligible_teachers_mean": 8,
+      "single_teacher_share": 0.0,
+      "duration_mean": 1.8181818181818181,
+      "duration_cv": 0.4163331998932266,
+      "duration_hist": {
+        "1": 520,
+        "2": 520,
+        "3": 280
+      }
+    },
+    "witness": "B_tight_n40_short_s0.solution.txt",
+    "reference": {
+      "session": {
+        "bound": 1320,
+        "optimum": 1320,
+        "status": "PLANTED_WITNESS",
+        "best_known": 1320,
+        "capacity_bound": 1320,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_tight_n40_long_s0",
+    "file": "B_tight_n40_long_s0.txt",
+    "sha256": "b6d4740854a78e6db8ad37a71a6b6bc9cddfd5be9b0158ef1d1ac2ec86427bfd",
+    "category": "B_exact",
+    "subfamily": "planted_tight",
+    "level": 3,
+    "split": "tune",
+    "uniform": false,
+    "config": {
+      "n": 40,
+      "group": 8,
+      "durations": "long",
+      "replicate": 0
+    },
+    "features": {
+      "T": 40,
+      "N": 40,
+      "M": 49,
+      "L": 720,
+      "class_load_mean": 1.0,
+      "class_load_cv": 0.0,
+      "class_load_max": 1.0,
+      "teacher_load": 1.0,
+      "eligible_teachers_mean": 8,
+      "single_teacher_share": 0.0,
+      "duration_mean": 3.3333333333333335,
+      "duration_cv": 0.412310562561766,
+      "duration_hist": {
+        "2": 240,
+        "3": 240,
+        "4": 120,
+        "6": 120
+      }
+    },
+    "witness": "B_tight_n40_long_s0.solution.txt",
+    "reference": {
+      "session": {
+        "bound": 720,
+        "optimum": 720,
+        "status": "PLANTED_WITNESS",
+        "best_known": 720,
+        "capacity_bound": 720,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_tight_n60_all_s0",
+    "file": "B_tight_n60_all_s0.txt",
+    "sha256": "40bec2bbfb8759eb19d60759af8c14e8b4bed6fd76c8fcc3beb7af9042f9dd6f",
+    "category": "B_exact",
+    "subfamily": "planted_tight",
+    "level": 4,
+    "split": "tune",
+    "uniform": false,
+    "config": {
+      "n": 60,
+      "group": 10,
+      "durations": "all",
+      "replicate": 0
+    },
+    "features": {
+      "T": 60,
+      "N": 60,
+      "M": 72,
+      "L": 1800,
+      "class_load_mean": 1.0,
+      "class_load_cv": 0.0,
+      "class_load_max": 1.0,
+      "teacher_load": 1.0,
+      "eligible_teachers_mean": 10,
+      "single_teacher_share": 0.0,
+      "duration_mean": 2,
+      "duration_cv": 0.6191391873668903,
+      "duration_hist": {
+        "1": 900,
+        "2": 420,
+        "3": 120,
+        "4": 300,
+        "5": 60
+      }
+    },
+    "witness": "B_tight_n60_all_s0.solution.txt",
+    "reference": {
+      "session": {
+        "bound": 1800,
+        "optimum": 1800,
+        "status": "PLANTED_WITNESS",
+        "best_known": 1800,
+        "capacity_bound": 1800,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_tight_n60_short_s0",
+    "file": "B_tight_n60_short_s0.txt",
+    "sha256": "b00e819d2f181c79fc0d33695dab34f527b2fa9a20a0a2930386b5834fd5afc6",
+    "category": "B_exact",
+    "subfamily": "planted_tight",
+    "level": 4,
+    "split": "tune",
+    "uniform": false,
+    "config": {
+      "n": 60,
+      "group": 10,
+      "durations": "short",
+      "replicate": 0
+    },
+    "features": {
+      "T": 60,
+      "N": 60,
+      "M": 90,
+      "L": 2640,
+      "class_load_mean": 1.0,
+      "class_load_cv": 0.0,
+      "class_load_max": 1.0,
+      "teacher_load": 1.0,
+      "eligible_teachers_mean": 10,
+      "single_teacher_share": 0.0,
+      "duration_mean": 1.3636363636363635,
+      "duration_cv": 0.44472213547087786,
+      "duration_hist": {
+        "1": 1860,
+        "2": 600,
+        "3": 180
+      }
+    },
+    "witness": "B_tight_n60_short_s0.solution.txt",
+    "reference": {
+      "session": {
+        "bound": 2640,
+        "optimum": 2640,
+        "status": "PLANTED_WITNESS",
+        "best_known": 2640,
+        "capacity_bound": 2640,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_tight_n60_long_s0",
+    "file": "B_tight_n60_long_s0.txt",
+    "sha256": "6f8045f9f27f09b911e4f4a965a75008c66b0751621d2fd87b243be0de9ecfdd",
+    "category": "B_exact",
+    "subfamily": "planted_tight",
+    "level": 4,
+    "split": "tune",
+    "uniform": false,
+    "config": {
+      "n": 60,
+      "group": 10,
+      "durations": "long",
+      "replicate": 0
+    },
+    "features": {
+      "T": 60,
+      "N": 60,
+      "M": 61,
+      "L": 1200,
+      "class_load_mean": 1.0,
+      "class_load_cv": 0.0,
+      "class_load_max": 1.0,
+      "teacher_load": 1.0,
+      "eligible_teachers_mean": 10,
+      "single_teacher_share": 0.0,
+      "duration_mean": 3,
+      "duration_cv": 0.4216370213557839,
+      "duration_hist": {
+        "2": 600,
+        "3": 240,
+        "4": 240,
+        "6": 120
+      }
+    },
+    "witness": "B_tight_n60_long_s0.solution.txt",
+    "reference": {
+      "session": {
+        "bound": 1200,
+        "optimum": 1200,
+        "status": "PLANTED_WITNESS",
+        "best_known": 1200,
+        "capacity_bound": 1200,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_tight_n80_all_s0",
+    "file": "B_tight_n80_all_s0.txt",
+    "sha256": "7f8fd2008423220c9eb17d0662bbe2125e7c50a58e339beb2e886e574f7cb9e9",
+    "category": "B_exact",
+    "subfamily": "planted_tight",
+    "level": 4,
+    "split": "tune",
+    "uniform": false,
+    "config": {
+      "n": 80,
+      "group": 16,
+      "durations": "all",
+      "replicate": 0
+    },
+    "features": {
+      "T": 80,
+      "N": 80,
+      "M": 81,
+      "L": 2240,
+      "class_load_mean": 1.0,
+      "class_load_cv": 0.0,
+      "class_load_max": 1.0,
+      "teacher_load": 1.0,
+      "eligible_teachers_mean": 16,
+      "single_teacher_share": 0.0,
+      "duration_mean": 2.142857142857143,
+      "duration_cv": 0.6324555320336759,
+      "duration_hist": {
+        "1": 960,
+        "2": 560,
+        "3": 480,
+        "5": 160,
+        "6": 80
+      }
+    },
+    "witness": "B_tight_n80_all_s0.solution.txt",
+    "reference": {
+      "session": {
+        "bound": 2240,
+        "optimum": 2240,
+        "status": "PLANTED_WITNESS",
+        "best_known": 2240,
+        "capacity_bound": 2240,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_tight_n80_short_s0",
+    "file": "B_tight_n80_short_s0.txt",
+    "sha256": "bf1b9a81d422bdb0881e6dfb05be925e4330de78485b5b2dbc1f844c4ba44b7d",
+    "category": "B_exact",
+    "subfamily": "planted_tight",
+    "level": 4,
+    "split": "tune",
+    "uniform": false,
+    "config": {
+      "n": 80,
+      "group": 16,
+      "durations": "short",
+      "replicate": 0
+    },
+    "features": {
+      "T": 80,
+      "N": 80,
+      "M": 73,
+      "L": 2640,
+      "class_load_mean": 1.0,
+      "class_load_cv": 0.0,
+      "class_load_max": 1.0,
+      "teacher_load": 1.0,
+      "eligible_teachers_mean": 16,
+      "single_teacher_share": 0.0,
+      "duration_mean": 1.8181818181818181,
+      "duration_cv": 0.4377975178854566,
+      "duration_hist": {
+        "1": 1120,
+        "2": 880,
+        "3": 640
+      }
+    },
+    "witness": "B_tight_n80_short_s0.solution.txt",
+    "reference": {
+      "session": {
+        "bound": 2640,
+        "optimum": 2640,
+        "status": "PLANTED_WITNESS",
+        "best_known": 2640,
+        "capacity_bound": 2640,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_tight_n80_long_s0",
+    "file": "B_tight_n80_long_s0.txt",
+    "sha256": "b41184debf18f214e6b8ffd0bbf78ba8c4d1fac28bb9b0ecbc2d5222aa5f9c3b",
+    "category": "B_exact",
+    "subfamily": "planted_tight",
+    "level": 4,
+    "split": "tune",
+    "uniform": false,
+    "config": {
+      "n": 80,
+      "group": 16,
+      "durations": "long",
+      "replicate": 0
+    },
+    "features": {
+      "T": 80,
+      "N": 80,
+      "M": 45,
+      "L": 1440,
+      "class_load_mean": 1.0,
+      "class_load_cv": 0.0,
+      "class_load_max": 1.0,
+      "teacher_load": 1.0,
+      "eligible_teachers_mean": 16,
+      "single_teacher_share": 0.0,
+      "duration_mean": 3.3333333333333335,
+      "duration_cv": 0.43588989435406733,
+      "duration_hist": {
+        "2": 640,
+        "3": 160,
+        "4": 400,
+        "6": 240
+      }
+    },
+    "witness": "B_tight_n80_long_s0.solution.txt",
+    "reference": {
+      "session": {
+        "bound": 1440,
+        "optimum": 1440,
+        "status": "PLANTED_WITNESS",
+        "best_known": 1440,
+        "capacity_bound": 1440,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_packed_S_mixed_s1",
+    "file": "B_packed_S_mixed_s1.txt",
+    "sha256": "4b5a519c02011c88202685a115ee9022708b477f6a22ae1496f29b2207988af8",
+    "category": "B_exact",
+    "subfamily": "planted_packed",
+    "level": 1,
+    "split": "test",
+    "uniform": false,
+    "features": {
+      "T": 9,
+      "N": 10,
+      "M": 100,
+      "L": 151,
+      "class_load_mean": 0.7533333333333334,
+      "class_load_cv": 0.1548040326065124,
+      "class_load_max": 0.8666666666666667,
+      "teacher_load": 0.837037037037037,
+      "eligible_teachers_mean": 1.8076923076923077,
+      "single_teacher_share": 0.38461538461538464,
+      "duration_mean": 2.993377483443709,
+      "duration_cv": 0.46693472418665194,
+      "duration_hist": {
+        "1": 23,
+        "2": 41,
+        "3": 33,
+        "4": 28,
+        "5": 20,
+        "6": 6
+      }
+    },
+    "witness": "B_packed_S_mixed_s1.solution.txt",
+    "reference": {
+      "session": {
+        "bound": 151,
+        "optimum": 151,
+        "status": "PLANTED_WITNESS",
+        "best_known": 151,
+        "capacity_bound": 151,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_packed_S_bimodal_s1",
+    "file": "B_packed_S_bimodal_s1.txt",
+    "sha256": "6cedf6eb78d39eb27501b8e3726f72a3971027d4e304f2d14f9daa0e17414546",
+    "category": "B_exact",
+    "subfamily": "planted_packed",
+    "level": 1,
+    "split": "test",
+    "uniform": false,
+    "features": {
+      "T": 10,
+      "N": 10,
+      "M": 100,
+      "L": 196,
+      "class_load_mean": 0.8283333333333334,
+      "class_load_cv": 0.08491327101009735,
+      "class_load_max": 0.95,
+      "teacher_load": 0.8283333333333334,
+      "eligible_teachers_mean": 1.896551724137931,
+      "single_teacher_share": 0.41379310344827586,
+      "duration_mean": 2.5357142857142856,
+      "duration_cv": 0.8293131887332692,
+      "duration_hist": {
+        "1": 109,
+        "2": 30,
+        "5": 14,
+        "6": 43
+      }
+    },
+    "witness": "B_packed_S_bimodal_s1.solution.txt",
+    "reference": {
+      "session": {
+        "bound": 196,
+        "optimum": 196,
+        "status": "PLANTED_WITNESS",
+        "best_known": 196,
+        "capacity_bound": 196,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_packed_M_mixed_s1",
+    "file": "B_packed_M_mixed_s1.txt",
+    "sha256": "1da1b6b7578e05c6db7eed09a214002816fb0ec88fd9ca89140dae3548298ac3",
+    "category": "B_exact",
+    "subfamily": "planted_packed",
+    "level": 1,
+    "split": "test",
+    "uniform": false,
+    "features": {
+      "T": 24,
+      "N": 25,
+      "M": 100,
+      "L": 399,
+      "class_load_mean": 0.7706666666666667,
+      "class_load_cv": 0.15148044387437737,
+      "class_load_max": 0.9833333333333333,
+      "teacher_load": 0.8027777777777778,
+      "eligible_teachers_mean": 2.1313131313131315,
+      "single_teacher_share": 0.25252525252525254,
+      "duration_mean": 2.8972431077694236,
+      "duration_cv": 0.47660670295974916,
+      "duration_hist": {
+        "1": 78,
+        "2": 92,
+        "3": 91,
+        "4": 77,
+        "5": 53,
+        "6": 8
+      }
+    },
+    "witness": "B_packed_M_mixed_s1.solution.txt",
+    "reference": {
+      "session": {
+        "bound": 399,
+        "optimum": 399,
+        "status": "PLANTED_WITNESS",
+        "best_known": 399,
+        "capacity_bound": 399,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_packed_M_bimodal_s1",
+    "file": "B_packed_M_bimodal_s1.txt",
+    "sha256": "6f2d14ab8742afabedb7147eb2a62ebffbc435380a592ea5cac324b44344b94f",
+    "category": "B_exact",
+    "subfamily": "planted_packed",
+    "level": 1,
+    "split": "test",
+    "uniform": false,
+    "features": {
+      "T": 24,
+      "N": 25,
+      "M": 100,
+      "L": 436,
+      "class_load_mean": 0.7633333333333333,
+      "class_load_cv": 0.16742610928105514,
+      "class_load_max": 0.9833333333333333,
+      "teacher_load": 0.7951388888888888,
+      "eligible_teachers_mean": 1.9896907216494846,
+      "single_teacher_share": 0.36082474226804123,
+      "duration_mean": 2.626146788990826,
+      "duration_cv": 0.7932415076101992,
+      "duration_hist": {
+        "1": 217,
+        "2": 87,
+        "5": 38,
+        "6": 94
+      }
+    },
+    "witness": "B_packed_M_bimodal_s1.solution.txt",
+    "reference": {
+      "session": {
+        "bound": 436,
+        "optimum": 436,
+        "status": "PLANTED_WITNESS",
+        "best_known": 436,
+        "capacity_bound": 436,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_packed_L_short_s1",
+    "file": "B_packed_L_short_s1.txt",
+    "sha256": "6f5416c7036657df39faaafad3863d892497b87ccdc928e549e995f87eb1bb06",
+    "category": "B_exact",
+    "subfamily": "planted_packed",
+    "level": 2,
+    "split": "test",
+    "uniform": false,
+    "features": {
+      "T": 37,
+      "N": 40,
+      "M": 100,
+      "L": 1340,
+      "class_load_mean": 0.8370833333333334,
+      "class_load_cv": 0.1056835029816433,
+      "class_load_max": 1.0,
+      "teacher_load": 0.9049549549549549,
+      "eligible_teachers_mean": 2.12,
+      "single_teacher_share": 0.28,
+      "duration_mean": 1.4992537313432837,
+      "duration_cv": 0.4277085852176042,
+      "duration_hist": {
+        "1": 779,
+        "2": 453,
+        "3": 108
+      }
+    },
+    "witness": "B_packed_L_short_s1.solution.txt",
+    "reference": {
+      "session": {
+        "bound": 1340,
+        "optimum": 1340,
+        "status": "PLANTED_WITNESS",
+        "best_known": 1340,
+        "capacity_bound": 1340,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_packed_L_long_s1",
+    "file": "B_packed_L_long_s1.txt",
+    "sha256": "9233f35c3d009453aead2ec580ffe10eb7849e15c05b2d6d77832bcf411635d2",
+    "category": "B_exact",
+    "subfamily": "planted_packed",
+    "level": 2,
+    "split": "test",
+    "uniform": false,
+    "features": {
+      "T": 38,
+      "N": 40,
+      "M": 100,
+      "L": 471,
+      "class_load_mean": 0.7570833333333333,
+      "class_load_cv": 0.13667389394861565,
+      "class_load_max": 0.9333333333333333,
+      "teacher_load": 0.7969298245614035,
+      "eligible_teachers_mean": 2.0816326530612246,
+      "single_teacher_share": 0.24489795918367346,
+      "duration_mean": 3.857749469214437,
+      "duration_cv": 0.43419423346058433,
+      "duration_hist": {
+        "1": 49,
+        "2": 67,
+        "3": 90,
+        "4": 75,
+        "5": 76,
+        "6": 114
+      }
+    },
+    "witness": "B_packed_L_long_s1.solution.txt",
+    "reference": {
+      "session": {
+        "bound": 471,
+        "optimum": 471,
+        "status": "PLANTED_WITNESS",
+        "best_known": 471,
+        "capacity_bound": 471,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_tight_n20_all_s1",
+    "file": "B_tight_n20_all_s1.txt",
+    "sha256": "f4f4bb21bc22acc0086060e19bf81dd59555a7b83503f1c71c778e992945a8d3",
+    "category": "B_exact",
+    "subfamily": "planted_tight",
+    "level": 3,
+    "split": "test",
+    "uniform": false,
+    "config": {
+      "n": 20,
+      "group": 4,
+      "durations": "all",
+      "replicate": 1
+    },
+    "features": {
+      "T": 20,
+      "N": 20,
+      "M": 80,
+      "L": 780,
+      "class_load_mean": 1.0,
+      "class_load_cv": 0.0,
+      "class_load_max": 1.0,
+      "teacher_load": 1.0,
+      "eligible_teachers_mean": 4,
+      "single_teacher_share": 0.0,
+      "duration_mean": 1.5384615384615385,
+      "duration_cv": 0.5275730597114804,
+      "duration_hist": {
+        "1": 480,
+        "2": 220,
+        "3": 40,
+        "4": 40
+      }
+    },
+    "witness": "B_tight_n20_all_s1.solution.txt",
+    "reference": {
+      "session": {
+        "bound": 780,
+        "optimum": 780,
+        "status": "PLANTED_WITNESS",
+        "best_known": 780,
+        "capacity_bound": 780,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_tight_n20_short_s1",
+    "file": "B_tight_n20_short_s1.txt",
+    "sha256": "5ff296bb0b7904a4af181570d12e2313e5c49c337eed91f2cbf58e592dcc3b99",
+    "category": "B_exact",
+    "subfamily": "planted_tight",
+    "level": 3,
+    "split": "test",
+    "uniform": false,
+    "config": {
+      "n": 20,
+      "group": 4,
+      "durations": "short",
+      "replicate": 1
+    },
+    "features": {
+      "T": 20,
+      "N": 20,
+      "M": 82,
+      "L": 800,
+      "class_load_mean": 1.0,
+      "class_load_cv": 0.0,
+      "class_load_max": 1.0,
+      "teacher_load": 1.0,
+      "eligible_teachers_mean": 4,
+      "single_teacher_share": 0.0,
+      "duration_mean": 1.5,
+      "duration_cv": 0.4216370213557839,
+      "duration_hist": {
+        "1": 460,
+        "2": 280,
+        "3": 60
+      }
+    },
+    "witness": "B_tight_n20_short_s1.solution.txt",
+    "reference": {
+      "session": {
+        "bound": 800,
+        "optimum": 800,
+        "status": "PLANTED_WITNESS",
+        "best_known": 800,
+        "capacity_bound": 800,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_tight_n20_long_s1",
+    "file": "B_tight_n20_long_s1.txt",
+    "sha256": "8db7e5ae4ef63e0eda4a68882dc9d501ce3da8abcac00352cf88945b9b15c708",
+    "category": "B_exact",
+    "subfamily": "planted_tight",
+    "level": 3,
+    "split": "test",
+    "uniform": false,
+    "config": {
+      "n": 20,
+      "group": 4,
+      "durations": "long",
+      "replicate": 1
+    },
+    "features": {
+      "T": 20,
+      "N": 20,
+      "M": 57,
+      "L": 460,
+      "class_load_mean": 1.0,
+      "class_load_cv": 0.0,
+      "class_load_max": 1.0,
+      "teacher_load": 1.0,
+      "eligible_teachers_mean": 4,
+      "single_teacher_share": 0.0,
+      "duration_mean": 2.608695652173913,
+      "duration_cv": 0.24608038433722335,
+      "duration_hist": {
+        "2": 220,
+        "3": 200,
+        "4": 40
+      }
+    },
+    "witness": "B_tight_n20_long_s1.solution.txt",
+    "reference": {
+      "session": {
+        "bound": 460,
+        "optimum": 460,
+        "status": "PLANTED_WITNESS",
+        "best_known": 460,
+        "capacity_bound": 460,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_tight_n40_all_s1",
+    "file": "B_tight_n40_all_s1.txt",
+    "sha256": "54beedc21a108203c1d1825b2b7403634f5715a658c44fc9ef864d8fbbac904b",
+    "category": "B_exact",
+    "subfamily": "planted_tight",
+    "level": 3,
+    "split": "test",
+    "uniform": false,
+    "config": {
+      "n": 40,
+      "group": 8,
+      "durations": "all",
+      "replicate": 1
+    },
+    "features": {
+      "T": 40,
+      "N": 40,
+      "M": 76,
+      "L": 1040,
+      "class_load_mean": 1.0,
+      "class_load_cv": 0.0,
+      "class_load_max": 1.0,
+      "teacher_load": 1.0,
+      "eligible_teachers_mean": 8,
+      "single_teacher_share": 0.0,
+      "duration_mean": 2.3076923076923075,
+      "duration_cv": 0.5981452814975454,
+      "duration_hist": {
+        "1": 400,
+        "2": 240,
+        "3": 200,
+        "4": 120,
+        "5": 40,
+        "6": 40
+      }
+    },
+    "witness": "B_tight_n40_all_s1.solution.txt",
+    "reference": {
+      "session": {
+        "bound": 1040,
+        "optimum": 1040,
+        "status": "PLANTED_WITNESS",
+        "best_known": 1040,
+        "capacity_bound": 1040,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_tight_n40_short_s1",
+    "file": "B_tight_n40_short_s1.txt",
+    "sha256": "d31537e09b5140155b22d0f25454743559d6dee62895a9835be49c28d7af68d4",
+    "category": "B_exact",
+    "subfamily": "planted_tight",
+    "level": 3,
+    "split": "test",
+    "uniform": false,
+    "config": {
+      "n": 40,
+      "group": 8,
+      "durations": "short",
+      "replicate": 1
+    },
+    "features": {
+      "T": 40,
+      "N": 40,
+      "M": 70,
+      "L": 1240,
+      "class_load_mean": 1.0,
+      "class_load_cv": 0.0,
+      "class_load_max": 1.0,
+      "teacher_load": 1.0,
+      "eligible_teachers_mean": 8,
+      "single_teacher_share": 0.0,
+      "duration_mean": 1.935483870967742,
+      "duration_cv": 0.392286743197994,
+      "duration_hist": {
+        "1": 400,
+        "2": 520,
+        "3": 320
+      }
+    },
+    "witness": "B_tight_n40_short_s1.solution.txt",
+    "reference": {
+      "session": {
+        "bound": 1240,
+        "optimum": 1240,
+        "status": "PLANTED_WITNESS",
+        "best_known": 1240,
+        "capacity_bound": 1240,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_tight_n40_long_s1",
+    "file": "B_tight_n40_long_s1.txt",
+    "sha256": "917f89a98a7dadea1f49d04973d2da8ffe9dc58e74e681b7e3db76e317bd4eb9",
+    "category": "B_exact",
+    "subfamily": "planted_tight",
+    "level": 3,
+    "split": "test",
+    "uniform": false,
+    "config": {
+      "n": 40,
+      "group": 8,
+      "durations": "long",
+      "replicate": 1
+    },
+    "features": {
+      "T": 40,
+      "N": 40,
+      "M": 54,
+      "L": 720,
+      "class_load_mean": 1.0,
+      "class_load_cv": 0.0,
+      "class_load_max": 1.0,
+      "teacher_load": 1.0,
+      "eligible_teachers_mean": 8,
+      "single_teacher_share": 0.0,
+      "duration_mean": 3.3333333333333335,
+      "duration_cv": 0.3741657386773941,
+      "duration_hist": {
+        "2": 240,
+        "3": 160,
+        "4": 240,
+        "6": 80
+      }
+    },
+    "witness": "B_tight_n40_long_s1.solution.txt",
+    "reference": {
+      "session": {
+        "bound": 720,
+        "optimum": 720,
+        "status": "PLANTED_WITNESS",
+        "best_known": 720,
+        "capacity_bound": 720,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_tight_n60_all_s1",
+    "file": "B_tight_n60_all_s1.txt",
+    "sha256": "664da267f018ed1ff4b1ed3321799e615b9b464c1e865136a6a64c4c8795c125",
+    "category": "B_exact",
+    "subfamily": "planted_tight",
+    "level": 4,
+    "split": "test",
+    "uniform": false,
+    "config": {
+      "n": 60,
+      "group": 10,
+      "durations": "all",
+      "replicate": 1
+    },
+    "features": {
+      "T": 60,
+      "N": 60,
+      "M": 85,
+      "L": 1440,
+      "class_load_mean": 1.0,
+      "class_load_cv": 0.0,
+      "class_load_max": 1.0,
+      "teacher_load": 1.0,
+      "eligible_teachers_mean": 10,
+      "single_teacher_share": 0.0,
+      "duration_mean": 2.5,
+      "duration_cv": 0.5887840577551897,
+      "duration_hist": {
+        "1": 540,
+        "2": 240,
+        "3": 240,
+        "4": 300,
+        "5": 60,
+        "6": 60
+      }
+    },
+    "witness": "B_tight_n60_all_s1.solution.txt",
+    "reference": {
+      "session": {
+        "bound": 1440,
+        "optimum": 1440,
+        "status": "PLANTED_WITNESS",
+        "best_known": 1440,
+        "capacity_bound": 1440,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_tight_n60_short_s1",
+    "file": "B_tight_n60_short_s1.txt",
+    "sha256": "a1042615df97ba19b3198eb8134278b8c1815819eb4de1720a581920801767c4",
+    "category": "B_exact",
+    "subfamily": "planted_tight",
+    "level": 4,
+    "split": "test",
+    "uniform": false,
+    "config": {
+      "n": 60,
+      "group": 10,
+      "durations": "short",
+      "replicate": 1
+    },
+    "features": {
+      "T": 60,
+      "N": 60,
+      "M": 75,
+      "L": 1920,
+      "class_load_mean": 1.0,
+      "class_load_cv": 0.0,
+      "class_load_max": 1.0,
+      "teacher_load": 1.0,
+      "eligible_teachers_mean": 10,
+      "single_teacher_share": 0.0,
+      "duration_mean": 1.875,
+      "duration_cv": 0.4371625682868,
+      "duration_hist": {
+        "1": 780,
+        "2": 600,
+        "3": 540
+      }
+    },
+    "witness": "B_tight_n60_short_s1.solution.txt",
+    "reference": {
+      "session": {
+        "bound": 1920,
+        "optimum": 1920,
+        "status": "PLANTED_WITNESS",
+        "best_known": 1920,
+        "capacity_bound": 1920,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_tight_n60_long_s1",
+    "file": "B_tight_n60_long_s1.txt",
+    "sha256": "8ff6080a1433fab103dccd802fcd593cb224c2a6e9f072099a7de3a15722790a",
+    "category": "B_exact",
+    "subfamily": "planted_tight",
+    "level": 4,
+    "split": "test",
+    "uniform": false,
+    "config": {
+      "n": 60,
+      "group": 10,
+      "durations": "long",
+      "replicate": 1
+    },
+    "features": {
+      "T": 60,
+      "N": 60,
+      "M": 64,
+      "L": 1080,
+      "class_load_mean": 1.0,
+      "class_load_cv": 0.0,
+      "class_load_max": 1.0,
+      "teacher_load": 1.0,
+      "eligible_teachers_mean": 10,
+      "single_teacher_share": 0.0,
+      "duration_mean": 3.3333333333333335,
+      "duration_cv": 0.38729833462074165,
+      "duration_hist": {
+        "2": 420,
+        "3": 120,
+        "4": 420,
+        "6": 120
+      }
+    },
+    "witness": "B_tight_n60_long_s1.solution.txt",
+    "reference": {
+      "session": {
+        "bound": 1080,
+        "optimum": 1080,
+        "status": "PLANTED_WITNESS",
+        "best_known": 1080,
+        "capacity_bound": 1080,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_tight_n80_all_s1",
+    "file": "B_tight_n80_all_s1.txt",
+    "sha256": "36b7f9c0797a637e14845c58191f967727de8ef2a90e730b624093889bf527fe",
+    "category": "B_exact",
+    "subfamily": "planted_tight",
+    "level": 4,
+    "split": "test",
+    "uniform": false,
+    "config": {
+      "n": 80,
+      "group": 16,
+      "durations": "all",
+      "replicate": 1
+    },
+    "features": {
+      "T": 80,
+      "N": 80,
+      "M": 84,
+      "L": 2480,
+      "class_load_mean": 1.0,
+      "class_load_cv": 0.0,
+      "class_load_max": 1.0,
+      "teacher_load": 1.0,
+      "eligible_teachers_mean": 16,
+      "single_teacher_share": 0.0,
+      "duration_mean": 1.935483870967742,
+      "duration_cv": 0.5557777333511023,
+      "duration_hist": {
+        "1": 1040,
+        "2": 960,
+        "3": 160,
+        "4": 240,
+        "5": 80
+      }
+    },
+    "witness": "B_tight_n80_all_s1.solution.txt",
+    "reference": {
+      "session": {
+        "bound": 2480,
+        "optimum": 2480,
+        "status": "PLANTED_WITNESS",
+        "best_known": 2480,
+        "capacity_bound": 2480,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_tight_n80_short_s1",
+    "file": "B_tight_n80_short_s1.txt",
+    "sha256": "9739107f9c702b1cc450b5a9cff60a8b1d4ba4c2279640b42590bf1384b85d96",
+    "category": "B_exact",
+    "subfamily": "planted_tight",
+    "level": 4,
+    "split": "test",
+    "uniform": false,
+    "config": {
+      "n": 80,
+      "group": 16,
+      "durations": "short",
+      "replicate": 1
+    },
+    "features": {
+      "T": 80,
+      "N": 80,
+      "M": 84,
+      "L": 3280,
+      "class_load_mean": 1.0,
+      "class_load_cv": 0.0,
+      "class_load_max": 1.0,
+      "teacher_load": 1.0,
+      "eligible_teachers_mean": 16,
+      "single_teacher_share": 0.0,
+      "duration_mean": 1.4634146341463414,
+      "duration_cv": 0.47958315233127197,
+      "duration_hist": {
+        "1": 2160,
+        "2": 720,
+        "3": 400
+      }
+    },
+    "witness": "B_tight_n80_short_s1.solution.txt",
+    "reference": {
+      "session": {
+        "bound": 3280,
+        "optimum": 3280,
+        "status": "PLANTED_WITNESS",
+        "best_known": 3280,
+        "capacity_bound": 3280,
+        "seconds": 0.01
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_tight_n80_long_s1",
+    "file": "B_tight_n80_long_s1.txt",
+    "sha256": "b7be5f969cfcde2bda83e0bdd8f743059342cd43a2a1210cb6a6185ca5f31ce6",
+    "category": "B_exact",
+    "subfamily": "planted_tight",
+    "level": 4,
+    "split": "test",
+    "uniform": false,
+    "config": {
+      "n": 80,
+      "group": 16,
+      "durations": "long",
+      "replicate": 1
+    },
+    "features": {
+      "T": 80,
+      "N": 80,
+      "M": 62,
+      "L": 1680,
+      "class_load_mean": 1.0,
+      "class_load_cv": 0.0,
+      "class_load_max": 1.0,
+      "teacher_load": 1.0,
+      "eligible_teachers_mean": 16,
+      "single_teacher_share": 0.0,
+      "duration_mean": 2.857142857142857,
+      "duration_cv": 0.44907311951024936,
+      "duration_hist": {
+        "2": 1040,
+        "3": 160,
+        "4": 320,
+        "6": 160
+      }
+    },
+    "witness": "B_tight_n80_long_s1.solution.txt",
+    "reference": {
+      "session": {
+        "bound": 1680,
+        "optimum": 1680,
+        "status": "PLANTED_WITNESS",
+        "best_known": 1680,
+        "capacity_bound": 1680,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_uniform_d1_medium_r100",
+    "file": "B_uniform_d1_medium_r100.txt",
+    "sha256": "401e9f2e5e659d812418f5285d8842806b19e1ec7993f789c0a6d1905431a0b5",
+    "category": "B_exact",
+    "subfamily": "uniform",
+    "level": 2,
+    "split": "test",
+    "uniform": true,
+    "features": {
+      "T": 20,
+      "N": 30,
+      "M": 40,
+      "L": 1200,
+      "class_load_mean": 0.6666666666666666,
+      "class_load_cv": 0.0,
+      "class_load_max": 0.6666666666666666,
+      "teacher_load": 1.0,
+      "eligible_teachers_mean": 2.025,
+      "single_teacher_share": 0.35,
+      "duration_mean": 1,
+      "duration_cv": 0.0,
+      "duration_hist": {
+        "1": 1200
+      }
+    },
+    "reference": {
+      "session": {
+        "bound": 1080,
+        "optimum": 1080,
+        "status": "EXACT_FLOW",
+        "best_known": 1080,
+        "capacity_bound": 1200,
+        "seconds": 0.05
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_uniform_d1_large_r120",
+    "file": "B_uniform_d1_large_r120.txt",
+    "sha256": "f00c0429524ae84040f5233375cebbee675b05f926319eeef4ed72834ef58229",
+    "category": "B_exact",
+    "subfamily": "uniform",
+    "level": 2,
+    "split": "test",
+    "uniform": true,
+    "features": {
+      "T": 50,
+      "N": 60,
+      "M": 80,
+      "L": 4294,
+      "class_load_mean": 1.1927777777777777,
+      "class_load_cv": 0.09028057840339927,
+      "class_load_max": 1.3333333333333333,
+      "teacher_load": 1.4313333333333333,
+      "eligible_teachers_mean": 1.975,
+      "single_teacher_share": 0.325,
+      "duration_mean": 1,
+      "duration_cv": 0.0,
+      "duration_hist": {
+        "1": 4294
+      }
+    },
+    "reference": {
+      "session": {
+        "bound": 2938,
+        "optimum": 2938,
+        "status": "EXACT_FLOW",
+        "best_known": 2938,
+        "capacity_bound": 3000,
+        "seconds": 0.03
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_uniform_d6_medium_r100",
+    "file": "B_uniform_d6_medium_r100.txt",
+    "sha256": "1303db788c06f3a5dc59b4879cac42a4e2b7d98e171c243dbbe8a248ca13140e",
+    "category": "B_exact",
+    "subfamily": "uniform",
+    "level": 2,
+    "split": "test",
+    "uniform": true,
+    "features": {
+      "T": 20,
+      "N": 30,
+      "M": 40,
+      "L": 298,
+      "class_load_mean": 0.9933333333333334,
+      "class_load_cv": 0.08594797634138052,
+      "class_load_max": 1.1,
+      "teacher_load": 1.49,
+      "eligible_teachers_mean": 1.975,
+      "single_teacher_share": 0.3,
+      "duration_mean": 6,
+      "duration_cv": 0.0,
+      "duration_hist": {
+        "6": 298
+      }
+    },
+    "reference": {
+      "session": {
+        "bound": 198,
+        "optimum": 198,
+        "status": "EXACT_FLOW",
+        "best_known": 198,
+        "capacity_bound": 200,
+        "seconds": 0.0
+      }
+    }
+  },
+  {
+    "schema_version": 3,
+    "name": "B_uniform_d6_large_r120",
+    "file": "B_uniform_d6_large_r120.txt",
+    "sha256": "c35f293a88afbf6acb527332cab62bc45001167515e36f74712ee2e32bf180a2",
+    "category": "B_exact",
+    "subfamily": "uniform",
+    "level": 2,
+    "split": "test",
+    "uniform": true,
+    "features": {
+      "T": 50,
+      "N": 60,
+      "M": 80,
+      "L": 715,
+      "class_load_mean": 1.1916666666666667,
+      "class_load_cv": 0.08840001730383487,
+      "class_load_max": 1.4,
+      "teacher_load": 1.43,
+      "eligible_teachers_mean": 2.2,
+      "single_teacher_share": 0.2125,
+      "duration_mean": 6,
+      "duration_cv": 0.0,
+      "duration_hist": {
+        "6": 715
+      }
+    },
+    "reference": {
+      "session": {
+        "bound": 493,
+        "optimum": 493,
+        "status": "EXACT_FLOW",
+        "best_known": 493,
+        "capacity_bound": 500,
+        "seconds": 0.01
+      }
+    }
+  }
+]

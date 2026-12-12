@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "name": "B_packed_M_mixed_s0",
+  "file": "B_packed_M_mixed_s0.txt",
+  "sha256": "5fdbf886bd509764d901cba0b13c1f72465b211b5b39e8d1d4d0750ce071e441",
+  "category": "B_exact",
+  "subfamily": "planted_packed",
+  "level": 1,
+  "split": "tune",
+  "uniform": false,
+  "features": {
+    "T": 23,
+    "N": 25,
+    "M": 100,
+    "L": 388,
+    "class_load_mean": 0.7653333333333333,
+    "class_load_cv": 0.13771884441792107,
+    "class_load_max": 0.9333333333333333,
+    "teacher_load": 0.8318840579710145,
+    "eligible_teachers_mean": 2.0918367346938775,
+    "single_teacher_share": 0.29591836734693877,
+    "duration_mean": 2.9587628865979383,
+    "duration_cv": 0.476537365506947,
+    "duration_hist": {
+      "1": 57,
+      "2": 117,
+      "3": 81,
+      "4": 75,
+      "5": 34,
+      "6": 24
+    }
+  },
+  "witness": "B_packed_M_mixed_s0.solution.txt",
+  "reference": {
+    "session": {
+      "bound": 388,
+      "optimum": 388,
+      "status": "PLANTED_WITNESS",
+      "best_known": 388,
+      "capacity_bound": 388,
+      "seconds": 0.0
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "name": "D_c05_hetero_s0",
+  "file": "D_c05_hetero_s0.txt",
+  "sha256": "2ddf679e7031a51c409864b317dc2bdd58fecc26b08ab756d9e9f5a01f3c0e6a",
+  "category": "D_mixed",
+  "subfamily": "graeco_latin",
+  "level": 2,
+  "split": "tune",
+  "uniform": false,
+  "config": {
+    "size": "M",
+    "eligibility": "normal",
+    "rho": 0.8,
+    "tau": 2.5,
+    "durations": "long",
+    "spread": "hetero",
+    "replicate": 0
+  },
+  "cell": 5,
+  "features": {
+    "T": 8,
+    "N": 25,
+    "M": 100,
+    "L": 305,
+    "class_load_mean": 0.8146666666666668,
+    "class_load_cv": 0.2816603122932491,
+    "class_load_max": 1.2,
+    "teacher_load": 2.5458333333333334,
+    "eligible_teachers_mean": 1.96875,
+    "single_teacher_share": 0.34375,
+    "duration_mean": 4.00655737704918,
+    "duration_cv": 0.4087444644288519,
+    "duration_hist": {
+      "1": 24,
+      "2": 58,
+      "3": 19,
+      "4": 66,
+      "5": 67,
+      "6": 71
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 167,
+      "optimum": null,
+      "status": "BOUND",
+      "best_known": 162,
+      "bound_source": "OPTIMAL",
+      "capacity_bound": 170,
+      "seconds": 21.29
+    }
+  }
+}

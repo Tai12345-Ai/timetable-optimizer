@@ -1,0 +1,960 @@
+[
+  {
+    "file": "ArtificialAbramson15.xml",
+    "id": "ArtificialAbramson15_XHSTT2014A",
+    "events": 450,
+    "usable_events": 450,
+    "usable_share": 1.0,
+    "periods": 30,
+    "subfamily": "artificial",
+    "decision": "included",
+    "reason": "R1-R3 met",
+    "instances": [
+      {
+        "name": "F_abramson15_native",
+        "T": 15,
+        "N": 15,
+        "M": 71,
+        "L": 450
+      },
+      {
+        "name": "F_abramson15_stretch2",
+        "T": 15,
+        "N": 15,
+        "M": 71,
+        "L": 450
+      },
+      {
+        "name": "F_abramson15_stretch2_pool3",
+        "T": 15,
+        "N": 15,
+        "M": 51,
+        "L": 450
+      }
+    ]
+  },
+  {
+    "file": "ArtificialAll11.xml",
+    "id": "ArtificialAll11_XHSTT2014A",
+    "events": 1331,
+    "usable_events": 1331,
+    "usable_share": 1.0,
+    "periods": 121,
+    "subfamily": "artificial",
+    "decision": "excluded",
+    "reason": "R2: original week has 121 periods (> 60)",
+    "instances": []
+  },
+  {
+    "file": "ArtificialAll15.xml",
+    "id": "ArtificialAll15_XHSTT2014A",
+    "events": 3375,
+    "usable_events": 3375,
+    "usable_share": 1.0,
+    "periods": 225,
+    "subfamily": "artificial",
+    "decision": "excluded",
+    "reason": "R2: original week has 225 periods (> 60)",
+    "instances": []
+  },
+  {
+    "file": "ArtificialORLibrary-hdtt4.xml",
+    "id": "Artificialhdtt4_XHSTT2014A",
+    "events": 59,
+    "usable_events": 59,
+    "usable_share": 1.0,
+    "periods": 30,
+    "subfamily": "artificial",
+    "decision": "included",
+    "reason": "R1-R3 met",
+    "instances": [
+      {
+        "name": "F_hdtt4_block2",
+        "T": 4,
+        "N": 4,
+        "M": 58,
+        "L": 118
+      },
+      {
+        "name": "F_hdtt4_unit2",
+        "T": 4,
+        "N": 4,
+        "M": 80,
+        "L": 240
+      }
+    ]
+  },
+  {
+    "file": "ArtificialORLibrary-hdtt5.xml",
+    "id": "Artificialhdtt5_XHSTT2014A",
+    "events": 88,
+    "usable_events": 88,
+    "usable_share": 1.0,
+    "periods": 30,
+    "subfamily": "artificial",
+    "decision": "included",
+    "reason": "R1-R3 met",
+    "instances": [
+      {
+        "name": "F_hdtt5_block2",
+        "T": 5,
+        "N": 5,
+        "M": 68,
+        "L": 176
+      },
+      {
+        "name": "F_hdtt5_unit2",
+        "T": 5,
+        "N": 5,
+        "M": 96,
+        "L": 300
+      }
+    ]
+  },
+  {
+    "file": "ArtificialORLibrary-hdtt6.xml",
+    "id": "Artificialhdtt6_XHSTT2014A",
+    "events": 125,
+    "usable_events": 125,
+    "usable_share": 1.0,
+    "periods": 30,
+    "subfamily": "artificial",
+    "decision": "included",
+    "reason": "R1-R3 met",
+    "instances": [
+      {
+        "name": "F_hdtt6_block2",
+        "T": 6,
+        "N": 6,
+        "M": 90,
+        "L": 250
+      },
+      {
+        "name": "F_hdtt6_unit2",
+        "T": 6,
+        "N": 6,
+        "M": 90,
+        "L": 360
+      }
+    ]
+  },
+  {
+    "file": "ArtificialORLibrary-hdtt7.xml",
+    "id": "Artificialhdtt7_XHSTT2014A",
+    "events": 154,
+    "usable_events": 154,
+    "usable_share": 1.0,
+    "periods": 30,
+    "subfamily": "artificial",
+    "decision": "included",
+    "reason": "R1-R3 met",
+    "instances": [
+      {
+        "name": "F_hdtt7_block2",
+        "T": 7,
+        "N": 7,
+        "M": 98,
+        "L": 308
+      }
+    ]
+  },
+  {
+    "file": "ArtificialORLibrary-hdtt8.xml",
+    "id": "Artificialhdtt8_XHSTT2014A",
+    "events": 197,
+    "usable_events": 197,
+    "usable_share": 1.0,
+    "periods": 30,
+    "subfamily": "artificial",
+    "decision": "excluded",
+    "reason": "R3: more than 100 subjects or teachers after conversion",
+    "instances": []
+  },
+  {
+    "file": "ArtificialSudoku4x4.xml",
+    "id": "ArtificialSudoku4x4_XHSTT2014A",
+    "events": 16,
+    "usable_events": 16,
+    "usable_share": 1.0,
+    "periods": 4,
+    "subfamily": "artificial",
+    "decision": "included",
+    "reason": "R1-R3 met",
+    "instances": [
+      {
+        "name": "F_sudoku4x4_native",
+        "T": 4,
+        "N": 4,
+        "M": 4,
+        "L": 16
+      },
+      {
+        "name": "F_sudoku4x4_full",
+        "T": 4,
+        "N": 4,
+        "M": 60,
+        "L": 240
+      },
+      {
+        "name": "F_sudoku4x4_full_pool3",
+        "T": 4,
+        "N": 4,
+        "M": 60,
+        "L": 240
+      }
+    ]
+  },
+  {
+    "file": "AustraliaBGHS98.xml",
+    "id": "AU-BG-98",
+    "events": 387,
+    "usable_events": 0,
+    "usable_share": 0.0,
+    "periods": 40,
+    "subfamily": "real_school",
+    "decision": "excluded",
+    "reason": "R1: only 0 % of events are one class + one teacher",
+    "instances": []
+  },
+  {
+    "file": "AustraliaSAHS96.xml",
+    "id": "AU-SA-96",
+    "events": 296,
+    "usable_events": 96,
+    "usable_share": 0.324,
+    "periods": 60,
+    "subfamily": "real_school",
+    "decision": "excluded",
+    "reason": "R1: only 32 % of events are one class + one teacher",
+    "instances": []
+  },
+  {
+    "file": "AustraliaTES99.xml",
+    "id": "AU-TE-99",
+    "events": 308,
+    "usable_events": 104,
+    "usable_share": 0.338,
+    "periods": 30,
+    "subfamily": "real_school",
+    "decision": "excluded",
+    "reason": "R1: only 34 % of events are one class + one teacher",
+    "instances": []
+  },
+  {
+    "file": "BrazilInstance1.xml",
+    "id": "BrazilInstance1_XHSTT-v2014",
+    "events": 21,
+    "usable_events": 21,
+    "usable_share": 1.0,
+    "periods": 25,
+    "subfamily": "real_school",
+    "decision": "included",
+    "reason": "R1-R3 met",
+    "instances": [
+      {
+        "name": "F_brazil1_native",
+        "T": 8,
+        "N": 3,
+        "M": 8,
+        "L": 21
+      },
+      {
+        "name": "F_brazil1_full",
+        "T": 8,
+        "N": 3,
+        "M": 21,
+        "L": 51
+      },
+      {
+        "name": "F_brazil1_full_pool3",
+        "T": 8,
+        "N": 3,
+        "M": 21,
+        "L": 51
+      }
+    ]
+  },
+  {
+    "file": "BrazilInstance2.xml",
+    "id": "BR-SA-00",
+    "events": 63,
+    "usable_events": 63,
+    "usable_share": 1.0,
+    "periods": 25,
+    "subfamily": "real_school",
+    "decision": "included",
+    "reason": "R1-R3 met",
+    "instances": [
+      {
+        "name": "F_brazil2_native",
+        "T": 14,
+        "N": 6,
+        "M": 19,
+        "L": 63
+      },
+      {
+        "name": "F_brazil2_full",
+        "T": 14,
+        "N": 6,
+        "M": 49,
+        "L": 148
+      },
+      {
+        "name": "F_brazil2_full_pool3",
+        "T": 14,
+        "N": 6,
+        "M": 46,
+        "L": 148
+      }
+    ]
+  },
+  {
+    "file": "BrazilInstance3.xml",
+    "id": "BrazilInstance3_XHSTT-v2014",
+    "events": 69,
+    "usable_events": 69,
+    "usable_share": 1.0,
+    "periods": 25,
+    "subfamily": "real_school",
+    "decision": "included",
+    "reason": "R1-R3 met",
+    "instances": [
+      {
+        "name": "F_brazil3_native",
+        "T": 16,
+        "N": 8,
+        "M": 20,
+        "L": 69
+      },
+      {
+        "name": "F_brazil3_full",
+        "T": 16,
+        "N": 8,
+        "M": 49,
+        "L": 174
+      },
+      {
+        "name": "F_brazil3_full_pool3",
+        "T": 16,
+        "N": 8,
+        "M": 45,
+        "L": 174
+      }
+    ]
+  },
+  {
+    "file": "BrazilInstance4.xml",
+    "id": "BR-SM-00",
+    "events": 127,
+    "usable_events": 127,
+    "usable_share": 1.0,
+    "periods": 25,
+    "subfamily": "real_school",
+    "decision": "included",
+    "reason": "R1-R3 met",
+    "instances": [
+      {
+        "name": "F_brazil4_native",
+        "T": 23,
+        "N": 12,
+        "M": 28,
+        "L": 127
+      },
+      {
+        "name": "F_brazil4_full",
+        "T": 23,
+        "N": 12,
+        "M": 71,
+        "L": 309
+      },
+      {
+        "name": "F_brazil4_full_pool3",
+        "T": 23,
+        "N": 12,
+        "M": 65,
+        "L": 309
+      }
+    ]
+  },
+  {
+    "file": "BrazilInstance5.xml",
+    "id": "BrazilInstance5_XHSTT-v2014",
+    "events": 119,
+    "usable_events": 119,
+    "usable_share": 1.0,
+    "periods": 25,
+    "subfamily": "real_school",
+    "decision": "included",
+    "reason": "R1-R3 met",
+    "instances": [
+      {
+        "name": "F_brazil5_native",
+        "T": 31,
+        "N": 13,
+        "M": 37,
+        "L": 119
+      },
+      {
+        "name": "F_brazil5_full",
+        "T": 31,
+        "N": 13,
+        "M": 95,
+        "L": 286
+      },
+      {
+        "name": "F_brazil5_full_pool3",
+        "T": 31,
+        "N": 13,
+        "M": 83,
+        "L": 286
+      }
+    ]
+  },
+  {
+    "file": "BrazilInstance6.xml",
+    "id": "BR-SN-00",
+    "events": 140,
+    "usable_events": 140,
+    "usable_share": 1.0,
+    "periods": 25,
+    "subfamily": "real_school",
+    "decision": "included",
+    "reason": "R1-R3 met",
+    "instances": [
+      {
+        "name": "F_brazil6_native",
+        "T": 30,
+        "N": 14,
+        "M": 34,
+        "L": 140
+      },
+      {
+        "name": "F_brazil6_full",
+        "T": 30,
+        "N": 14,
+        "M": 83,
+        "L": 328
+      },
+      {
+        "name": "F_brazil6_full_pool3",
+        "T": 30,
+        "N": 14,
+        "M": 73,
+        "L": 328
+      }
+    ]
+  },
+  {
+    "file": "BrazilInstance7.xml",
+    "id": "BrazilInstance7_XHSTT-v2014",
+    "events": 205,
+    "usable_events": 205,
+    "usable_share": 1.0,
+    "periods": 25,
+    "subfamily": "real_school",
+    "decision": "included",
+    "reason": "R1-R3 met",
+    "instances": [
+      {
+        "name": "F_brazil7_native",
+        "T": 33,
+        "N": 20,
+        "M": 47,
+        "L": 205
+      },
+      {
+        "name": "F_brazil7_full_pool3",
+        "T": 33,
+        "N": 20,
+        "M": 85,
+        "L": 476
+      }
+    ]
+  },
+  {
+    "file": "CzechVillageSchool.xml",
+    "id": "CzechVillageSchool",
+    "events": 67,
+    "usable_events": 28,
+    "usable_share": 0.418,
+    "periods": 30,
+    "subfamily": "real_school",
+    "decision": "excluded",
+    "reason": "R1: only 42 % of events are one class + one teacher",
+    "instances": []
+  },
+  {
+    "file": "DenmarkFalkonergaardensGymnasium2012.xml",
+    "id": "DK-FG-12",
+    "events": 1077,
+    "usable_events": 0,
+    "usable_share": 0.0,
+    "periods": 50,
+    "subfamily": "real_school",
+    "decision": "excluded",
+    "reason": "R1: only 0 % of events are one class + one teacher",
+    "instances": []
+  },
+  {
+    "file": "DenmarkHasserisGymnasium2012.xml",
+    "id": "DK-HG-12",
+    "events": 1235,
+    "usable_events": 0,
+    "usable_share": 0.0,
+    "periods": 50,
+    "subfamily": "real_school",
+    "decision": "excluded",
+    "reason": "R1: only 0 % of events are one class + one teacher",
+    "instances": []
+  },
+  {
+    "file": "DenmarkVejenGymnasium2009.xml",
+    "id": "DK-VG-09",
+    "events": 918,
+    "usable_events": 0,
+    "usable_share": 0.0,
+    "periods": 60,
+    "subfamily": "real_school",
+    "decision": "excluded",
+    "reason": "R1: only 0 % of events are one class + one teacher",
+    "instances": []
+  },
+  {
+    "file": "EnglandStPaul.xml",
+    "id": "UK-SP-06",
+    "events": 1227,
+    "usable_events": 1224,
+    "usable_share": 0.998,
+    "periods": 25,
+    "subfamily": "real_school",
+    "decision": "excluded",
+    "reason": "R3: more than 100 subjects or teachers after conversion",
+    "instances": []
+  },
+  {
+    "file": "FinlandArtificialSchool.xml",
+    "id": "FinlandArtificialSchool_XHSTT-v2014",
+    "events": 169,
+    "usable_events": 139,
+    "usable_share": 0.822,
+    "periods": 20,
+    "subfamily": "real_school",
+    "decision": "excluded",
+    "reason": "R1: only 82 % of events are one class + one teacher",
+    "instances": []
+  },
+  {
+    "file": "FinlandCollege.xml",
+    "id": "FI-PB-98",
+    "events": 387,
+    "usable_events": 354,
+    "usable_share": 0.915,
+    "periods": 40,
+    "subfamily": "real_school",
+    "decision": "included",
+    "reason": "R1-R3 met",
+    "instances": [
+      {
+        "name": "F_finland_college_native_pool3",
+        "T": 44,
+        "N": 31,
+        "M": 75,
+        "L": 354
+      },
+      {
+        "name": "F_finland_college_stretch2_pool3",
+        "T": 44,
+        "N": 31,
+        "M": 71,
+        "L": 354
+      }
+    ]
+  },
+  {
+    "file": "FinlandElementarySchool.xml",
+    "id": "FinlandElementarySchool_XHSTT-v2014",
+    "events": 291,
+    "usable_events": 291,
+    "usable_share": 1.0,
+    "periods": 35,
+    "subfamily": "real_school",
+    "decision": "included",
+    "reason": "R1-R3 met",
+    "instances": [
+      {
+        "name": "F_finland_elementary_native_pool3",
+        "T": 21,
+        "N": 60,
+        "M": 70,
+        "L": 291
+      },
+      {
+        "name": "F_finland_elementary_stretch2_pool3",
+        "T": 21,
+        "N": 60,
+        "M": 72,
+        "L": 291
+      }
+    ]
+  },
+  {
+    "file": "FinlandHighSchool.xml",
+    "id": "FI-WP-06",
+    "events": 172,
+    "usable_events": 172,
+    "usable_share": 1.0,
+    "periods": 35,
+    "subfamily": "real_school",
+    "decision": "included",
+    "reason": "R1-R3 met",
+    "instances": [
+      {
+        "name": "F_finland_high_native",
+        "T": 18,
+        "N": 10,
+        "M": 84,
+        "L": 172
+      },
+      {
+        "name": "F_finland_high_stretch2",
+        "T": 18,
+        "N": 10,
+        "M": 84,
+        "L": 172
+      },
+      {
+        "name": "F_finland_high_stretch2_pool3",
+        "T": 18,
+        "N": 10,
+        "M": 55,
+        "L": 172
+      }
+    ]
+  },
+  {
+    "file": "FinlandSecondarySchool.xml",
+    "id": "FI-MP-06",
+    "events": 280,
+    "usable_events": 280,
+    "usable_share": 1.0,
+    "periods": 35,
+    "subfamily": "real_school",
+    "decision": "included",
+    "reason": "R1-R3 met",
+    "instances": [
+      {
+        "name": "F_finland_secondary_native",
+        "T": 21,
+        "N": 14,
+        "M": 64,
+        "L": 280
+      },
+      {
+        "name": "F_finland_secondary_stretch2",
+        "T": 21,
+        "N": 14,
+        "M": 64,
+        "L": 280
+      },
+      {
+        "name": "F_finland_secondary_stretch2_pool3",
+        "T": 21,
+        "N": 14,
+        "M": 52,
+        "L": 280
+      }
+    ]
+  },
+  {
+    "file": "FinlandSecondarySchool2.xml",
+    "id": "FinlandSecondarySchool2_XHSTT-v2014",
+    "events": 469,
+    "usable_events": 469,
+    "usable_share": 1.0,
+    "periods": 40,
+    "subfamily": "real_school",
+    "decision": "included",
+    "reason": "R1-R3 met",
+    "instances": [
+      {
+        "name": "F_finland_secondary2_native_pool3",
+        "T": 22,
+        "N": 36,
+        "M": 64,
+        "L": 469
+      },
+      {
+        "name": "F_finland_secondary2_stretch2_pool3",
+        "T": 22,
+        "N": 36,
+        "M": 65,
+        "L": 469
+      }
+    ]
+  },
+  {
+    "file": "GreeceFirstHighSchoolAigio2010.xml",
+    "id": "GreeceFirstHighSchoolAigio2010_XHSTT-v2014",
+    "events": 283,
+    "usable_events": 0,
+    "usable_share": 0.0,
+    "periods": 35,
+    "subfamily": "real_school",
+    "decision": "excluded",
+    "reason": "R1: only 0 % of events are one class + one teacher",
+    "instances": []
+  },
+  {
+    "file": "GreeceHighSchool1.xml",
+    "id": "GR-H1-97",
+    "events": 372,
+    "usable_events": 106,
+    "usable_share": 0.285,
+    "periods": 35,
+    "subfamily": "real_school",
+    "decision": "excluded",
+    "reason": "R1: only 28 % of events are one class + one teacher",
+    "instances": []
+  },
+  {
+    "file": "GreeceThirdHighSchoolPatras2010.xml",
+    "id": "GR-P3-10",
+    "events": 178,
+    "usable_events": 0,
+    "usable_share": 0.0,
+    "periods": 35,
+    "subfamily": "real_school",
+    "decision": "excluded",
+    "reason": "R1: only 0 % of events are one class + one teacher",
+    "instances": []
+  },
+  {
+    "file": "GreeceThirdHighSchoolPreveza2008.xml",
+    "id": "GreeceThirdHighSchoolPreveza2008_XHSTT-v2014",
+    "events": 164,
+    "usable_events": 0,
+    "usable_share": 0.0,
+    "periods": 35,
+    "subfamily": "real_school",
+    "decision": "excluded",
+    "reason": "R1: only 0 % of events are one class + one teacher",
+    "instances": []
+  },
+  {
+    "file": "GreeceWesternGreeceUniversityInstance3.xml",
+    "id": "WesternGreeceUniversityInstance3_XHSTT-v2014",
+    "events": 210,
+    "usable_events": 210,
+    "usable_share": 1.0,
+    "periods": 35,
+    "subfamily": "real_school",
+    "decision": "included",
+    "reason": "R1-R3 met",
+    "instances": [
+      {
+        "name": "F_greece_wgu3_native",
+        "T": 19,
+        "N": 6,
+        "M": 72,
+        "L": 210
+      },
+      {
+        "name": "F_greece_wgu3_stretch2",
+        "T": 19,
+        "N": 6,
+        "M": 72,
+        "L": 210
+      },
+      {
+        "name": "F_greece_wgu3_stretch2_pool3",
+        "T": 19,
+        "N": 6,
+        "M": 57,
+        "L": 210
+      }
+    ]
+  },
+  {
+    "file": "GreeceWesternGreeceUniversityInstance4.xml",
+    "id": "GR-PA-08",
+    "events": 262,
+    "usable_events": 104,
+    "usable_share": 0.397,
+    "periods": 35,
+    "subfamily": "real_school",
+    "decision": "excluded",
+    "reason": "R1: only 40 % of events are one class + one teacher",
+    "instances": []
+  },
+  {
+    "file": "GreeceWesternGreeceUniversityInstance5.xml",
+    "id": "WesternGreeceUniversityInstance5_XHSTT-v2014",
+    "events": 184,
+    "usable_events": 184,
+    "usable_share": 1.0,
+    "periods": 35,
+    "subfamily": "real_school",
+    "decision": "included",
+    "reason": "R1-R3 met",
+    "instances": [
+      {
+        "name": "F_greece_wgu5_native",
+        "T": 18,
+        "N": 6,
+        "M": 57,
+        "L": 184
+      },
+      {
+        "name": "F_greece_wgu5_full_pool3",
+        "T": 18,
+        "N": 6,
+        "M": 84,
+        "L": 360
+      }
+    ]
+  },
+  {
+    "file": "ItalyInstance1.xml",
+    "id": "ItalyInstance1_XHSTT-v2014",
+    "events": 42,
+    "usable_events": 27,
+    "usable_share": 0.643,
+    "periods": 36,
+    "subfamily": "real_school",
+    "decision": "excluded",
+    "reason": "R1: only 64 % of events are one class + one teacher",
+    "instances": []
+  },
+  {
+    "file": "ItalyInstance4.xml",
+    "id": "IT-I4-96",
+    "events": 748,
+    "usable_events": 699,
+    "usable_share": 0.934,
+    "periods": 36,
+    "subfamily": "real_school",
+    "decision": "excluded",
+    "reason": "R3: more than 100 subjects or teachers after conversion",
+    "instances": []
+  },
+  {
+    "file": "KosovaInstance1.xml",
+    "id": "KS-PR-11",
+    "events": 809,
+    "usable_events": 809,
+    "usable_share": 1.0,
+    "periods": 62,
+    "subfamily": "real_school",
+    "decision": "excluded",
+    "reason": "R2: original week has 62 periods (> 60)",
+    "instances": []
+  },
+  {
+    "file": "NetherlandsGEPRO.xml",
+    "id": "GEPRO_XHSTT-v2014",
+    "events": 2675,
+    "usable_events": 1528,
+    "usable_share": 0.571,
+    "periods": 44,
+    "subfamily": "real_school",
+    "decision": "excluded",
+    "reason": "R1: only 57 % of events are one class + one teacher",
+    "instances": []
+  },
+  {
+    "file": "NetherlandsKottenpark2003.xml",
+    "id": "NL-KP-03",
+    "events": 1156,
+    "usable_events": 541,
+    "usable_share": 0.468,
+    "periods": 38,
+    "subfamily": "real_school",
+    "decision": "excluded",
+    "reason": "R1: only 47 % of events are one class + one teacher",
+    "instances": []
+  },
+  {
+    "file": "NetherlandsKottenpark2005.xml",
+    "id": "NL-KP-05",
+    "events": 1235,
+    "usable_events": 609,
+    "usable_share": 0.493,
+    "periods": 37,
+    "subfamily": "real_school",
+    "decision": "excluded",
+    "reason": "R1: only 49 % of events are one class + one teacher",
+    "instances": []
+  },
+  {
+    "file": "NetherlandsKottenpark2008.xml",
+    "id": "Kottenpark2008_XHSTT-v2014",
+    "events": 1027,
+    "usable_events": 562,
+    "usable_share": 0.547,
+    "periods": 40,
+    "subfamily": "real_school",
+    "decision": "excluded",
+    "reason": "R1: only 55 % of events are one class + one teacher",
+    "instances": []
+  },
+  {
+    "file": "NetherlandsKottenpark2009.xml",
+    "id": "NL-KP-09",
+    "events": 1148,
+    "usable_events": 639,
+    "usable_share": 0.557,
+    "periods": 38,
+    "subfamily": "real_school",
+    "decision": "excluded",
+    "reason": "R1: only 56 % of events are one class + one teacher",
+    "instances": []
+  },
+  {
+    "file": "SouthAfricaLewitt2009.xml",
+    "id": "ZA-LW-09",
+    "events": 185,
+    "usable_events": 167,
+    "usable_share": 0.903,
+    "periods": 148,
+    "subfamily": "real_school",
+    "decision": "excluded",
+    "reason": "R2: original week has 148 periods (> 60)",
+    "instances": []
+  },
+  {
+    "file": "SouthAfricaWoodlands2009.xml",
+    "id": "ZA-WD-09",
+    "events": 278,
+    "usable_events": 213,
+    "usable_share": 0.766,
+    "periods": 42,
+    "subfamily": "real_school",
+    "decision": "excluded",
+    "reason": "R1: only 77 % of events are one class + one teacher",
+    "instances": []
+  },
+  {
+    "file": "SpainSchool.xml",
+    "id": "ES-SS-08",
+    "events": 225,
+    "usable_events": 116,
+    "usable_share": 0.516,
+    "periods": 35,
+    "subfamily": "real_school",
+    "decision": "excluded",
+    "reason": "R1: only 52 % of events are one class + one teacher",
+    "instances": []
+  },
+  {
+    "file": "USAWestside2009.xml",
+    "id": "US-WS-09",
+    "events": 628,
+    "usable_events": 0,
+    "usable_share": 0.0,
+    "periods": 100,
+    "subfamily": "real_school",
+    "decision": "excluded",
+    "reason": "R1: only 0 % of events are one class + one teacher",
+    "instances": []
+  }
+]

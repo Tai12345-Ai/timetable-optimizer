@@ -1,0 +1,2 @@
+group,n,greedy,cp_sat,mip,ils,sa,lns,tabu_gls,memetic,hybrid,hybrid_v2
+A_sanity L1,10,0.96,0.96,0.96,0.61,0.42,0.96,0.93,0.89,0.00,0.00

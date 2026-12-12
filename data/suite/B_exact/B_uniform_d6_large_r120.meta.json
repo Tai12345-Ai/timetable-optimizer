@@ -1,0 +1,38 @@
+{
+  "schema_version": 3,
+  "name": "B_uniform_d6_large_r120",
+  "file": "B_uniform_d6_large_r120.txt",
+  "sha256": "c35f293a88afbf6acb527332cab62bc45001167515e36f74712ee2e32bf180a2",
+  "category": "B_exact",
+  "subfamily": "uniform",
+  "level": 2,
+  "split": "test",
+  "uniform": true,
+  "features": {
+    "T": 50,
+    "N": 60,
+    "M": 80,
+    "L": 715,
+    "class_load_mean": 1.1916666666666667,
+    "class_load_cv": 0.08840001730383487,
+    "class_load_max": 1.4,
+    "teacher_load": 1.43,
+    "eligible_teachers_mean": 2.2,
+    "single_teacher_share": 0.2125,
+    "duration_mean": 6,
+    "duration_cv": 0.0,
+    "duration_hist": {
+      "6": 715
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 493,
+      "optimum": 493,
+      "status": "EXACT_FLOW",
+      "best_known": 493,
+      "capacity_bound": 500,
+      "seconds": 0.01
+    }
+  }
+}

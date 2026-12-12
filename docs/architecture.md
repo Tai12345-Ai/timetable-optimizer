@@ -41,10 +41,10 @@ Trong LNS, CP repair trả ứng viên cho vòng tìm kiếm LNS, sau đó LNS g
 | `cli.py` | Parse tham số, gọi solve, validate, xuất kết quả và mã thoát | Một thuật toán tìm kiếm ẩn riêng cho CLI |
 | `app.py` | Nhập dữ liệu, gọi solver, lưu phiên chạy và trình bày | Tự sửa lịch sau validator mà không kiểm lại |
 | `generator.py` | Sinh input đúng schema, metadata, nhân chứng planted | Gắn nhãn dữ liệu tổng hợp là benchmark chính thức |
-| `scripts/benchmark.py` | Cấu hình thí nghiệm, đo từng lượt, receipt/hash/CSV | Điền giá trị cho lượt chưa chạy |
-| `scripts/run_experiments.py` | Gọi tuần tự các nhóm main/repeats/cold start/stress, phân tích main và tổng hợp bổ sung khi yêu cầu | Trộn số đo nhiều budget vào một thư mục |
-| `scripts/analyze_results.py` | Tổng hợp số đã đo và vẽ hình | Phân tích bộ đang chạy dở như bộ đầy đủ |
-| `scripts/verify_artifacts.py` | Kiểm hash tệp, witness và output đã serialize so với JSON/validator | Suy tính đúng của tệp đầu ra chỉ từ unit test đã chạy trước đó |
+| `scripts/legacy/set1_benchmark.py` | Cấu hình thí nghiệm, đo từng lượt, receipt/hash/CSV | Điền giá trị cho lượt chưa chạy |
+| `scripts/legacy/set1_run_experiments.py` | Gọi tuần tự các nhóm main/repeats/cold start/stress, phân tích main và tổng hợp bổ sung khi yêu cầu | Trộn số đo nhiều budget vào một thư mục |
+| `scripts/legacy/set1_analyze.py` | Tổng hợp số đã đo và vẽ hình | Phân tích bộ đang chạy dở như bộ đầy đủ |
+| `scripts/legacy/set1_verify_artifacts.py` | Kiểm hash tệp, witness và output đã serialize so với JSON/validator | Suy tính đúng của tệp đầu ra chỉ từ unit test đã chạy trước đó |
 
 ## 2. Schema và chỉ số
 
@@ -174,7 +174,7 @@ Một hint đã chạm cận trên toàn cục có thể kết thúc với chứ
 
 ## 6. Luồng benchmark và provenance
 
-`scripts/benchmark.py` đọc các `.txt`, bỏ qua `.solution.txt`, rồi đọc metadata đi kèm. Nó chạy tuần tự từng instance/method/seed và gọi validator. Một receipt JSON của lượt thành công gồm lịch, trace, số đo, `input_sha256`, `code_sha256`, `benchmark_record` và danh sách lỗi validation.
+`scripts/legacy/set1_benchmark.py` đọc các `.txt`, bỏ qua `.solution.txt`, rồi đọc metadata đi kèm. Nó chạy tuần tự từng instance/method/seed và gọi validator. Một receipt JSON của lượt thành công gồm lịch, trace, số đo, `input_sha256`, `code_sha256`, `benchmark_record` và danh sách lỗi validation.
 
 Sau mỗi lượt, script ghi JSON riêng và cập nhật CSV. Khi toàn bộ vòng chạy kết thúc, `environment.json` thêm `finished_utc`, số lượt và số lỗi. Script phân tích yêu cầu có mốc kết thúc và không chấp nhận bảng chứa lịch không hợp lệ. Không dùng `benchmark.csv` đang tăng dòng như bằng chứng đã hoàn thành đủ bộ.
 
@@ -182,9 +182,9 @@ Sau mỗi lượt, script ghi JSON riêng và cập nhật CSV. Khi toàn bộ v
 
 Hash mã benchmark bao gồm các `.py` dưới `timetable/`, không phải một chữ ký cho toàn bộ gói dự án. Tài liệu, test và downloader có thể thay đổi mà hash này không đổi; giữ package cuối và metadata môi trường khi cần tái lập.
 
-Runner cấp cao `scripts/run_experiments.py` ghi mỗi nhóm vào một thư mục con của output mới, rồi gọi phân tích. Khi có `--supplemental`, nó tạo thêm `supplemental_summary.json` và `supplemental_results.md` trong output ấy. Kết quả đi kèm ban đầu giữ ở `results/`; bản diễn giải bổ sung của gói nằm tại `docs/supplemental_results.md`.
+Runner cấp cao `scripts/legacy/set1_run_experiments.py` ghi mỗi nhóm vào một thư mục con của output mới, rồi gọi phân tích. Khi có `--supplemental`, nó tạo thêm `supplemental_summary.json` và `supplemental_results.md` trong output ấy. Kết quả đi kèm ban đầu giữ ở `results/legacy/set1/`; bản diễn giải bổ sung của gói nằm tại `docs/legacy_supplemental_results.md`.
 
-`scripts/verify_artifacts.py` đọc lại tệp thật đã lưu: PDF/dữ liệu theo checksum, lịch nhân chứng và `.solution.txt` của từng lượt. Nó đối chiếu lịch trong JSON và dùng validator trên output đã parse. Receipt tại `results/artifact_verification.json` bổ sung cho `results/verification.json` của unit test; hai loại kiểm tra giải quyết những rủi ro khác nhau.
+`scripts/legacy/set1_verify_artifacts.py` đọc lại tệp thật đã lưu: PDF/dữ liệu theo checksum, lịch nhân chứng và `.solution.txt` của từng lượt. Nó đối chiếu lịch trong JSON và dùng validator trên output đã parse. Receipt tại `results/legacy/set1/artifact_verification.json` bổ sung cho `results/legacy/set1/test_verification.json` của unit test; hai loại kiểm tra giải quyết những rủi ro khác nhau.
 
 ## 7. Dữ liệu ngoài và ranh giới an toàn
 

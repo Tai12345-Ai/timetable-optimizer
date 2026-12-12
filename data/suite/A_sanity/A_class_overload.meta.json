@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "name": "A_class_overload",
+  "file": "A_class_overload.txt",
+  "sha256": "a4ef7767d6b4caa41834691338839edfee1ef4694d58b3d9dc6273b12c3a3274",
+  "category": "A_sanity",
+  "subfamily": "edge",
+  "level": 1,
+  "split": "sanity",
+  "uniform": false,
+  "note": "one class wants 72 periods",
+  "features": {
+    "T": 3,
+    "N": 1,
+    "M": 12,
+    "L": 12,
+    "class_load_mean": 1.2,
+    "class_load_cv": 0.0,
+    "class_load_max": 1.2,
+    "teacher_load": 0.4,
+    "eligible_teachers_mean": 1,
+    "single_teacher_share": 1.0,
+    "duration_mean": 6,
+    "duration_cv": 0.0,
+    "duration_hist": {
+      "6": 12
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 10,
+      "optimum": 10,
+      "status": "EXACT_FLOW",
+      "best_known": 10,
+      "capacity_bound": 10,
+      "seconds": 0.0
+    },
+    "day": {
+      "bound": 10,
+      "optimum": 10,
+      "status": "EXACT_FLOW",
+      "best_known": 10,
+      "capacity_bound": 10,
+      "seconds": 0.0
+    },
+    "week": {
+      "bound": 10,
+      "optimum": 10,
+      "status": "EXACT_FLOW",
+      "best_known": 10,
+      "capacity_bound": 10,
+      "seconds": 0.0
+    }
+  }
+}

@@ -322,7 +322,7 @@ Trace thể hiện nghiệm incumbent tốt nhất theo thời gian để vẽ �
 ## 11. Dữ liệu: ba nguồn có vai trò khác nhau
 
 1. **Ví dụ đề gốc:** tệp `data/examples/sample.txt`, đối chiếu C01 trang 27; 12 yêu cầu và nghiệm mẫu xếp đủ. Dùng kiểm tra định dạng và minh họa.
-2. **Dữ liệu tổng hợp đúng schema Topic8:** `data/generated/`, có seed và metadata. Dùng thí nghiệm chính của sáu solver. Bộ dữ liệu do dự án sinh không phải benchmark đã được cộng đồng công nhận.
+2. **Dữ liệu tổng hợp đúng schema Topic8:** `data/legacy/set1_synthetic/`, có seed và metadata. Dùng thí nghiệm chính của sáu solver. Bộ dữ liệu do dự án sinh không phải benchmark đã được cộng đồng công nhận.
 3. **XHSTT chính thức:** hai ZIP gốc tại `data/external/archives/`, bản XML và receipt SHA-256. Đây là tài liệu dữ liệu mở rộng; không được đưa thẳng vào CLI Topic8 hay lấy điểm K so với bảng HSEval.
 
 [XHSTT-2014](https://www.utwente.nl/en/eemcs/dmmp/hstt/archives/XHSTT-2014/) có 25 instance, [XHSTT-2014A](https://www.utwente.nl/en/eemcs/dmmp/hstt/archives/XHSTT-2014A/) có 9 instance nhân tạo. Hai archive đã được tải và đếm đúng các số này trong XML. [Tutorial XHSTT](https://www.utwente.nl/en/eemcs/dmmp/hstt/tutorial/) cho thấy sự khác nhau về chia event, nhiều kiểu tài nguyên và hàm phạt cứng/mềm. Bản dự án chỉ tải/kiểm kê, không công bố bộ chuyển đổi bảo toàn ngữ nghĩa. Chi tiết tại [external_data.md](external_data.md).

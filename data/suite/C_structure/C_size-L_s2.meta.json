@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "name": "C_size-L_s2",
+  "file": "C_size-L_s2.txt",
+  "sha256": "b02c28b7bcc786d44f1077b3d9ecfb8f8eb6aef9b1b6692526cfd9040ed11361",
+  "category": "C_structure",
+  "subfamily": "ladder_size",
+  "level": 3,
+  "split": "test",
+  "uniform": false,
+  "config": {
+    "size": "L",
+    "rho": 1.0,
+    "tau": 1.0,
+    "eligibility": "normal",
+    "durations": "mixed",
+    "spread": "uniform",
+    "replicate": 2
+  },
+  "ladder": "size",
+  "features": {
+    "T": 41,
+    "N": 40,
+    "M": 100,
+    "L": 688,
+    "class_load_mean": 1.0133333333333332,
+    "class_load_cv": 0.0877432807128233,
+    "class_load_max": 1.1833333333333333,
+    "teacher_load": 0.9886178861788618,
+    "eligible_teachers_mean": 2.02,
+    "single_teacher_share": 0.29,
+    "duration_mean": 3.5348837209302326,
+    "duration_cv": 0.4005331021625776,
+    "duration_hist": {
+      "1": 68,
+      "2": 119,
+      "3": 114,
+      "4": 196,
+      "5": 146,
+      "6": 45
+    }
+  },
+  "reference": {
+    "session": {
+      "bound": 618,
+      "optimum": null,
+      "status": "BOUND",
+      "best_known": 570,
+      "bound_source": "FEASIBLE",
+      "capacity_bound": 660,
+      "seconds": 10.95
+    }
+  }
+}
